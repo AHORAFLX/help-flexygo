@@ -156,6 +156,7 @@ Describe a un asistente de IA conectado al MCP de Flexygo qué aplicación neces
 - **Inteligencia artificial:** El asistente de IA puede consultar vistas de datos con parámetros y respetar sus filtros y ordenación.
 - **Licencias:** El acceso al MCP requiere una licencia con ese módulo y cada usuario puede mantener una sola sesión activa.
 - **Actualizador:** La configuración del Actualizador aplica permisos distintos a administradores y aplicaciones que intercambian datos.
+- **Despliegue:** El instalador puede desplegar el modelo de datos de un producto en una base de datos existente.
 
 ## Correcciones
 
