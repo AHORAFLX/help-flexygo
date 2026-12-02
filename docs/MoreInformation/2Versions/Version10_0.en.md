@@ -193,6 +193,9 @@ Tell an AI assistant connected to the Flexygo MCP what application you need: it 
     - **Configuration:** Configuration markers are once again populated with page values and retain the supported formats.
     - **Processes:** When running a process without a record, it indicates which parameter needs a record.
     - **Forms:** You can reinsert and modify records saved with JSON procedures if their key is numeric or a GUID.
+    - **Filters:** Create and configure filters from the object wizard with the correct properties and buttons.
+    - **Installation:** The installation wizard detects missing databases and lets you complete their configuration.
+    - **Views:** Views no longer fail when they receive numeric or date parameters without a value.
 
 ## Deprecated
 
