@@ -193,6 +193,9 @@ Describe a un asistente de IA conectado al MCP de Flexygo qué aplicación neces
     - **Configuración:** Los marcadores de configuración vuelven a completarse con los valores de la página y conservan los formatos admitidos.
     - **Procesos:** Al ejecutar un proceso sin registro, se indica qué parámetro necesita un registro.
     - **Formularios:** Puedes volver a insertar y modificar registros guardados con procedimientos JSON si su clave es numérica o un GUID.
+    - **Filtros:** Crea y configura filtros desde el asistente de objetos con las propiedades y los botones correctos.
+    - **Instalación:** El asistente de instalación detecta las bases de datos que faltan y permite completar su configuración.
+    - **Vistas:** Las vistas ya no fallan al recibir parámetros numéricos o de fecha sin valor.
 
 ## Obsoleto
 
