@@ -64,6 +64,7 @@ From Administration > Environment > Health and resources, you can review alerts,
 ### Security
 
 - **Edit permissions:** role restrictions also apply when saving values. [More information](../../Help/Administration/RolesAndPermissions/1Overview.md)
+- **jQuery 3:** Flexygo moves to jQuery 3.8.0 and closes the known vulnerabilities of jQuery 2.2.4. Before updating, close the tags written as `<i class="x"/>` in your code and templates: they look wrong from day one. [More information](../../1Deployment/3Updater/JQuery3.md)
 - **Record visibility:** filters apply when reading records by key from any screen or call. [More information](../../Help/Administration/RolesAndPermissions/1Overview.md)
 
 ## Fixes

@@ -10,6 +10,7 @@ It is ordered by who notices it. If you only have a minute, start with the check
 |---|---|---|
 | ☐ | [SQL Server 2017 or later](#3-configuration-and-deployment) | the SQL server is older than SQL Server 2017 |
 | ☐ | [.NET 10 on the servers](Net10Runtime.md) | you are updating to 10.1 or later |
+| ☐ | [`<i/>` tags and your own jQuery code](JQuery3.md) | you are updating to 10.1 or later and your product has its own JavaScript, templates or HTML |
 | ☐ | [Process calls through the WebAPI](#1-integrations-through-the-webapi) | you have integrations that run processes with `/webapi/exec` |
 | ☐ | [Columns an integration reads](#only-the-defined-properties-are-served) | an integration reads columns that are not properties of the object |
 | ☐ | [Reverse proxy and IP lockout](#ip-lockout-after-failed-token-attempts) | the application is behind a proxy or a load balancer |

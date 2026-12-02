@@ -10,6 +10,7 @@ Está ordenada por quién lo nota. Si solo tienes un minuto, empieza por la list
 |---|---|---|
 | ☐ | [SQL Server 2017 o superior](#3-configuracion-y-despliegue) | el servidor SQL es anterior a SQL Server 2017 |
 | ☐ | [.NET 10 en los servidores](Net10Runtime.md) | actualizas a la 10.1 o posterior |
+| ☐ | [Etiquetas `<i/>` y código jQuery propio](JQuery3.md) | actualizas a la 10.1 o posterior y tu producto tiene JavaScript, plantillas o HTML propios |
 | ☐ | [Llamadas a procesos por la WebAPI](#1-integraciones-por-la-webapi) | tienes integraciones que ejecutan procesos con `/webapi/exec` |
 | ☐ | [Columnas que lee una integración](#solo-se-sirven-las-propiedades-definidas) | una integración lee columnas que no son propiedad del objeto |
 | ☐ | [Proxy inverso y bloqueo de IP](#bloqueo-de-ip-por-intentos-fallidos-de-token) | la aplicación está detrás de un proxy o un balanceador |

@@ -64,6 +64,7 @@ Desde Administración > Entorno > Salud y recursos puedes consultar alertas, rec
 ### Seguridad
 
 - **Permisos de edición:** las restricciones del rol también se aplican al guardar valores. [Más información](../../Help/Administration/RolesAndPermissions/1Overview.md)
+- **jQuery 3:** Flexygo pasa a jQuery 3.8.0 y cierra las vulnerabilidades conocidas de jQuery 2.2.4. Antes de actualizar, cierra en tu código y plantillas las etiquetas escritas como `<i class="x"/>`: se ven mal desde el primer día. [Más información](../../1Deployment/3Updater/JQuery3.md)
 - **Visibilidad de registros:** los filtros se aplican al leer registros por clave desde cualquier pantalla o llamada. [Más información](../../Help/Administration/RolesAndPermissions/1Overview.md)
 
 ## Correcciones

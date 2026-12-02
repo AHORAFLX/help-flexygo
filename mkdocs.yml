@@ -33,6 +33,7 @@ not_in_nav: |
   /MoreInformation/1FAQ/CorruptedCentralDirectory*.md
   /MoreInformation/1FAQ/UpdateNugetPackageSource*.md
   /3CICD/4AzureDevOps*.md
+  /Help/AIAssistants/0AppAssistant*.md
 extra:
   version:
     provider: mike
