@@ -157,6 +157,7 @@ Tell an AI assistant connected to the Flexygo MCP what application you need: it 
 - **Licenses:** Access to MCP requires a license that includes this module, and each user can have only one active session.
 - **Updater:** The Actualizador configuration applies different permissions to administrators and applications that exchange data.
 - **Deployment:** The installer can deploy a product's data model to an existing database.
+- **Artificial Intelligence:** Wizards clearly notify users when the application restarts or becomes unavailable.
 
 ## Fixes
 
@@ -196,6 +197,8 @@ Tell an AI assistant connected to the Flexygo MCP what application you need: it 
     - **Filters:** Create and configure filters from the object wizard with the correct properties and buttons.
     - **Installation:** The installation wizard detects missing databases and lets you complete their configuration.
     - **Views:** Views no longer fail when they receive numeric or date parameters without a value.
+    - **Deployment:** The application now starts on IIS sites with legacy ASP.NET impersonation.
+    - **Artificial Intelligence:** Wizards can filter data views and query their schemas without errors or improper rejections.
 
 ## Deprecated
 

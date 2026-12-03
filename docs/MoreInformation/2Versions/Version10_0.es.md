@@ -157,6 +157,7 @@ Describe a un asistente de IA conectado al MCP de Flexygo qué aplicación neces
 - **Licencias:** El acceso al MCP requiere una licencia con ese módulo y cada usuario puede mantener una sola sesión activa.
 - **Actualizador:** La configuración del Actualizador aplica permisos distintos a administradores y aplicaciones que intercambian datos.
 - **Despliegue:** El instalador puede desplegar el modelo de datos de un producto en una base de datos existente.
+- **Inteligencia artificial:** Los asistentes avisan claramente cuando la aplicación se reinicia o deja de estar disponible.
 
 ## Correcciones
 
@@ -196,6 +197,8 @@ Describe a un asistente de IA conectado al MCP de Flexygo qué aplicación neces
     - **Filtros:** Crea y configura filtros desde el asistente de objetos con las propiedades y los botones correctos.
     - **Instalación:** El asistente de instalación detecta las bases de datos que faltan y permite completar su configuración.
     - **Vistas:** Las vistas ya no fallan al recibir parámetros numéricos o de fecha sin valor.
+    - **Despliegue:** La aplicación ya se inicia en sitios IIS con suplantación ASP.NET heredada.
+    - **Inteligencia artificial:** Los asistentes pueden filtrar vistas de datos y consultar sus esquemas sin errores ni rechazos indebidos.
 
 ## Obsoleto
 
