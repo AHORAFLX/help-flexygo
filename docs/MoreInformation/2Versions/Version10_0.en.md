@@ -199,6 +199,7 @@ Tell an AI assistant connected to the Flexygo MCP what application you need: it 
     - **Views:** Views no longer fail when they receive numeric or date parameters without a value.
     - **Deployment:** The application now starts on IIS sites with legacy ASP.NET impersonation.
     - **Artificial Intelligence:** Wizards can filter data views and query their schemas without errors or improper rejections.
+    - **Views:** In editable lists in skin 2026, dependent values appear in their corresponding control as soon as the list loads.
 
 ## Deprecated
 
