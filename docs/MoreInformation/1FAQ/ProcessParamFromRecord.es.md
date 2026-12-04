@@ -6,20 +6,37 @@ Si al lanzar un proceso aparece este error:
 Parameter RequestId takes its value from the record ({{RequestId}}) and the process was run without a record
 ```
 
-o el proceso se ejecuta con un valor distinto del que le has pasado, el parámetro cumple estas dos condiciones:
+o el proceso se ejecuta con un valor distinto del que le has pasado, el parámetro está **oculto** o **bloqueado** y su valor lo decide el servidor.
 
-- está marcado como **oculto** o **bloqueado**;
-- su valor por defecto sale del registro, por ejemplo `{{RequestId}}`.
+Por seguridad, Flexygo **ignora el valor que llega desde el navegador** para esos parámetros, venga del formulario, de los valores por defecto de la página o de código como `flexygo.nav.execProcess` o `flexygo.Process.run`. El usuario no puede cambiar ese valor en el formulario, así que tampoco se acepta por otra vía.
 
-Por seguridad, Flexygo da a esos parámetros el valor del registro sobre el que se lanza el proceso e **ignora el que llega desde el navegador**, ya sea desde el formulario o desde código como `flexygo.nav.execProcess`. El usuario no puede cambiar ese valor en el formulario, así que tampoco se acepta por otra vía.
+## Cuándo decide el servidor
 
-Si el proceso se lanza **sin registro**, no hay de dónde sacar el valor, y Flexygo lo dice con el error de arriba en vez de mandar el parámetro vacío.
+Un parámetro oculto o bloqueado toma el valor del servidor si su valor por defecto es uno de estos:
 
-## Solución
+| Valor por defecto | Qué valor recibe el proceso |
+|---|---|
+| Un campo del registro, por ejemplo `{{RequestId}}` | El del registro sobre el que se lanza el proceso. Cuenta cualquier columna de la tabla del objeto, no solo las propiedades configuradas |
+| El usuario o su contexto: `{{currentReference}}`, `{{currentRole}}`, `{{currentUserCultureId}}`, una variable de contexto… | El del usuario conectado |
+| Una fecha: `{{currentDate}}`, `{{currentDateTime}}`… | La del servidor |
+| Un valor fijo, por ejemplo `2`, en un parámetro **bloqueado** | Ese valor fijo |
 
-Elige la que encaje con el uso del proceso:
+En cualquier otro caso se usa el valor que llega:
 
-1. **Lanzarlo sobre el registro.** Pasa el `objectWhere` del registro en vez de una cadena vacía. El parámetro toma el valor del registro y no hace falta mandarlo:
+- el parámetro es visible y no está bloqueado;
+- no tiene valor por defecto;
+- el valor por defecto lleva algún `{{…}}` que solo puede dar la página, porque no es campo del registro, ni del usuario, ni una fecha;
+- es un valor fijo en un parámetro oculto pero no bloqueado.
+
+Si el proceso se abre con su **formulario**, no cambia nada: el formulario ya enseñaba y enviaba el valor del servidor. Lo que cambia es lanzarlo **directamente** con valores: procesos con todos los parámetros ocultos que reciben los valores por defecto de la página, `execProcess` con parámetros, `flexygo.Process.run`, procesos encadenados, o `JSforParams` y `LoadProcessName` que cambian el valor de un parámetro oculto.
+
+## Casos y cómo adaptarlos
+
+### 1. Se lanza con objeto pero sin registro
+
+Aparece el error de arriba: el valor por defecto es un campo del registro y no hay registro del que sacarlo. Por ejemplo, un botón con `objectname="MiObjeto"` y `objectwhere=""`.
+
+- **Pásale el `objectWhere` del registro**. El parámetro toma su valor y no hace falta mandarlo:
 
     ```javascript
     // Antes: sin registro, el valor que se manda se ignora
@@ -29,11 +46,59 @@ Elige la que encaje con el uso del proceso:
     flexygo.nav.execProcess('MiProceso', 'MiObjeto', objectWhere, null, null, 'current');
     ```
 
-    `objectWhere` es el del registro, el mismo que usa la pantalla que lo muestra.
+- O **no le pases el objeto**, si el proceso no trabaja sobre un registro: sin objeto, el `{{Campo}}` se rellena con el valor que llega.
 
-2. **Dejar el parámetro visible y sin bloquear**, si de verdad tiene que poder recibir un valor desde fuera. Entonces se usa el que llega.
+### 2. Se lanza sobre el registro, pero se manda otro valor del campo
 
-3. **Separar los dos usos en dos procesos**: uno ligado al registro, con el valor por defecto `{{Campo}}`, y otro para lanzarlo directamente, sin ese valor por defecto.
+El proceso recibe el valor **actual** del registro y no el que mandas, sin ningún aviso. Pasa, por ejemplo, con un cambio de estado: el parámetro `StatusId` está bloqueado con valor por defecto `{{StatusId}}`, y el código manda el estado nuevo.
+
+- Si el parámetro trae un **valor nuevo**, su valor por defecto no puede ser el campo del registro. Déjalo **sin valor por defecto**, o usa un nombre que solo dé la página (`{{NewStatusId}}`) y pásalo con ese nombre en los valores por defecto.
+- Si necesitas las dos cosas, el valor actual y el nuevo, usa **dos parámetros**: uno con `{{StatusId}}` y otro para el nuevo.
+
+### 3. Se actúa en nombre de otro usuario o empleado
+
+El proceso recibe el usuario conectado y no el que mandas. Pasa cuando el parámetro tiene `{{currentReference}}` como valor por defecto y el código manda otro, por ejemplo:
+
+- un terminal de fichaje donde cada empleado teclea su código;
+- un responsable que hace algo sobre la ficha de otro empleado.
+
+Cómo adaptarlo:
+
+- Quita `{{currentReference}}` del valor por defecto, o usa un nombre que solo dé la página (`{{EmployeeId}}`). Así se acepta el valor que llega.
+- **Comprueba dentro del proceso** que el usuario conectado puede actuar sobre ese empleado, por ejemplo por su rol. Antes cualquier usuario podía mandar otro empleado y el proceso lo aceptaba; ahora esa comprobación es del proceso.
+
+### 4. Un valor fijo bloqueado que el llamador quiere cambiar
+
+Un parámetro **bloqueado** con un valor fijo, por ejemplo `2`, recibe siempre ese valor aunque mandes otro.
+
+- Si el llamador tiene que poder cambiarlo, **quita el bloqueo**. Un valor fijo en un parámetro oculto y no bloqueado acepta el que llega.
+- Si tiene que verse en el formulario sin poder editarlo y aun así venir de fuera, usa un nombre que solo dé la página (`{{EstadoInicial}}`) en lugar del valor fijo.
+
+### 5. `JSforParams` o `LoadProcessName` cambian un parámetro oculto o bloqueado
+
+Si el script cambia el valor de un parámetro cuyo valor decide el servidor, el cambio se ignora al ejecutar.
+
+- Aplica la misma regla: el parámetro que calcula el script no debe llevar de valor por defecto un campo del registro ni un dato del usuario. Déjalo sin valor por defecto o con un nombre que solo dé la página.
+- O haz ese cálculo **dentro del proceso**, que es donde el valor no se puede manipular.
+
+### 6. El campo del registro está vacío y la página lo rellenaba
+
+Si el campo del registro está vacío, el parámetro llega vacío aunque la página mande un valor por defecto con el mismo nombre. Antes se aprovechaba ese valor.
+
+- Usa para el valor de la página un nombre que no sea campo del registro (`{{RequestIdFromPage}}`), o calcula el valor dentro del proceso.
+
+### 7. Procesos encadenados
+
+El segundo proceso de una cadena (`AfterExec`) se ejecuta sobre el mismo registro. Sus parámetros ocultos con `{{Campo}}` toman el valor del registro, no lo que haya calculado el primer proceso.
+
+- Si el segundo necesita un valor calculado, que no lleve como valor por defecto el campo del registro (casos 2 y 5).
+
+## Si un parámetro tiene que ir forzado para unos usuarios y libre para otros
+
+La configuración del parámetro no puede expresar «forzado salvo para tal rol». Hay dos formas de resolverlo:
+
+- **Dentro del proceso**: recibe el valor y comprueba quién lo manda.
+- **Con dos procesos**: uno con el valor forzado y otro sin él, cada uno con su seguridad.
 
 !!! note
-    Quitar el `{{Campo}}` del valor por defecto también hace que se acepte el valor que llega, pero entonces el formulario del proceso deja de rellenarlo desde el registro.
+    Quitar el `{{Campo}}` del valor por defecto hace que se acepte el valor que llega, pero entonces el formulario del proceso deja de rellenarlo desde el registro. Si el formulario lo necesita, usa un nombre que solo dé la página o un segundo parámetro.
