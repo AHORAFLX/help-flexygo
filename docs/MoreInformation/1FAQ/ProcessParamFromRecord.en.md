@@ -6,20 +6,37 @@ If running a process shows this error:
 Parameter RequestId takes its value from the record ({{RequestId}}) and the process was run without a record
 ```
 
-or the process runs with a value other than the one you passed, the parameter meets these two conditions:
+or the process runs with a value other than the one you passed, the parameter is **hidden** or **locked** and the server decides its value.
 
-- it is marked as **hidden** or **locked**;
-- its default value comes from the record, for example `{{RequestId}}`.
+For security, Flexygo **ignores the value sent by the browser** for those parameters, whether it comes from the form, from the page defaults or from code such as `flexygo.nav.execProcess` or `flexygo.Process.run`. The user cannot change that value in the form, so it is not accepted any other way either.
 
-For security, Flexygo gives those parameters the value of the record the process runs on and **ignores the one sent by the browser**, whether from the form or from code such as `flexygo.nav.execProcess`. The user cannot change that value in the form, so it is not accepted any other way either.
+## When the server decides
 
-If the process runs **without a record**, there is nowhere to take the value from, and Flexygo says so with the error above instead of sending the parameter empty.
+A hidden or locked parameter takes the server's value if its default value is one of these:
 
-## Solution
+| Default value | Value the process receives |
+|---|---|
+| A field of the record, for example `{{RequestId}}` | The one of the record the process runs on. Any column of the object's table counts, not only the configured properties |
+| The user or their context: `{{currentReference}}`, `{{currentRole}}`, `{{currentUserCultureId}}`, a context variable… | The signed-in user's |
+| A date: `{{currentDate}}`, `{{currentDateTime}}`… | The server's |
+| A fixed value, for example `2`, in a **locked** parameter | That fixed value |
 
-Choose the one that fits how the process is used:
+In any other case, the value sent is used:
 
-1. **Run it on the record.** Pass the record's `objectWhere` instead of an empty string. The parameter takes the record's value and does not need to be sent:
+- the parameter is visible and not locked;
+- it has no default value;
+- the default value has a `{{…}}` that only the page can give, because it is not a field of the record, of the user, or a date;
+- it is a fixed value in a hidden parameter that is not locked.
+
+If the process opens with its **form**, nothing changes: the form already showed and sent the server's value. What changes is running it **directly** with values: processes whose parameters are all hidden and receive the page defaults, `execProcess` with parameters, `flexygo.Process.run`, chained processes, or `JSforParams` and `LoadProcessName` that change the value of a hidden parameter.
+
+## Cases and how to adapt them
+
+### 1. It runs with an object but no record
+
+The error above appears: the default value is a field of the record and there is no record to take it from. For example, a button with `objectname="MyObject"` and `objectwhere=""`.
+
+- **Pass it the record's `objectWhere`**. The parameter takes the record's value and does not need to be sent:
 
     ```javascript
     // Before: without a record, the value sent is ignored
@@ -29,11 +46,59 @@ Choose the one that fits how the process is used:
     flexygo.nav.execProcess('MyProcess', 'MyObject', objectWhere, null, null, 'current');
     ```
 
-    `objectWhere` is the record's, the same one the screen showing it uses.
+- Or **do not pass the object**, if the process does not work on a record: without an object, `{{Field}}` is filled with the value sent.
 
-2. **Leave the parameter visible and not locked**, if it really has to receive a value from outside. Then the value sent is used.
+### 2. It runs on the record, but sends another value for the field
 
-3. **Split the two uses into two processes**: one bound to the record, with the `{{Field}}` default value, and another to run directly, without that default value.
+The process receives the record's **current** value instead of the one you send, with no warning. This happens with a status change, for example: the `StatusId` parameter is locked with default value `{{StatusId}}`, and the code sends the new status.
+
+- If the parameter carries a **new value**, its default value cannot be the record's field. Leave it **without a default value**, or use a name that only the page gives (`{{NewStatusId}}`) and pass it under that name in the defaults.
+- If you need both, the current value and the new one, use **two parameters**: one with `{{StatusId}}` and another for the new one.
+
+### 3. It acts on behalf of another user or employee
+
+The process receives the signed-in user instead of the one you send. This happens when the parameter's default value is `{{currentReference}}` and the code sends another, for example:
+
+- a clock-in terminal where each employee types their code;
+- a manager doing something on another employee's record.
+
+How to adapt it:
+
+- Remove `{{currentReference}}` from the default value, or use a name that only the page gives (`{{EmployeeId}}`). The value sent is then accepted.
+- **Check inside the process** that the signed-in user may act on that employee, for example by their role. Before, any user could send another employee and the process accepted it; that check now belongs to the process.
+
+### 4. A locked fixed value the caller wants to change
+
+A **locked** parameter with a fixed value, for example `2`, always receives that value even if you send another.
+
+- If the caller must be able to change it, **unlock it**. A fixed value in a hidden, unlocked parameter accepts the value sent.
+- If it must show in the form without being editable and still come from outside, use a name that only the page gives (`{{InitialStatus}}`) instead of the fixed value.
+
+### 5. `JSforParams` or `LoadProcessName` change a hidden or locked parameter
+
+If the script changes the value of a parameter whose value the server decides, the change is ignored when the process runs.
+
+- The same rule applies: the parameter the script calculates must not have a record field or user data as its default value. Leave it without a default value or with a name that only the page gives.
+- Or do that calculation **inside the process**, where the value cannot be tampered with.
+
+### 6. The record field is empty and the page used to fill it
+
+If the record's field is empty, the parameter arrives empty even if the page sends a default value with the same name. That value used to be taken.
+
+- Use a name for the page value that is not a record field (`{{RequestIdFromPage}}`), or calculate the value inside the process.
+
+### 7. Chained processes
+
+The second process in a chain (`AfterExec`) runs on the same record. Its hidden parameters with `{{Field}}` take the record's value, not what the first process calculated.
+
+- If the second one needs a calculated value, its default value must not be the record's field (cases 2 and 5).
+
+## If a parameter must be forced for some users and free for others
+
+The parameter's configuration cannot express "forced except for this role". There are two ways to solve it:
+
+- **Inside the process**: receive the value and check who sends it.
+- **With two processes**: one with the forced value and one without it, each with its own security.
 
 !!! note
-    Removing `{{Field}}` from the default value also makes the value sent be accepted, but then the process form no longer fills it in from the record.
+    Removing `{{Field}}` from the default value makes the value sent accepted, but then the process form no longer fills it from the record. If the form needs it, use a name that only the page gives or a second parameter.
