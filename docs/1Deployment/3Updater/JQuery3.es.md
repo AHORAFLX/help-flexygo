@@ -20,7 +20,7 @@ El core ya está adaptado. Esta página es para el **código de un proyecto o pr
 
     Hay una sola cosa que Migrate **no** arregla: las etiquetas escritas como `<i class="x"/>` seguidas de más HTML (apartado 2.1). Esas se ven mal desde el primer día con jQuery 3.
 
-[:fontawesome-solid-file-code: Descargar jquery3-scan.py](../../docs_assets/dowloads/jquery3-scan.py){ .md-button .md-button--primary }
+[:fontawesome-solid-file-zipper: Descargar jquery3-scan.zip](../../docs_assets/dowloads/jquery3-scan.zip){ .md-button .md-button--primary }
 
 ---
 
@@ -94,7 +94,7 @@ El texto queda dentro del icono y sale con la fuente de iconos; unas cabeceras d
 
 ## 3. El escáner
 
-`jquery3-scan.py` (Python 3.8 o posterior, sin dependencias) lee el proyecto y deja un informe `.txt` y uno `.json` en la carpeta que se le diga. **No escribe en el repositorio ni en la base.** Termina con código 0 si no hay nada de la categoría A y con 1 si lo hay.
+`jquery3-scan.py` viene dentro de `jquery3-scan.zip`: descomprímelo antes de lanzarlo. El script (Python 3.8 o posterior, sin dependencias) lee el proyecto y deja un informe `.txt` y uno `.json` en la carpeta que se le diga. **No escribe en el repositorio ni en la base.** Termina con código 0 si no hay nada de la categoría A y con 1 si lo hay.
 
 **Con proyecto** (repositorio git del producto o del cliente):
 
