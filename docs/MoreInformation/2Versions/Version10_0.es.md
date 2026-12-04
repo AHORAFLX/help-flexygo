@@ -199,6 +199,7 @@ Describe a un asistente de IA conectado al MCP de Flexygo qué aplicación neces
     - **Vistas:** Las vistas ya no fallan al recibir parámetros numéricos o de fecha sin valor.
     - **Despliegue:** La aplicación ya se inicia en sitios IIS con suplantación ASP.NET heredada.
     - **Inteligencia artificial:** Los asistentes pueden filtrar vistas de datos y consultar sus esquemas sin errores ni rechazos indebidos.
+    - **Vistas:** En las listas editables de la skin 2026, los valores dependientes aparecen en su control correspondiente desde que se carga la lista.
 
 ## Obsoleto
 
