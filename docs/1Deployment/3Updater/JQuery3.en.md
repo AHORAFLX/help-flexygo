@@ -20,7 +20,7 @@ The core is already adapted. This page is for **the code of a project or product
 
     There is only one thing Migrate does **not** fix: tags written as `<i class="x"/>` followed by more HTML (section 2.1). Those look wrong from day one with jQuery 3.
 
-[:fontawesome-solid-file-code: Download jquery3-scan.py](../../docs_assets/dowloads/jquery3-scan.py){ .md-button .md-button--primary }
+[:fontawesome-solid-file-zipper: Download jquery3-scan.zip](../../docs_assets/dowloads/jquery3-scan.zip){ .md-button .md-button--primary }
 
 ---
 
@@ -94,7 +94,7 @@ The text ends up inside the icon and is shown with the icon font; column headers
 
 ## 3. The scanner
 
-`jquery3-scan.py` (Python 3.8 or later, no dependencies) reads the project and leaves a `.txt` report and a `.json` report in the folder you give it. **It does not write to the repository or the database.** It ends with exit code 0 if there is nothing in category A and 1 if there is.
+`jquery3-scan.py` comes inside `jquery3-scan.zip`: unzip it before running it. The script (Python 3.8 or later, no dependencies) reads the project and leaves a `.txt` report and a `.json` report in the folder you give it. **It does not write to the repository or the database.** It ends with exit code 0 if there is nothing in category A and 1 if there is.
 
 **With a project** (git repository of the product or the customer):
 
