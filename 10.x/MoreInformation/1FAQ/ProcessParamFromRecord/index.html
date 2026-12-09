@@ -6476,9 +6476,96 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#solucion" class="md-nav__link">
+  <a href="#cuando-decide-el-servidor" class="md-nav__link">
     <span class="md-ellipsis">
-      Solución
+      Cuándo decide el servidor
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#casos-y-como-adaptarlos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Casos y cómo adaptarlos
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Casos y cómo adaptarlos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-se-lanza-con-objeto-pero-sin-registro" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Se lanza con objeto pero sin registro
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-se-lanza-sobre-el-registro-pero-se-manda-otro-valor-del-campo" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Se lanza sobre el registro, pero se manda otro valor del campo
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-se-actua-en-nombre-de-otro-usuario-o-empleado" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Se actúa en nombre de otro usuario o empleado
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-un-valor-fijo-bloqueado-que-el-llamador-quiere-cambiar" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Un valor fijo bloqueado que el llamador quiere cambiar
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-jsforparams-o-loadprocessname-cambian-un-parametro-oculto-o-bloqueado" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. JSforParams o LoadProcessName cambian un parámetro oculto o bloqueado
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-el-campo-del-registro-esta-vacio-y-la-pagina-lo-rellenaba" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. El campo del registro está vacío y la página lo rellenaba
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-procesos-encadenados" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Procesos encadenados
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#si-un-parametro-tiene-que-ir-forzado-para-unos-usuarios-y-libre-para-otros" class="md-nav__link">
+    <span class="md-ellipsis">
+      Si un parámetro tiene que ir forzado para unos usuarios y libre para otros
     </span>
   </a>
   
@@ -9854,36 +9941,109 @@
 <p>Si al lanzar un proceso aparece este error:</p>
 <div class="language-text highlight"><span class="filename">Text Only</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Parameter RequestId takes its value from the record ({{RequestId}}) and the process was run without a record
 </span></code></pre></div>
-<p>o el proceso se ejecuta con un valor distinto del que le has pasado, el parámetro cumple estas dos condiciones:</p>
+<p>o el proceso se ejecuta con un valor distinto del que le has pasado, el parámetro está <strong>oculto</strong> o <strong>bloqueado</strong> y su valor lo decide el servidor.</p>
+<p>Por seguridad, Flexygo <strong>ignora el valor que llega desde el navegador</strong> para esos parámetros, venga del formulario, de los valores por defecto de la página o de código como <code>flexygo.nav.execProcess</code> o <code>flexygo.Process.run</code>. El usuario no puede cambiar ese valor en el formulario, así que tampoco se acepta por otra vía.</p>
+<h2 id="cuando-decide-el-servidor">Cuándo decide el servidor<a class="headerlink" href="#cuando-decide-el-servidor" title="Permanent link">¶</a></h2>
+<p>Un parámetro oculto o bloqueado toma el valor del servidor si su valor por defecto es uno de estos:</p>
+<table>
+<thead>
+<tr>
+<th>Valor por defecto</th>
+<th>Qué valor recibe el proceso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Un campo del registro, por ejemplo <code>{{RequestId}}</code></td>
+<td>El del registro sobre el que se lanza el proceso. Cuenta cualquier columna de la tabla del objeto, no solo las propiedades configuradas</td>
+</tr>
+<tr>
+<td>El usuario o su contexto: <code>{{currentReference}}</code>, <code>{{currentRole}}</code>, <code>{{currentUserCultureId}}</code>, una variable de contexto…</td>
+<td>El del usuario conectado</td>
+</tr>
+<tr>
+<td>Una fecha: <code>{{currentDate}}</code>, <code>{{currentDateTime}}</code>…</td>
+<td>La del servidor</td>
+</tr>
+<tr>
+<td>Un valor fijo, por ejemplo <code>2</code>, en un parámetro <strong>bloqueado</strong></td>
+<td>Ese valor fijo</td>
+</tr>
+</tbody>
+</table>
+<p>En cualquier otro caso se usa el valor que llega:</p>
 <ul>
-<li>está marcado como <strong>oculto</strong> o <strong>bloqueado</strong>;</li>
-<li>su valor por defecto sale del registro, por ejemplo <code>{{RequestId}}</code>.</li>
+<li>el parámetro es visible y no está bloqueado;</li>
+<li>no tiene valor por defecto;</li>
+<li>el valor por defecto lleva algún <code>{{…}}</code> que solo puede dar la página, porque no es campo del registro, ni del usuario, ni una fecha;</li>
+<li>es un valor fijo en un parámetro oculto pero no bloqueado.</li>
 </ul>
-<p>Por seguridad, Flexygo da a esos parámetros el valor del registro sobre el que se lanza el proceso e <strong>ignora el que llega desde el navegador</strong>, ya sea desde el formulario o desde código como <code>flexygo.nav.execProcess</code>. El usuario no puede cambiar ese valor en el formulario, así que tampoco se acepta por otra vía.</p>
-<p>Si el proceso se lanza <strong>sin registro</strong>, no hay de dónde sacar el valor, y Flexygo lo dice con el error de arriba en vez de mandar el parámetro vacío.</p>
-<h2 id="solucion">Solución<a class="headerlink" href="#solucion" title="Permanent link">¶</a></h2>
-<p>Elige la que encaje con el uso del proceso:</p>
-<ol>
+<p>Si el proceso se abre con su <strong>formulario</strong>, no cambia nada: el formulario ya enseñaba y enviaba el valor del servidor. Lo que cambia es lanzarlo <strong>directamente</strong> con valores: procesos con todos los parámetros ocultos que reciben los valores por defecto de la página, <code>execProcess</code> con parámetros, <code>flexygo.Process.run</code>, procesos encadenados, o <code>JSforParams</code> y <code>LoadProcessName</code> que cambian el valor de un parámetro oculto.</p>
+<h2 id="casos-y-como-adaptarlos">Casos y cómo adaptarlos<a class="headerlink" href="#casos-y-como-adaptarlos" title="Permanent link">¶</a></h2>
+<h3 id="1-se-lanza-con-objeto-pero-sin-registro">1. Se lanza con objeto pero sin registro<a class="headerlink" href="#1-se-lanza-con-objeto-pero-sin-registro" title="Permanent link">¶</a></h3>
+<p>Aparece el error de arriba: el valor por defecto es un campo del registro y no hay registro del que sacarlo. Por ejemplo, un botón con <code>objectname="MiObjeto"</code> y <code>objectwhere=""</code>.</p>
+<ul>
 <li>
-<p><strong>Lanzarlo sobre el registro.</strong> Pasa el <code>objectWhere</code> del registro en vez de una cadena vacía. El parámetro toma el valor del registro y no hace falta mandarlo:</p>
+<p><strong>Pásale el <code>objectWhere</code> del registro</strong>. El parámetro toma su valor y no hace falta mandarlo:</p>
 <div class="language-javascript highlight"><span class="filename">JavaScript</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1">// Antes: sin registro, el valor que se manda se ignora</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nx">flexygo</span><span class="p">.</span><span class="nx">nav</span><span class="p">.</span><span class="nx">execProcess</span><span class="p">(</span><span class="s1">'MiProceso'</span><span class="p">,</span><span class="w"> </span><span class="s1">'MiObjeto'</span><span class="p">,</span><span class="w"> </span><span class="s1">''</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nx">key</span><span class="o">:</span><span class="w"> </span><span class="s1">'RequestId'</span><span class="p">,</span><span class="w"> </span><span class="nx">value</span><span class="o">:</span><span class="w"> </span><span class="s1">'929'</span><span class="w"> </span><span class="p">}],</span><span class="w"> </span><span class="s1">'current'</span><span class="p">);</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1">// Después: con el registro sobre el que se ejecuta</span>
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nx">flexygo</span><span class="p">.</span><span class="nx">nav</span><span class="p">.</span><span class="nx">execProcess</span><span class="p">(</span><span class="s1">'MiProceso'</span><span class="p">,</span><span class="w"> </span><span class="s1">'MiObjeto'</span><span class="p">,</span><span class="w"> </span><span class="nx">objectWhere</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="s1">'current'</span><span class="p">);</span>
 </span></code></pre></div>
-<p><code>objectWhere</code> es el del registro, el mismo que usa la pantalla que lo muestra.</p>
 </li>
 <li>
-<p><strong>Dejar el parámetro visible y sin bloquear</strong>, si de verdad tiene que poder recibir un valor desde fuera. Entonces se usa el que llega.</p>
+<p>O <strong>no le pases el objeto</strong>, si el proceso no trabaja sobre un registro: sin objeto, el <code>{{Campo}}</code> se rellena con el valor que llega.</p>
 </li>
-<li>
-<p><strong>Separar los dos usos en dos procesos</strong>: uno ligado al registro, con el valor por defecto <code>{{Campo}}</code>, y otro para lanzarlo directamente, sin ese valor por defecto.</p>
-</li>
-</ol>
+</ul>
+<h3 id="2-se-lanza-sobre-el-registro-pero-se-manda-otro-valor-del-campo">2. Se lanza sobre el registro, pero se manda otro valor del campo<a class="headerlink" href="#2-se-lanza-sobre-el-registro-pero-se-manda-otro-valor-del-campo" title="Permanent link">¶</a></h3>
+<p>El proceso recibe el valor <strong>actual</strong> del registro y no el que mandas, sin ningún aviso. Pasa, por ejemplo, con un cambio de estado: el parámetro <code>StatusId</code> está bloqueado con valor por defecto <code>{{StatusId}}</code>, y el código manda el estado nuevo.</p>
+<ul>
+<li>Si el parámetro trae un <strong>valor nuevo</strong>, su valor por defecto no puede ser el campo del registro. Déjalo <strong>sin valor por defecto</strong>, o usa un nombre que solo dé la página (<code>{{NewStatusId}}</code>) y pásalo con ese nombre en los valores por defecto.</li>
+<li>Si necesitas las dos cosas, el valor actual y el nuevo, usa <strong>dos parámetros</strong>: uno con <code>{{StatusId}}</code> y otro para el nuevo.</li>
+</ul>
+<h3 id="3-se-actua-en-nombre-de-otro-usuario-o-empleado">3. Se actúa en nombre de otro usuario o empleado<a class="headerlink" href="#3-se-actua-en-nombre-de-otro-usuario-o-empleado" title="Permanent link">¶</a></h3>
+<p>El proceso recibe el usuario conectado y no el que mandas. Pasa cuando el parámetro tiene <code>{{currentReference}}</code> como valor por defecto y el código manda otro, por ejemplo:</p>
+<ul>
+<li>un terminal de fichaje donde cada empleado teclea su código;</li>
+<li>un responsable que hace algo sobre la ficha de otro empleado.</li>
+</ul>
+<p>Cómo adaptarlo:</p>
+<ul>
+<li>Quita <code>{{currentReference}}</code> del valor por defecto, o usa un nombre que solo dé la página (<code>{{EmployeeId}}</code>). Así se acepta el valor que llega.</li>
+<li><strong>Comprueba dentro del proceso</strong> que el usuario conectado puede actuar sobre ese empleado, por ejemplo por su rol. Antes cualquier usuario podía mandar otro empleado y el proceso lo aceptaba; ahora esa comprobación es del proceso.</li>
+</ul>
+<h3 id="4-un-valor-fijo-bloqueado-que-el-llamador-quiere-cambiar">4. Un valor fijo bloqueado que el llamador quiere cambiar<a class="headerlink" href="#4-un-valor-fijo-bloqueado-que-el-llamador-quiere-cambiar" title="Permanent link">¶</a></h3>
+<p>Un parámetro <strong>bloqueado</strong> con un valor fijo, por ejemplo <code>2</code>, recibe siempre ese valor aunque mandes otro.</p>
+<ul>
+<li>Si el llamador tiene que poder cambiarlo, <strong>quita el bloqueo</strong>. Un valor fijo en un parámetro oculto y no bloqueado acepta el que llega.</li>
+<li>Si tiene que verse en el formulario sin poder editarlo y aun así venir de fuera, usa un nombre que solo dé la página (<code>{{EstadoInicial}}</code>) en lugar del valor fijo.</li>
+</ul>
+<h3 id="5-jsforparams-o-loadprocessname-cambian-un-parametro-oculto-o-bloqueado">5. <code>JSforParams</code> o <code>LoadProcessName</code> cambian un parámetro oculto o bloqueado<a class="headerlink" href="#5-jsforparams-o-loadprocessname-cambian-un-parametro-oculto-o-bloqueado" title="Permanent link">¶</a></h3>
+<p>Si el script cambia el valor de un parámetro cuyo valor decide el servidor, el cambio se ignora al ejecutar.</p>
+<ul>
+<li>Aplica la misma regla: el parámetro que calcula el script no debe llevar de valor por defecto un campo del registro ni un dato del usuario. Déjalo sin valor por defecto o con un nombre que solo dé la página.</li>
+<li>O haz ese cálculo <strong>dentro del proceso</strong>, que es donde el valor no se puede manipular.</li>
+</ul>
+<h3 id="6-el-campo-del-registro-esta-vacio-y-la-pagina-lo-rellenaba">6. El campo del registro está vacío y la página lo rellenaba<a class="headerlink" href="#6-el-campo-del-registro-esta-vacio-y-la-pagina-lo-rellenaba" title="Permanent link">¶</a></h3>
+<p>Si el campo del registro está vacío, el parámetro llega vacío aunque la página mande un valor por defecto con el mismo nombre. Antes se aprovechaba ese valor.</p>
+<ul>
+<li>Usa para el valor de la página un nombre que no sea campo del registro (<code>{{RequestIdFromPage}}</code>), o calcula el valor dentro del proceso.</li>
+</ul>
+<h3 id="7-procesos-encadenados">7. Procesos encadenados<a class="headerlink" href="#7-procesos-encadenados" title="Permanent link">¶</a></h3>
+<p>El segundo proceso de una cadena (<code>AfterExec</code>) se ejecuta sobre el mismo registro. Sus parámetros ocultos con <code>{{Campo}}</code> toman el valor del registro, no lo que haya calculado el primer proceso.</p>
+<ul>
+<li>Si el segundo necesita un valor calculado, que no lleve como valor por defecto el campo del registro (casos 2 y 5).</li>
+</ul>
+<h2 id="si-un-parametro-tiene-que-ir-forzado-para-unos-usuarios-y-libre-para-otros">Si un parámetro tiene que ir forzado para unos usuarios y libre para otros<a class="headerlink" href="#si-un-parametro-tiene-que-ir-forzado-para-unos-usuarios-y-libre-para-otros" title="Permanent link">¶</a></h2>
+<p>La configuración del parámetro no puede expresar «forzado salvo para tal rol». Hay dos formas de resolverlo:</p>
+<ul>
+<li><strong>Dentro del proceso</strong>: recibe el valor y comprueba quién lo manda.</li>
+<li><strong>Con dos procesos</strong>: uno con el valor forzado y otro sin él, cada uno con su seguridad.</li>
+</ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Quitar el <code>{{Campo}}</code> del valor por defecto también hace que se acepte el valor que llega, pero entonces el formulario del proceso deja de rellenarlo desde el registro.</p>
+<p>Quitar el <code>{{Campo}}</code> del valor por defecto hace que se acepte el valor que llega, pero entonces el formulario del proceso deja de rellenarlo desde el registro. Si el formulario lo necesita, usa un nombre que solo dé la página o un segundo parámetro.</p>
 </div>
 
 
@@ -9922,9 +10082,96 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#solucion" class="md-nav__link">
+  <a href="#cuando-decide-el-servidor" class="md-nav__link">
     <span class="md-ellipsis">
-      Solución
+      Cuándo decide el servidor
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#casos-y-como-adaptarlos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Casos y cómo adaptarlos
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Casos y cómo adaptarlos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-se-lanza-con-objeto-pero-sin-registro" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Se lanza con objeto pero sin registro
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-se-lanza-sobre-el-registro-pero-se-manda-otro-valor-del-campo" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Se lanza sobre el registro, pero se manda otro valor del campo
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-se-actua-en-nombre-de-otro-usuario-o-empleado" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Se actúa en nombre de otro usuario o empleado
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-un-valor-fijo-bloqueado-que-el-llamador-quiere-cambiar" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Un valor fijo bloqueado que el llamador quiere cambiar
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-jsforparams-o-loadprocessname-cambian-un-parametro-oculto-o-bloqueado" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. JSforParams o LoadProcessName cambian un parámetro oculto o bloqueado
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-el-campo-del-registro-esta-vacio-y-la-pagina-lo-rellenaba" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. El campo del registro está vacío y la página lo rellenaba
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-procesos-encadenados" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Procesos encadenados
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#si-un-parametro-tiene-que-ir-forzado-para-unos-usuarios-y-libre-para-otros" class="md-nav__link">
+    <span class="md-ellipsis">
+      Si un parámetro tiene que ir forzado para unos usuarios y libre para otros
     </span>
   </a>
   

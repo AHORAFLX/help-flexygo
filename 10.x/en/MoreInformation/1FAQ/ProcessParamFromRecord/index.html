@@ -6476,9 +6476,96 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#solution" class="md-nav__link">
+  <a href="#when-the-server-decides" class="md-nav__link">
     <span class="md-ellipsis">
-      Solution
+      When the server decides
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cases-and-how-to-adapt-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      Cases and how to adapt them
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cases and how to adapt them">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-it-runs-with-an-object-but-no-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. It runs with an object but no record
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-it-runs-on-the-record-but-sends-another-value-for-the-field" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. It runs on the record, but sends another value for the field
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-it-acts-on-behalf-of-another-user-or-employee" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. It acts on behalf of another user or employee
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-a-locked-fixed-value-the-caller-wants-to-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. A locked fixed value the caller wants to change
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-jsforparams-or-loadprocessname-change-a-hidden-or-locked-parameter" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. JSforParams or LoadProcessName change a hidden or locked parameter
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-the-record-field-is-empty-and-the-page-used-to-fill-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. The record field is empty and the page used to fill it
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-chained-processes" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Chained processes
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#if-a-parameter-must-be-forced-for-some-users-and-free-for-others" class="md-nav__link">
+    <span class="md-ellipsis">
+      If a parameter must be forced for some users and free for others
     </span>
   </a>
   
@@ -9854,36 +9941,109 @@
 <p>If running a process shows this error:</p>
 <div class="language-text highlight"><span class="filename">Text Only</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Parameter RequestId takes its value from the record ({{RequestId}}) and the process was run without a record
 </span></code></pre></div>
-<p>or the process runs with a value other than the one you passed, the parameter meets these two conditions:</p>
+<p>or the process runs with a value other than the one you passed, the parameter is <strong>hidden</strong> or <strong>locked</strong> and the server decides its value.</p>
+<p>For security, Flexygo <strong>ignores the value sent by the browser</strong> for those parameters, whether it comes from the form, from the page defaults or from code such as <code>flexygo.nav.execProcess</code> or <code>flexygo.Process.run</code>. The user cannot change that value in the form, so it is not accepted any other way either.</p>
+<h2 id="when-the-server-decides">When the server decides<a class="headerlink" href="#when-the-server-decides" title="Permanent link">¶</a></h2>
+<p>A hidden or locked parameter takes the server's value if its default value is one of these:</p>
+<table>
+<thead>
+<tr>
+<th>Default value</th>
+<th>Value the process receives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A field of the record, for example <code>{{RequestId}}</code></td>
+<td>The one of the record the process runs on. Any column of the object's table counts, not only the configured properties</td>
+</tr>
+<tr>
+<td>The user or their context: <code>{{currentReference}}</code>, <code>{{currentRole}}</code>, <code>{{currentUserCultureId}}</code>, a context variable…</td>
+<td>The signed-in user's</td>
+</tr>
+<tr>
+<td>A date: <code>{{currentDate}}</code>, <code>{{currentDateTime}}</code>…</td>
+<td>The server's</td>
+</tr>
+<tr>
+<td>A fixed value, for example <code>2</code>, in a <strong>locked</strong> parameter</td>
+<td>That fixed value</td>
+</tr>
+</tbody>
+</table>
+<p>In any other case, the value sent is used:</p>
 <ul>
-<li>it is marked as <strong>hidden</strong> or <strong>locked</strong>;</li>
-<li>its default value comes from the record, for example <code>{{RequestId}}</code>.</li>
+<li>the parameter is visible and not locked;</li>
+<li>it has no default value;</li>
+<li>the default value has a <code>{{…}}</code> that only the page can give, because it is not a field of the record, of the user, or a date;</li>
+<li>it is a fixed value in a hidden parameter that is not locked.</li>
 </ul>
-<p>For security, Flexygo gives those parameters the value of the record the process runs on and <strong>ignores the one sent by the browser</strong>, whether from the form or from code such as <code>flexygo.nav.execProcess</code>. The user cannot change that value in the form, so it is not accepted any other way either.</p>
-<p>If the process runs <strong>without a record</strong>, there is nowhere to take the value from, and Flexygo says so with the error above instead of sending the parameter empty.</p>
-<h2 id="solution">Solution<a class="headerlink" href="#solution" title="Permanent link">¶</a></h2>
-<p>Choose the one that fits how the process is used:</p>
-<ol>
+<p>If the process opens with its <strong>form</strong>, nothing changes: the form already showed and sent the server's value. What changes is running it <strong>directly</strong> with values: processes whose parameters are all hidden and receive the page defaults, <code>execProcess</code> with parameters, <code>flexygo.Process.run</code>, chained processes, or <code>JSforParams</code> and <code>LoadProcessName</code> that change the value of a hidden parameter.</p>
+<h2 id="cases-and-how-to-adapt-them">Cases and how to adapt them<a class="headerlink" href="#cases-and-how-to-adapt-them" title="Permanent link">¶</a></h2>
+<h3 id="1-it-runs-with-an-object-but-no-record">1. It runs with an object but no record<a class="headerlink" href="#1-it-runs-with-an-object-but-no-record" title="Permanent link">¶</a></h3>
+<p>The error above appears: the default value is a field of the record and there is no record to take it from. For example, a button with <code>objectname="MyObject"</code> and <code>objectwhere=""</code>.</p>
+<ul>
 <li>
-<p><strong>Run it on the record.</strong> Pass the record's <code>objectWhere</code> instead of an empty string. The parameter takes the record's value and does not need to be sent:</p>
+<p><strong>Pass it the record's <code>objectWhere</code></strong>. The parameter takes the record's value and does not need to be sent:</p>
 <div class="language-javascript highlight"><span class="filename">JavaScript</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1">// Before: without a record, the value sent is ignored</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nx">flexygo</span><span class="p">.</span><span class="nx">nav</span><span class="p">.</span><span class="nx">execProcess</span><span class="p">(</span><span class="s1">'MyProcess'</span><span class="p">,</span><span class="w"> </span><span class="s1">'MyObject'</span><span class="p">,</span><span class="w"> </span><span class="s1">''</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nx">key</span><span class="o">:</span><span class="w"> </span><span class="s1">'RequestId'</span><span class="p">,</span><span class="w"> </span><span class="nx">value</span><span class="o">:</span><span class="w"> </span><span class="s1">'929'</span><span class="w"> </span><span class="p">}],</span><span class="w"> </span><span class="s1">'current'</span><span class="p">);</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1">// After: with the record it runs on</span>
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nx">flexygo</span><span class="p">.</span><span class="nx">nav</span><span class="p">.</span><span class="nx">execProcess</span><span class="p">(</span><span class="s1">'MyProcess'</span><span class="p">,</span><span class="w"> </span><span class="s1">'MyObject'</span><span class="p">,</span><span class="w"> </span><span class="nx">objectWhere</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="s1">'current'</span><span class="p">);</span>
 </span></code></pre></div>
-<p><code>objectWhere</code> is the record's, the same one the screen showing it uses.</p>
 </li>
 <li>
-<p><strong>Leave the parameter visible and not locked</strong>, if it really has to receive a value from outside. Then the value sent is used.</p>
+<p>Or <strong>do not pass the object</strong>, if the process does not work on a record: without an object, <code>{{Field}}</code> is filled with the value sent.</p>
 </li>
-<li>
-<p><strong>Split the two uses into two processes</strong>: one bound to the record, with the <code>{{Field}}</code> default value, and another to run directly, without that default value.</p>
-</li>
-</ol>
+</ul>
+<h3 id="2-it-runs-on-the-record-but-sends-another-value-for-the-field">2. It runs on the record, but sends another value for the field<a class="headerlink" href="#2-it-runs-on-the-record-but-sends-another-value-for-the-field" title="Permanent link">¶</a></h3>
+<p>The process receives the record's <strong>current</strong> value instead of the one you send, with no warning. This happens with a status change, for example: the <code>StatusId</code> parameter is locked with default value <code>{{StatusId}}</code>, and the code sends the new status.</p>
+<ul>
+<li>If the parameter carries a <strong>new value</strong>, its default value cannot be the record's field. Leave it <strong>without a default value</strong>, or use a name that only the page gives (<code>{{NewStatusId}}</code>) and pass it under that name in the defaults.</li>
+<li>If you need both, the current value and the new one, use <strong>two parameters</strong>: one with <code>{{StatusId}}</code> and another for the new one.</li>
+</ul>
+<h3 id="3-it-acts-on-behalf-of-another-user-or-employee">3. It acts on behalf of another user or employee<a class="headerlink" href="#3-it-acts-on-behalf-of-another-user-or-employee" title="Permanent link">¶</a></h3>
+<p>The process receives the signed-in user instead of the one you send. This happens when the parameter's default value is <code>{{currentReference}}</code> and the code sends another, for example:</p>
+<ul>
+<li>a clock-in terminal where each employee types their code;</li>
+<li>a manager doing something on another employee's record.</li>
+</ul>
+<p>How to adapt it:</p>
+<ul>
+<li>Remove <code>{{currentReference}}</code> from the default value, or use a name that only the page gives (<code>{{EmployeeId}}</code>). The value sent is then accepted.</li>
+<li><strong>Check inside the process</strong> that the signed-in user may act on that employee, for example by their role. Before, any user could send another employee and the process accepted it; that check now belongs to the process.</li>
+</ul>
+<h3 id="4-a-locked-fixed-value-the-caller-wants-to-change">4. A locked fixed value the caller wants to change<a class="headerlink" href="#4-a-locked-fixed-value-the-caller-wants-to-change" title="Permanent link">¶</a></h3>
+<p>A <strong>locked</strong> parameter with a fixed value, for example <code>2</code>, always receives that value even if you send another.</p>
+<ul>
+<li>If the caller must be able to change it, <strong>unlock it</strong>. A fixed value in a hidden, unlocked parameter accepts the value sent.</li>
+<li>If it must show in the form without being editable and still come from outside, use a name that only the page gives (<code>{{InitialStatus}}</code>) instead of the fixed value.</li>
+</ul>
+<h3 id="5-jsforparams-or-loadprocessname-change-a-hidden-or-locked-parameter">5. <code>JSforParams</code> or <code>LoadProcessName</code> change a hidden or locked parameter<a class="headerlink" href="#5-jsforparams-or-loadprocessname-change-a-hidden-or-locked-parameter" title="Permanent link">¶</a></h3>
+<p>If the script changes the value of a parameter whose value the server decides, the change is ignored when the process runs.</p>
+<ul>
+<li>The same rule applies: the parameter the script calculates must not have a record field or user data as its default value. Leave it without a default value or with a name that only the page gives.</li>
+<li>Or do that calculation <strong>inside the process</strong>, where the value cannot be tampered with.</li>
+</ul>
+<h3 id="6-the-record-field-is-empty-and-the-page-used-to-fill-it">6. The record field is empty and the page used to fill it<a class="headerlink" href="#6-the-record-field-is-empty-and-the-page-used-to-fill-it" title="Permanent link">¶</a></h3>
+<p>If the record's field is empty, the parameter arrives empty even if the page sends a default value with the same name. That value used to be taken.</p>
+<ul>
+<li>Use a name for the page value that is not a record field (<code>{{RequestIdFromPage}}</code>), or calculate the value inside the process.</li>
+</ul>
+<h3 id="7-chained-processes">7. Chained processes<a class="headerlink" href="#7-chained-processes" title="Permanent link">¶</a></h3>
+<p>The second process in a chain (<code>AfterExec</code>) runs on the same record. Its hidden parameters with <code>{{Field}}</code> take the record's value, not what the first process calculated.</p>
+<ul>
+<li>If the second one needs a calculated value, its default value must not be the record's field (cases 2 and 5).</li>
+</ul>
+<h2 id="if-a-parameter-must-be-forced-for-some-users-and-free-for-others">If a parameter must be forced for some users and free for others<a class="headerlink" href="#if-a-parameter-must-be-forced-for-some-users-and-free-for-others" title="Permanent link">¶</a></h2>
+<p>The parameter's configuration cannot express "forced except for this role". There are two ways to solve it:</p>
+<ul>
+<li><strong>Inside the process</strong>: receive the value and check who sends it.</li>
+<li><strong>With two processes</strong>: one with the forced value and one without it, each with its own security.</li>
+</ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Removing <code>{{Field}}</code> from the default value also makes the value sent be accepted, but then the process form no longer fills it in from the record.</p>
+<p>Removing <code>{{Field}}</code> from the default value makes the value sent accepted, but then the process form no longer fills it from the record. If the form needs it, use a name that only the page gives or a second parameter.</p>
 </div>
 
 
@@ -9922,9 +10082,96 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#solution" class="md-nav__link">
+  <a href="#when-the-server-decides" class="md-nav__link">
     <span class="md-ellipsis">
-      Solution
+      When the server decides
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cases-and-how-to-adapt-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      Cases and how to adapt them
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cases and how to adapt them">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-it-runs-with-an-object-but-no-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. It runs with an object but no record
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-it-runs-on-the-record-but-sends-another-value-for-the-field" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. It runs on the record, but sends another value for the field
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-it-acts-on-behalf-of-another-user-or-employee" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. It acts on behalf of another user or employee
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-a-locked-fixed-value-the-caller-wants-to-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. A locked fixed value the caller wants to change
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-jsforparams-or-loadprocessname-change-a-hidden-or-locked-parameter" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. JSforParams or LoadProcessName change a hidden or locked parameter
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-the-record-field-is-empty-and-the-page-used-to-fill-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. The record field is empty and the page used to fill it
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-chained-processes" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Chained processes
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#if-a-parameter-must-be-forced-for-some-users-and-free-for-others" class="md-nav__link">
+    <span class="md-ellipsis">
+      If a parameter must be forced for some users and free for others
     </span>
   </a>
   
