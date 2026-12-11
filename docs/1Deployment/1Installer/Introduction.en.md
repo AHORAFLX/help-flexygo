@@ -22,4 +22,6 @@ The installer covers the following scenarios:
 
 - **[Migration](Migration.md)** — Migration of existing projects or applications from .NET Framework to Flexygo (modern .NET).
 
+- **[Prepare machine](PrepareEnvironment.md)** — Review of the computer before developing or deploying: which programs and tools are missing or have a newer version, and installing them from the same screen.
+
 - **[Uninstall](Uninstall.md)** — Clean removal of an existing installation, including its IIS sites and associated databases.
