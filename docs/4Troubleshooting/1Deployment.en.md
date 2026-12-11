@@ -90,6 +90,24 @@ Diagnostic guide for the most common problems when configuring and starting up F
     The requirements for a deployment with a proxy in front are in [Deployment behind a reverse proxy](../1Deployment/6ReverseProxy/index.md).
 
 
+### WebSockets fail from outside and work inside the server
+
+**Symptom:** from outside, the browser console shows a WebSocket connection error to `…/hubs/generic` or `…/_blazor`, and in **Network**, filtering by **WS**, those requests do not answer **101**. Inside the server, against IIS, they work.
+
+**Cause:** there is a reverse proxy in front (Apache, nginx, ARR, a WAF) that does not let the request to switch to WebSocket through.
+
+**Solution:** configure the proxy to let WebSockets through. The steps for each proxy are in [WebSockets and path case behind a reverse proxy](../1Deployment/6ReverseProxy/WebSocketsAndPathCase.md). If they do not work inside the server either, install the **WebSocket Protocol** feature on IIS.
+
+
+### The path with different letter case returns 404
+
+**Symptom:** `https://server/myapp` works, but `https://server/MYAPP` or `https://server/MyApp` returns **404**. Against IIS, both work.
+
+**Cause:** there is a reverse proxy in front, usually Apache or nginx, that is case-sensitive on the path. IIS is not, but the request never reaches it: the 404 comes from the proxy.
+
+**Solution:** make the proxy redirect any letter-case combination to the correctly written path. See [WebSockets and path case behind a reverse proxy](../1Deployment/6ReverseProxy/WebSocketsAndPathCase.md).
+
+
 ### Access auditing always records the same IP
 
 **Symptom:** All sign-ins appear with the same IP address, or the per-user IP restrictions block people they should not.

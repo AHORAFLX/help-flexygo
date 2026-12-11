@@ -1,0 +1,199 @@
+# WebSockets y mayúsculas en la ruta tras un proxy inverso
+
+Cuando hay un proxy inverso delante del IIS (Apache, nginx, otro IIS con ARR, un FortiWeb u otro WAF), aparecen dos problemas que no se ven desde el propio servidor:
+
+1. **Los WebSockets fallan desde fuera** y funcionan dentro del servidor.
+2. **La ruta con otras mayúsculas da 404**: `/MIAPP` falla y `/miapp` funciona.
+
+Las dos cosas se arreglan **en el proxy**, no en Flexygo. Esta página explica cómo reconocerlas, cómo comprobarlas y qué configurar en cada proxy.
+
+!!! warning "Requisito del proxy"
+    Si hay un proxy inverso delante de Flexygo, **debe dejar pasar WebSockets** y **no distinguir mayúsculas en la ruta** de la aplicación. Además debe reenviar las cabeceras que explica [Despliegue tras un proxy inverso](index.md).
+
+---
+
+## Síntomas
+
+### Los WebSockets fallan desde fuera
+
+- Desde fuera, la consola del navegador muestra un error como `WebSocket connection to 'wss://…/miapp/hubs/generic?id=…' failed` (o en `/_blazor`).
+- Dentro del servidor, entrando por `localhost` o por la IP del IIS, no aparece el error.
+
+Flexygo usa WebSockets (SignalR) en `/hubs/generic` y `/_blazor`. Cuando no pueden abrirse, SignalR intenta otros transportes, más lentos, y lo que depende de ellos funciona peor o no funciona.
+
+### La ruta con otras mayúsculas da 404
+
+- `https://servidor/miapp` funciona y `https://servidor/MIAPP` o `https://servidor/MiApp` devuelve **404**.
+- Dentro del servidor, contra el IIS, las dos funcionan.
+
+**Por qué pasa:** el IIS no distingue mayúsculas en la ruta, pero Apache y nginx sí. La regla del proxy solo reconoce la ruta tal como está escrita en su configuración; con otras mayúsculas no la reconoce, la petición no llega al IIS y el 404 lo devuelve el propio proxy.
+
+---
+
+## Cómo comprobarlo
+
+### Qué proxy hay delante
+
+Mira las cabeceras de la respuesta desde fuera, en las herramientas de desarrollo del navegador (++f12++ → **Red** → la primera petición → **Encabezados de respuesta**) o con `curl`:
+
+```bash
+curl -I https://servidor/miapp/
+```
+
+Una pista habitual es una respuesta con `Server: Apache` y a la vez `X-Powered-By: ASP.NET`: la respuesta sale del IIS y pasa por un Apache. Algunos proxies no se anuncian; si no hay cabecera `Server` que lo diga, pregunta a quien administre la red.
+
+### Si los WebSockets pasan
+
+1. Abre la aplicación **desde fuera**.
+2. Abre las herramientas de desarrollo (++f12++) → **Red**, filtra por **WS** (en versiones recientes de Chrome, **Socket**) y recarga la página.
+3. Selecciona la petición a `hubs/generic` o a `_blazor` y mira su estado:
+    - **101 Switching Protocols**: el WebSocket se ha abierto. El proxy lo deja pasar.
+    - **Cualquier otro código** (400, 404, 502, 503) o una petición fallida: el proxy no deja pasar el WebSocket.
+
+Repite la prueba dentro del servidor, contra el IIS. Si dentro da 101 y desde fuera no, el problema está en el proxy. Si tampoco da 101 dentro, falta la característica **Protocolo WebSocket** en el IIS de la aplicación ([ver abajo](#iis-de-la-aplicacion)).
+
+### Si la ruta distingue mayúsculas
+
+```bash
+curl -I https://servidor/miapp/
+curl -I https://servidor/MIAPP/
+```
+
+Si la primera responde y la segunda da 404 (normalmente con `Server` del proxy), el proxy distingue mayúsculas.
+
+---
+
+## Configuración
+
+En los ejemplos, `/miapp` es la ruta de la aplicación en el IIS e `IP_DEL_IIS` la dirección del IIS tal como la ve el proxy. Cámbialas por las tuyas y escribe la ruta con las mismas mayúsculas que la aplicación del IIS.
+
+### Apache
+
+**1. Activa los módulos.** En Debian y Ubuntu:
+
+```bash
+sudo a2enmod proxy proxy_http proxy_wstunnel rewrite headers
+sudo systemctl reload apache2
+```
+
+En otras distribuciones se cargan con `LoadModule` (en Red Hat y derivados, en `/etc/httpd/conf.modules.d/`). Si el IIS va por `https`, activa también `ssl`.
+
+**2. Configura el sitio.** Dentro del `<VirtualHost>` que publica la aplicación:
+
+```apache
+ProxyPreserveHost On
+ProxyTimeout 3600
+RequestHeader set X-Forwarded-Proto "https"
+
+RewriteEngine On
+
+# 1. Otra combinación de mayúsculas: redirige a la ruta bien escrita
+RewriteCond %{REQUEST_URI} !^/miapp(/|$)
+RewriteRule ^/miapp(/.*)?$ /miapp$1 [NC,R=301,L]
+
+# 2. WebSockets hacia el IIS
+RewriteCond %{HTTP:Upgrade} =websocket [NC]
+RewriteCond %{HTTP:Connection} upgrade [NC]
+RewriteRule ^/miapp/(.*) ws://IP_DEL_IIS/miapp/$1 [P,L,NC]
+
+# 3. El resto de peticiones
+ProxyPass        /miapp http://IP_DEL_IIS/miapp
+ProxyPassReverse /miapp http://IP_DEL_IIS/miapp
+```
+
+Recarga Apache (`sudo systemctl reload apache2`) y repite las [comprobaciones](#como-comprobarlo).
+
+| Directiva | Para qué sirve |
+|-----------|----------------|
+| `ProxyPreserveHost On` | Pasa al IIS el nombre con el que entró el usuario, no la IP del `ProxyPass` |
+| `ProxyTimeout 3600` | Segundos que el proxy espera al IIS. Un valor corto corta los procesos e informes largos |
+| `RequestHeader set X-Forwarded-Proto "https"` | Solo si Apache termina el TLS. Sin ella, la aplicación entra en un [bucle de redirecciones](index.md) |
+| Regla 1 | La condición, sin `[NC]`, deja fuera la ruta bien escrita; la regla, con `[NC]`, recoge cualquier otra combinación y la redirige con un 301, sin tocar el resto de la URL ni la consulta |
+| Regla 2 | Las peticiones con `Upgrade: websocket` se envían como WebSocket (`ws://`) al IIS |
+
+!!! tip "Si el IIS va por https"
+    Usa `wss://` en la regla 2 y `https://` en `ProxyPass` y `ProxyPassReverse`, y añade `SSLProxyEngine On` al `<VirtualHost>`.
+
+!!! info "Apache 2.4.47 o posterior"
+    Desde la 2.4.47, `mod_proxy_http` puede encargarse él mismo de los WebSockets. En lugar de la regla 2 basta con añadir `upgrade=websocket` al `ProxyPass`, y ya no hace falta `proxy_wstunnel`:
+
+    ```apache
+    ProxyPass        /miapp http://IP_DEL_IIS/miapp upgrade=websocket
+    ProxyPassReverse /miapp http://IP_DEL_IIS/miapp
+    ```
+
+    La versión se ve con `apache2 -v` (o `httpd -v`).
+
+### nginx
+
+Fuera del bloque `server` (en el contexto `http`):
+
+```nginx
+map $http_connection $connection_upgrade {
+    "~*Upgrade" $http_connection;
+    default     keep-alive;
+}
+```
+
+Dentro del bloque `server` que publica la aplicación:
+
+```nginx
+# Ruta bien escrita: al IIS, con WebSockets
+location ^~ /miapp/ {
+    proxy_pass         http://IP_DEL_IIS;
+    proxy_http_version 1.1;
+    proxy_set_header   Upgrade           $http_upgrade;
+    proxy_set_header   Connection        $connection_upgrade;
+    proxy_set_header   Host              $host;
+    proxy_set_header   X-Forwarded-Proto $scheme;
+    proxy_set_header   X-Forwarded-For   $proxy_add_x_forwarded_for;
+    proxy_read_timeout 3600s;
+}
+
+# Otra combinación de mayúsculas, o sin barra final: redirige a la ruta bien escrita
+location ~* ^/miapp(?:/(.*))?$ {
+    return 301 /miapp/$1$is_args$args;
+}
+```
+
+Comprueba la sintaxis y recarga: `sudo nginx -t && sudo systemctl reload nginx`.
+
+| Directiva | Para qué sirve |
+|-----------|----------------|
+| `proxy_http_version 1.1` + `Upgrade` + `Connection` | Sin ellas nginx no reenvía la petición de cambio a WebSocket. Desde nginx 1.29.7 la 1.1 ya es la versión por defecto; dejarla escrita no molesta |
+| `proxy_read_timeout 3600s` | nginx cierra la conexión si el IIS no envía nada en 60 segundos (el valor por defecto) |
+| `^~` en el primer `location` | Si la ruta bien escrita coincide con él, nginx no mira las expresiones regulares. Sin `^~`, el `location ~*` también la recogería y la redirigiría a sí misma sin fin |
+| `location ~*` | Expresión regular **sin distinguir mayúsculas**: recoge `/MIAPP`, `/MiApp/…` y `/miapp` sin barra, y los redirige con un 301 conservando el resto de la ruta y la consulta |
+
+### IIS con ARR
+
+Si el proxy es otro IIS con Application Request Routing (ARR):
+
+- Instala la característica **Protocolo WebSocket** en **los dos IIS**: el del proxy y el de la aplicación ([cómo](#iis-de-la-aplicacion)). Con ella instalada en los dos, ARR deja pasar los WebSockets.
+- Las reglas de URL Rewrite que usa ARR no distinguen mayúsculas por defecto (atributo `ignoreCase`), y el IIS tampoco, así que con ARR el segundo problema no suele aparecer. Si aparece, revisa que la regla no tenga `ignoreCase="false"`.
+- ARR no añade `X-Forwarded-Proto`: ver [Despliegue tras un proxy inverso](index.md#arr-de-iis).
+
+### FortiWeb, WAF y cortafuegos
+
+Un WAF o un cortafuegos de aplicación puede bloquear la petición de cambio a WebSocket aunque el resto de la aplicación funcione. En la política que protege la ruta de la aplicación:
+
+- **Permite WebSocket** para esa ruta.
+- Si la política compara la ruta, haz que **no distinga mayúsculas**, o redirige las otras combinaciones a la ruta bien escrita como en los ejemplos de Apache y nginx.
+- Si el equipo tiene un tiempo máximo de sesión o de inactividad, súbelo como en `ProxyTimeout`.
+
+Los nombres de las opciones cambian con cada fabricante y versión: consulta su documentación.
+
+### IIS de la aplicación
+
+El IIS que ejecuta Flexygo necesita la característica **Protocolo WebSocket**. Sin ella fallan los WebSockets también dentro del servidor.
+
+- **Windows Server**: Administrador del servidor → **Agregar roles y características** → **Servidor web (IIS)** → **Servidor web** → **Desarrollo de aplicaciones** → **Protocolo WebSocket**.
+- **Windows 10/11**: **Panel de control** → **Programas** → **Activar o desactivar las características de Windows** → **Internet Information Services** → **Servicios World Wide Web** → **Características de desarrollo de aplicaciones** → **Protocolo WebSocket**.
+
+---
+
+## Más información
+
+- [Despliegue tras un proxy inverso](index.md): las cabeceras que debe reenviar cualquier proxy y los proxies de confianza.
+- [Requisitos del sistema](../SystemRequirements.md).
+- Documentación oficial: [Apache mod_proxy](https://httpd.apache.org/docs/2.4/mod/mod_proxy.html), [Apache mod_proxy_wstunnel](https://httpd.apache.org/docs/2.4/mod/mod_proxy_wstunnel.html), [Apache mod_rewrite](https://httpd.apache.org/docs/2.4/rewrite/flags.html), [nginx y WebSocket](https://nginx.org/en/docs/http/websocket.html), [nginx `location`](https://nginx.org/en/docs/http/ngx_http_core_module.html#location), [ASP.NET Core con nginx](https://learn.microsoft.com/aspnet/core/host-and-deploy/linux-nginx), [WebSocket en IIS](https://learn.microsoft.com/iis/configuration/system.webserver/websocket).

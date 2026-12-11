@@ -6,6 +6,10 @@
 
     See the full [Installer](./1Deployment/1Installer/Introduction.md) guide to learn about all its options (IIS, Docker, migration, uninstall).
 
+!!! warning "Is there a reverse proxy in front of IIS?"
+    If WebSockets fail from outside and work inside the server, or if the path written with different letter case (`/MYAPP` instead of `/myapp`) returns 404, the proxy (Apache, nginx, ARR, a WAF) must let WebSockets through and must not be case-sensitive on the path.
+    👉 [WebSockets and path case behind a reverse proxy](./1Deployment/6ReverseProxy/WebSocketsAndPathCase.md)
+
 Flexygo is an AI Low-Code platform to build products fast thanks to it's easy to use interface, you can build anything with little to no knowdlege about HTML, CSS, JS or C#. But if you ever want to develop more complex applications you'll have access to all of them so you can create the exact idea you had in mind.
 
 <ul class="fh-home-cards">

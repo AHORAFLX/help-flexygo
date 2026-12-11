@@ -10,6 +10,10 @@ title: Introducción a Flexygo
 
     Consulta la guía completa del [Instalador](./1Deployment/1Installer/Introduction.md) para conocer todas sus opciones (IIS, Docker, migración, desinstalación).
 
+!!! warning "¿Hay un proxy inverso delante del IIS?"
+    Si los WebSockets fallan desde fuera y funcionan dentro del servidor, o si la ruta escrita con otras mayúsculas (`/MIAPP` en lugar de `/miapp`) da 404, el proxy (Apache, nginx, ARR, un WAF) debe dejar pasar WebSockets y no distinguir mayúsculas en la ruta.
+    👉 [WebSockets y mayúsculas en la ruta tras un proxy inverso](./1Deployment/6ReverseProxy/WebSocketsAndPathCase.md)
+
 Flexygo es una plataforma Low-Code con IA para crear productos de forma rápida gracias a su interfaz fácil de usar. Puedes construir prácticamente cualquier cosa con poco o ningún conocimiento de HTML, CSS, JS o C#. No obstante, si en algún momento necesitas desarrollar aplicaciones más complejas, tendrás acceso completo a todas estas tecnologías para poder crear exactamente la idea que tienes en mente.
 
 <ul class="fh-home-cards">
