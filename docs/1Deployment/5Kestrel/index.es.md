@@ -115,6 +115,11 @@ El navegador, la WebAPI (`/webapi`, `/token`) y el servidor MCP (`/mcp`) solo ha
 Crea el archivo `/etc/nginx/sites-available/flexygo`:
 
 ```nginx
+map $http_connection $connection_upgrade {
+    "~*Upgrade" $http_connection;
+    default     keep-alive;
+}
+
 server {
     listen 80;
     server_name tu-dominio.com;
@@ -123,7 +128,7 @@ server {
         proxy_pass         http://localhost:7111;
         proxy_http_version 1.1;
         proxy_set_header   Upgrade $http_upgrade;
-        proxy_set_header   Connection keep-alive;
+        proxy_set_header   Connection $connection_upgrade;
         proxy_set_header   Host $host;
         proxy_set_header   X-Real-IP $remote_addr;
         proxy_set_header   X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -132,6 +137,8 @@ server {
     }
 }
 ```
+
+El bloque `map` hace que la cabecera `Connection` lleve `Upgrade` cuando el navegador abre un WebSocket y `keep-alive` en el resto de peticiones: con `keep-alive` fijo, los WebSockets de Flexygo no pasan. Ver [WebSockets y mayúsculas en la ruta tras un proxy inverso](../6ReverseProxy/WebSocketsAndPathCase.md).
 
 Activa la configuración y recarga nginx:
 

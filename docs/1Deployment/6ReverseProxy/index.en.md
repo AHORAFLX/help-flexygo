@@ -1,6 +1,9 @@
 # Deployment behind a reverse proxy
 
-It is common to place a reverse proxy in front of Flexygo —nginx, IIS ARR, Cloudflare or a load balancer— to terminate TLS, publish several applications under the same domain or distribute load. It is compatible with both deployment modes, IIS and Kestrel, but **the proxy must be configured**: without that, the application cannot know what the original request looked like and behaves as if all traffic arrived unencrypted.
+It is common to place a reverse proxy in front of Flexygo —Apache, nginx, IIS ARR, Cloudflare or a load balancer— to terminate TLS, publish several applications under the same domain or distribute load. It is compatible with both deployment modes, IIS and Kestrel, but **the proxy must be configured**: without that, the application cannot know what the original request looked like and behaves as if all traffic arrived unencrypted.
+
+!!! warning "WebSockets and path case"
+    The proxy also **must let WebSockets through** and **must not be case-sensitive on the path**. Otherwise WebSockets fail from outside even though they work inside the server, and the path written with different letter case returns 404. Symptoms, checks and the configuration for Apache, nginx, ARR and WAFs are in [WebSockets and path case](WebSocketsAndPathCase.md).
 
 ---
 

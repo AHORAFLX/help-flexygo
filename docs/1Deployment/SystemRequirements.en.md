@@ -12,6 +12,7 @@ Before you begin, make sure your environment has:
 - **SQL Server 2017 or later** (can also optionally be installed from the installer)
 - **.NET Hosting Bundle**: the **ASP.NET Core 10** one from version 10.1 on (10.0 uses the .NET 9 one). The installer installs it if it is missing; to update an application you already have, see [Install .NET 10 before updating to 10.1](3Updater/Net10Runtime.md)
 - **Administrator permissions** on the machine
+- **Reverse proxy**, if there is one in front of IIS: it must let **WebSockets** through and must not be case-sensitive on the path ([see below](#websocket))
 
 ---
 
@@ -29,6 +30,9 @@ In advanced mode, the installer offers automatic options to:
 For Flexygo to work correctly, you must enable **WebSocket** in the Windows features:
 
 Go to **Control Panel → Programs → Turn Windows features on or off** and make sure **WebSocket** is enabled under the IIS features.
+
+!!! warning "With a reverse proxy in front"
+    If there is a reverse proxy in front of IIS (Apache, nginx, another IIS with ARR, a FortiWeb or another WAF), it **must let WebSockets through and must not be case-sensitive on the application path**. Otherwise WebSockets fail from outside even though they work inside the server, and the path written with different letter case returns 404. See [WebSockets and path case behind a reverse proxy](6ReverseProxy/WebSocketsAndPathCase.md).
 
 ---
 

@@ -111,6 +111,24 @@ Antes de subirlo, mira si la operación se puede acortar: una llamada que tarda 
     Los requisitos de un despliegue con proxy delante están en [Despliegue tras un proxy inverso](../1Deployment/6ReverseProxy/index.md).
 
 
+### Los WebSockets fallan desde fuera y funcionan dentro del servidor
+
+**Síntoma:** desde fuera, la consola del navegador muestra un error de conexión WebSocket a `…/hubs/generic` o `…/_blazor`, y en **Red**, filtrando por **WS**, esas peticiones no responden **101**. Dentro del servidor, contra el IIS, sí funcionan.
+
+**Causa:** hay un proxy inverso delante (Apache, nginx, ARR, un WAF) que no deja pasar la petición de cambio a WebSocket.
+
+**Solución:** configura el proxy para que deje pasar WebSockets. Los pasos para cada proxy están en [WebSockets y mayúsculas en la ruta tras un proxy inverso](../1Deployment/6ReverseProxy/WebSocketsAndPathCase.md). Si tampoco funcionan dentro del servidor, instala la característica **Protocolo WebSocket** en el IIS.
+
+
+### La ruta con otras mayúsculas da 404
+
+**Síntoma:** `https://servidor/miapp` funciona, pero `https://servidor/MIAPP` o `https://servidor/MiApp` da **404**. Contra el IIS, las dos funcionan.
+
+**Causa:** hay un proxy inverso delante, normalmente Apache o nginx, que distingue mayúsculas en la ruta. El IIS no las distingue, pero la petición no le llega: el 404 lo devuelve el proxy.
+
+**Solución:** haz que el proxy redirija cualquier combinación de mayúsculas a la ruta bien escrita. Ver [WebSockets y mayúsculas en la ruta tras un proxy inverso](../1Deployment/6ReverseProxy/WebSocketsAndPathCase.md).
+
+
 ### La auditoría de accesos registra siempre la misma IP
 
 **Síntoma:** Todos los inicios de sesión aparecen con la misma dirección IP, o las restricciones de IP por usuario bloquean a quien no deberían.

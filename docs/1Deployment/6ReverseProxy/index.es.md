@@ -1,6 +1,9 @@
 # Despliegue tras un proxy inverso
 
-Es habitual colocar un proxy inverso delante de Flexygo —nginx, ARR de IIS, Cloudflare o un balanceador— para terminar el TLS, publicar varias aplicaciones bajo un mismo dominio o repartir carga. Es compatible con los dos modos de despliegue, IIS y Kestrel, pero **exige configurar el proxy**: sin ello la aplicación no puede saber cómo era la petición original y se comporta como si todo el tráfico llegara sin cifrar.
+Es habitual colocar un proxy inverso delante de Flexygo —Apache, nginx, ARR de IIS, Cloudflare o un balanceador— para terminar el TLS, publicar varias aplicaciones bajo un mismo dominio o repartir carga. Es compatible con los dos modos de despliegue, IIS y Kestrel, pero **exige configurar el proxy**: sin ello la aplicación no puede saber cómo era la petición original y se comporta como si todo el tráfico llegara sin cifrar.
+
+!!! warning "WebSockets y mayúsculas en la ruta"
+    Además, el proxy **debe dejar pasar WebSockets** y **no distinguir mayúsculas en la ruta**. Si no, los WebSockets fallan desde fuera aunque funcionen dentro del servidor, y la ruta escrita con otras mayúsculas da 404. Síntomas, comprobaciones y configuración de Apache, nginx, ARR y WAF en [WebSockets y mayúsculas en la ruta](WebSocketsAndPathCase.md).
 
 ---
 
