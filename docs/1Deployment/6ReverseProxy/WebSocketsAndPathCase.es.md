@@ -112,7 +112,7 @@ Recarga Apache (`sudo systemctl reload apache2`) y repite las [comprobaciones](#
 | Regla 2 | Las peticiones con `Upgrade: websocket` se envían como WebSocket (`ws://`) al IIS |
 
 !!! tip "Si el IIS va por https"
-    Usa `wss://` en la regla 2 y `https://` en `ProxyPass` y `ProxyPassReverse`, y añade `SSLProxyEngine On` al `<VirtualHost>`.
+    Usa `wss://` en la regla 2 y `https://` en `ProxyPass` y `ProxyPassReverse`, y añade `SSLProxyEngine On` al `<VirtualHost>`. Si el certificado del IIS no es de confianza para Apache, ver [más abajo](#iis-certificate).
 
 !!! info "Apache 2.4.47 o posterior"
     Desde la 2.4.47, `mod_proxy_http` puede encargarse él mismo de los WebSockets. En lugar de la regla 2 basta con añadir `upgrade=websocket` al `ProxyPass`, y ya no hace falta `proxy_wstunnel`:
@@ -123,6 +123,45 @@ Recarga Apache (`sudo systemctl reload apache2`) y repite las [comprobaciones](#
     ```
 
     La versión se ve con `apache2 -v` (o `httpd -v`).
+
+#### Si el certificado del IIS es interno, autofirmado, caducado o de otro nombre { #iis-certificate }
+
+Con el IIS por `https`, Apache comprueba el certificado que le presenta el IIS. Si ha caducado o no lleva el nombre al que se conecta Apache, corta la conexión y responde **502 Bad Gateway** (Proxy Error) en toda la aplicación, no solo en los WebSockets. El motivo queda en el registro de errores de Apache.
+
+**Recomendado: confiar en el certificado interno.** Guarda en el servidor de Apache, en formato PEM, el certificado de la entidad interna que firmó el del IIS (o el del propio IIS, si es autofirmado), y añade al `<VirtualHost>`:
+
+```apache
+SSLProxyEngine On
+SSLProxyVerify require
+SSLProxyCACertificateFile "/etc/ssl/certs/ca-interna.pem"
+```
+
+- Conéctate al IIS por el nombre que lleva su certificado: en la regla 2 y en `ProxyPass` y `ProxyPassReverse`, cambia `IP_DEL_IIS` por ese nombre (`wss://iis.interno/miapp/…`, `https://iis.interno/miapp`) y haz que resuelva, en el servidor de Apache, a la IP del IIS (DNS interno o `/etc/hosts`). Apache compara con el certificado el nombre de la URL a la que se conecta; con la IP, la comprobación falla.
+- Si entre la entidad interna y el certificado del IIS hay una entidad intermedia, incluye también su certificado en el fichero y sube `SSLProxyVerifyDepth` a `2`.
+- Si el certificado ha caducado, renuévalo: confiar en él no evita la comprobación de la fecha.
+
+**Alternativa: no comprobar el certificado.**
+
+```apache
+SSLProxyEngine On
+SSLProxyVerify none
+SSLProxyCheckPeerCN off
+SSLProxyCheckPeerName off
+SSLProxyCheckPeerExpire off
+```
+
+!!! warning "Así Apache no comprueba con quién habla"
+    Con estas directivas Apache acepta cualquier certificado: no mira quién lo firmó, a qué nombre está ni si ha caducado, así que no sabe si al otro lado está el IIS. Úsalo solo si entre Apache y el IIS hay una red interna de confianza.
+
+Ninguna de estas directivas activa los WebSockets: sigue haciendo falta la regla 2 (con `wss://`) o `upgrade=websocket` en el `ProxyPass`.
+
+| Directiva | Para qué sirve |
+|-----------|----------------|
+| [`SSLProxyVerify`](https://httpd.apache.org/docs/2.4/mod/mod_ssl.html#sslproxyverify) | `require` exige un certificado válido firmado por una entidad conocida; `none`, el valor por defecto, no lo exige |
+| [`SSLProxyCACertificateFile`](https://httpd.apache.org/docs/2.4/mod/mod_ssl.html#sslproxycacertificatefile) | Fichero PEM con los certificados de las entidades en las que Apache confía para los servidores a los que reenvía |
+| [`SSLProxyVerifyDepth`](https://httpd.apache.org/docs/2.4/mod/mod_ssl.html#sslproxyverifydepth) | Entidades intermedias que admite. Con `1`, el valor por defecto, el certificado puede ser autofirmado o estar firmado directamente por una entidad del fichero |
+| [`SSLProxyCheckPeerName`](https://httpd.apache.org/docs/2.4/mod/mod_ssl.html#sslproxycheckpeername) y [`SSLProxyCheckPeerCN`](https://httpd.apache.org/docs/2.4/mod/mod_ssl.html#sslproxycheckpeercn) | Comparan el nombre de la URL con el del certificado. Activadas por defecto; si no coincide, 502. Desde la 2.4.21, con cualquiera de las dos en `off` no se comprueba el nombre |
+| [`SSLProxyCheckPeerExpire`](https://httpd.apache.org/docs/2.4/mod/mod_ssl.html#sslproxycheckpeerexpire) | Comprueba si el certificado ha caducado. Activada por defecto; si ha caducado, 502 |
 
 ### nginx
 
@@ -192,8 +231,45 @@ El IIS que ejecuta Flexygo necesita la característica **Protocolo WebSocket**. 
 
 ---
 
+## El servidor de Flexygo debe abrir su propia URL pública { #public-url }
+
+Si `FrontendEndpoint` (en el appsettings del Backend) o `BackendEndpoint` (en el del Frontend) tienen la URL pública, la que pasa por el proxy, el propio servidor de Flexygo tiene que poder abrirla:
+
+- El **Backend** usa `FrontendEndpoint` para comprobar que el Frontend responde y averiguar su carpeta, para enviarle los avisos en tiempo real (SignalR) y, si están en máquinas distintas, para leer ficheros del Frontend. También construye con ella los enlaces de los correos de confirmación de cuenta y las direcciones de retorno de los tokens de Google, Office y correo: por eso, si los usuarios entran desde fuera, ahí va la URL pública.
+- El **Frontend** usa `BackendEndpoint` para todas sus llamadas a la API del Backend.
+
+Si esas llamadas fallan, lo normal es que, desde el servidor, el nombre no resuelva o la conexión no llegue. Pasa, por ejemplo, cuando el nombre público resuelve a la IP pública y la red no deja volver a entrar por ella desde dentro.
+
+**Síntoma:** desde fuera la aplicación abre, pero no carga datos o no llegan los avisos en tiempo real. En el registro del Backend aparecen mensajes como `Connection error to frontend` o `Frontend is-alive returned HTTP …` con la URL de `FrontendEndpoint`.
+
+**Cómo comprobarlo:** desde el servidor de Flexygo, abre la URL exacta de cada clave. En PowerShell escribe `curl.exe`, porque `curl` a secas es otro comando:
+
+```powershell
+curl.exe -kI https://servidor/miapp/
+curl.exe -kI https://servidor/miapp/api/backend/
+```
+
+- **Cualquier código HTTP**, aunque sea 404: el servidor llega a la URL.
+- **`Could not resolve host`**: el servidor no conoce el nombre.
+- **Tiempo de espera agotado o `Failed to connect`**: el nombre resuelve, pero la conexión no llega.
+
+`-k` omite la comprobación del certificado: aquí solo se mira si el servidor llega a la URL.
+
+**Solución si no llega:** haz que, en el servidor de Flexygo, el nombre público resuelva a la IP interna del proxy:
+
+- con un registro en el **DNS interno**, o
+- con una línea en el fichero **hosts** del servidor (`C:\Windows\System32\drivers\etc\hosts`, editado como administrador):
+
+    ```text
+    IP_INTERNA_DEL_PROXY   servidor
+    ```
+
+Después vacía la caché de DNS (`ipconfig /flushdns`), repite la comprobación y recicla los grupos de aplicaciones del Backend y del Frontend.
+
+---
+
 ## Más información
 
 - [Despliegue tras un proxy inverso](index.md): las cabeceras que debe reenviar cualquier proxy y los proxies de confianza.
 - [Requisitos del sistema](../SystemRequirements.md).
-- Documentación oficial: [Apache mod_proxy](https://httpd.apache.org/docs/2.4/mod/mod_proxy.html), [Apache mod_proxy_wstunnel](https://httpd.apache.org/docs/2.4/mod/mod_proxy_wstunnel.html), [Apache mod_rewrite](https://httpd.apache.org/docs/2.4/rewrite/flags.html), [nginx y WebSocket](https://nginx.org/en/docs/http/websocket.html), [nginx `location`](https://nginx.org/en/docs/http/ngx_http_core_module.html#location), [ASP.NET Core con nginx](https://learn.microsoft.com/aspnet/core/host-and-deploy/linux-nginx), [WebSocket en IIS](https://learn.microsoft.com/iis/configuration/system.webserver/websocket).
+- Documentación oficial: [Apache mod_proxy](https://httpd.apache.org/docs/2.4/mod/mod_proxy.html), [Apache mod_ssl](https://httpd.apache.org/docs/2.4/mod/mod_ssl.html), [Apache mod_proxy_wstunnel](https://httpd.apache.org/docs/2.4/mod/mod_proxy_wstunnel.html), [Apache mod_rewrite](https://httpd.apache.org/docs/2.4/rewrite/flags.html), [nginx y WebSocket](https://nginx.org/en/docs/http/websocket.html), [nginx `location`](https://nginx.org/en/docs/http/ngx_http_core_module.html#location), [ASP.NET Core con nginx](https://learn.microsoft.com/aspnet/core/host-and-deploy/linux-nginx), [WebSocket en IIS](https://learn.microsoft.com/iis/configuration/system.webserver/websocket).

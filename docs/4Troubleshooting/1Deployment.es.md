@@ -22,7 +22,7 @@ Guía de diagnóstico para los problemas más frecuentes al configurar y poner e
    }
    ```
 3. Asegúrate de que la URL incluye el protocolo (`http://` o `https://`) y la ruta virtual si la hay. Si Frontend y Backend están en el mismo servidor, usa una dirección local (`localhost`) y no el dominio público.
-4. Si usas HTTPS, verifica que el certificado SSL es válido y de confianza.
+4. Si `BackendEndpoint` tiene la URL pública, la del proxy, comprueba que el propio servidor puede abrirla: ver [El servidor de Flexygo debe abrir su propia URL pública](../1Deployment/6ReverseProxy/WebSocketsAndPathCase.md#public-url).
 5. Reinicia el pool de aplicaciones del Frontend en IIS.
 
 !!! tip "Asistente de configuración"
