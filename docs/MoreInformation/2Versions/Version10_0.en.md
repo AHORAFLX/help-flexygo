@@ -158,6 +158,10 @@ Tell an AI assistant connected to the Flexygo MCP what application you need: it 
 - **Updater:** The Actualizador configuration applies different permissions to administrators and applications that exchange data.
 - **Deployment:** The installer can deploy a product's data model to an existing database.
 - **Artificial Intelligence:** Wizards clearly notify users when the application restarts or becomes unavailable.
+- **Login:** Users can receive and request verification codes again by SMS during login.
+- **Installation:** Installation continues with the data databases when an existing configuration database is reused.
+- **Interface:** Pages behind an HTTPS proxy once again offer the option to reload after the application restarts.
+- **WebAPI Security:** WebAPI only accepts requests from permitted origins and warns if the configuration contains invalid values.
 
 ## Fixes
 
@@ -200,6 +204,8 @@ Tell an AI assistant connected to the Flexygo MCP what application you need: it 
     - **Deployment:** The application now starts on IIS sites with legacy ASP.NET impersonation.
     - **Artificial Intelligence:** Wizards can filter data views and query their schemas without errors or improper rejections.
     - **Views:** In editable lists in skin 2026, dependent values appear in their corresponding control as soon as the list loads.
+    - **Processes:** Empty stored procedure parameters are once again received as NULL.
+    - **Views:** Lists and views that display code containing $ signs once again load correctly.
 
 ## Deprecated
 
