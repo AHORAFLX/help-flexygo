@@ -158,6 +158,10 @@ Describe a un asistente de IA conectado al MCP de Flexygo qué aplicación neces
 - **Actualizador:** La configuración del Actualizador aplica permisos distintos a administradores y aplicaciones que intercambian datos.
 - **Despliegue:** El instalador puede desplegar el modelo de datos de un producto en una base de datos existente.
 - **Inteligencia artificial:** Los asistentes avisan claramente cuando la aplicación se reinicia o deja de estar disponible.
+- **Inicio de sesión:** Los usuarios pueden recibir y volver a solicitar códigos de verificación por SMS durante el inicio de sesión.
+- **Instalación:** La instalación continúa con las bases de datos de datos cuando se reutiliza una base de configuración existente.
+- **Interfaz:** Las páginas detrás de un proxy HTTPS vuelven a ofrecer la recarga tras reiniciar la aplicación.
+- **Seguridad de la WebAPI:** La WebAPI solo acepta solicitudes desde los orígenes permitidos y avisa si la configuración contiene valores no válidos.
 
 ## Correcciones
 
@@ -200,6 +204,8 @@ Describe a un asistente de IA conectado al MCP de Flexygo qué aplicación neces
     - **Despliegue:** La aplicación ya se inicia en sitios IIS con suplantación ASP.NET heredada.
     - **Inteligencia artificial:** Los asistentes pueden filtrar vistas de datos y consultar sus esquemas sin errores ni rechazos indebidos.
     - **Vistas:** En las listas editables de la skin 2026, los valores dependientes aparecen en su control correspondiente desde que se carga la lista.
+    - **Procesos:** Los parámetros vacíos de los procedimientos almacenados vuelven a recibirse como NULL.
+    - **Vistas:** Las listas y vistas que muestran código con signos $ vuelven a cargar correctamente.
 
 ## Obsoleto
 
