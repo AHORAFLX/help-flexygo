@@ -598,6 +598,8 @@
       
         
       
+        
+      
     
     
     
@@ -713,6 +715,29 @@
   
   <span class="md-ellipsis">
     Installer: Migration Mode
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="1Deployment/1Installer/PrepareEnvironment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Installer: Prepare machine
     
   </span>
   
@@ -1183,6 +1208,8 @@
           
         
       
+        
+      
     
     
     
@@ -1209,6 +1236,11 @@
 
             </a>
             
+              
+              <label class="md-nav__link " for="__nav_2_8" id="__nav_2_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
           </div>
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_8_label" aria-expanded="false">
@@ -1218,6 +1250,29 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="1Deployment/6ReverseProxy/WebSocketsAndPathCase/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WebSockets and path case behind a reverse proxy
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
               
             
           </ul>
@@ -9970,6 +10025,11 @@
 <p>You can download the <strong>official Flexygo installer</strong> to quickly get started with your development environment.
 👉 <a href="https://ayuda.ahora.es/Flexygo/files/flexygoinstallercore.zip">Download installer</a></p>
 <p>See the full <a href="1Deployment/1Installer/Introduction/">Installer</a> guide to learn about all its options (IIS, Docker, migration, uninstall).</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Is there a reverse proxy in front of IIS?</p>
+<p>If WebSockets fail from outside and work inside the server, or if the path written with different letter case (<code>/MYAPP</code> instead of <code>/myapp</code>) returns 404, the proxy (Apache, nginx, ARR, a WAF) must let WebSockets through and must not be case-sensitive on the path.
+👉 <a href="1Deployment/6ReverseProxy/WebSocketsAndPathCase/">WebSockets and path case behind a reverse proxy</a></p>
 </div>
 <p>Flexygo is an AI Low-Code platform to build products fast thanks to it's easy to use interface, you can build anything with little to no knowdlege about HTML, CSS, JS or C#. But if you ever want to develop more complex applications you'll have access to all of them so you can create the exact idea you had in mind.</p>
 <ul class="fh-home-cards">

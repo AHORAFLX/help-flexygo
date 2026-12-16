@@ -9,7 +9,7 @@
         <link rel="prev" href="../5Kestrel/">
       
       
-        <link rel="next" href="../../2ProductDevelopment/1Requirements/">
+        <link rel="next" href="WebSocketsAndPathCase/">
       
       
       <link rel="icon" href="../../docs_assets/images/logos/fl-favicon.ico">
@@ -431,6 +431,8 @@
       
         
       
+        
+      
     
     
     
@@ -546,6 +548,29 @@
   
   <span class="md-ellipsis">
     Instalador: Modo Migración
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1Installer/PrepareEnvironment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Instalador: Preparar equipo
     
   </span>
   
@@ -1018,6 +1043,8 @@
           
         
       
+        
+      
     
     
     
@@ -1044,6 +1071,11 @@
 
             </a>
             
+              
+              <label class="md-nav__link md-nav__link--active" for="__nav_2_8" id="__nav_2_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
           </div>
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_8_label" aria-expanded="true">
@@ -1053,6 +1085,29 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="WebSocketsAndPathCase/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WebSockets y mayúsculas en la ruta tras un proxy inverso
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
               
             
           </ul>
@@ -9800,7 +9855,11 @@
 
 
 <h1 id="despliegue-tras-un-proxy-inverso">Despliegue tras un proxy inverso<a class="headerlink" href="#despliegue-tras-un-proxy-inverso" title="Permanent link">¶</a></h1>
-<p>Es habitual colocar un proxy inverso delante de Flexygo —nginx, ARR de IIS, Cloudflare o un balanceador— para terminar el TLS, publicar varias aplicaciones bajo un mismo dominio o repartir carga. Es compatible con los dos modos de despliegue, IIS y Kestrel, pero <strong>exige configurar el proxy</strong>: sin ello la aplicación no puede saber cómo era la petición original y se comporta como si todo el tráfico llegara sin cifrar.</p>
+<p>Es habitual colocar un proxy inverso delante de Flexygo —Apache, nginx, ARR de IIS, Cloudflare o un balanceador— para terminar el TLS, publicar varias aplicaciones bajo un mismo dominio o repartir carga. Es compatible con los dos modos de despliegue, IIS y Kestrel, pero <strong>exige configurar el proxy</strong>: sin ello la aplicación no puede saber cómo era la petición original y se comporta como si todo el tráfico llegara sin cifrar.</p>
+<div class="admonition warning">
+<p class="admonition-title">WebSockets y mayúsculas en la ruta</p>
+<p>Además, el proxy <strong>debe dejar pasar WebSockets</strong> y <strong>no distinguir mayúsculas en la ruta</strong>. Si no, los WebSockets fallan desde fuera aunque funcionen dentro del servidor, y la ruta escrita con otras mayúsculas da 404. Síntomas, comprobaciones y configuración de Apache, nginx, ARR y WAF en <a href="WebSocketsAndPathCase/">WebSockets y mayúsculas en la ruta</a>.</p>
+</div>
 <hr>
 <h2 id="que-tiene-que-reenviar-el-proxy">Qué tiene que reenviar el proxy<a class="headerlink" href="#que-tiene-que-reenviar-el-proxy" title="Permanent link">¶</a></h2>
 <p>Con un proxy delante, quien abre la conexión contra Flexygo es el proxy y no el navegador. Para la aplicación, <strong>todas las peticiones llegan de la misma dirección y siempre por <code>http</code></strong>, aunque el usuario esté navegando por <code>https</code>. El proxy conserva esa información en dos cabeceras, y las dos son necesarias:</p>

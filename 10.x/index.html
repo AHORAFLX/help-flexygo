@@ -598,6 +598,8 @@
       
         
       
+        
+      
     
     
     
@@ -713,6 +715,29 @@
   
   <span class="md-ellipsis">
     Instalador: Modo Migración
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="1Deployment/1Installer/PrepareEnvironment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Instalador: Preparar equipo
     
   </span>
   
@@ -1183,6 +1208,8 @@
           
         
       
+        
+      
     
     
     
@@ -1209,6 +1236,11 @@
 
             </a>
             
+              
+              <label class="md-nav__link " for="__nav_2_8" id="__nav_2_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
           </div>
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_8_label" aria-expanded="false">
@@ -1218,6 +1250,29 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="1Deployment/6ReverseProxy/WebSocketsAndPathCase/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WebSockets y mayúsculas en la ruta tras un proxy inverso
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
               
             
           </ul>
@@ -9970,6 +10025,11 @@
 <p>Puedes descargar el <strong>instalador oficial de Flexygo</strong> para comenzar rápidamente con tu entorno de desarrollo.
 👉 <a href="https://ayuda.ahora.es/Flexygo/files/flexygoinstallercore.zip">Descargar instalador</a></p>
 <p>Consulta la guía completa del <a href="1Deployment/1Installer/Introduction/">Instalador</a> para conocer todas sus opciones (IIS, Docker, migración, desinstalación).</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">¿Hay un proxy inverso delante del IIS?</p>
+<p>Si los WebSockets fallan desde fuera y funcionan dentro del servidor, o si la ruta escrita con otras mayúsculas (<code>/MIAPP</code> en lugar de <code>/miapp</code>) da 404, el proxy (Apache, nginx, ARR, un WAF) debe dejar pasar WebSockets y no distinguir mayúsculas en la ruta.
+👉 <a href="1Deployment/6ReverseProxy/WebSocketsAndPathCase/">WebSockets y mayúsculas en la ruta tras un proxy inverso</a></p>
 </div>
 <p>Flexygo es una plataforma Low-Code con IA para crear productos de forma rápida gracias a su interfaz fácil de usar. Puedes construir prácticamente cualquier cosa con poco o ningún conocimiento de HTML, CSS, JS o C#. No obstante, si en algún momento necesitas desarrollar aplicaciones más complejas, tendrás acceso completo a todas estas tecnologías para poder crear exactamente la idea que tienes en mente.</p>
 <ul class="fh-home-cards">

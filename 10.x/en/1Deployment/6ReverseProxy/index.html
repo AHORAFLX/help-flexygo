@@ -9,7 +9,7 @@
         <link rel="prev" href="../5Kestrel/">
       
       
-        <link rel="next" href="../../2ProductDevelopment/1Requirements/">
+        <link rel="next" href="WebSocketsAndPathCase/">
       
       
       <link rel="icon" href="../../../docs_assets/images/logos/fl-favicon.ico">
@@ -431,6 +431,8 @@
       
         
       
+        
+      
     
     
     
@@ -546,6 +548,29 @@
   
   <span class="md-ellipsis">
     Installer: Migration Mode
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1Installer/PrepareEnvironment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Installer: Prepare machine
     
   </span>
   
@@ -1018,6 +1043,8 @@
           
         
       
+        
+      
     
     
     
@@ -1044,6 +1071,11 @@
 
             </a>
             
+              
+              <label class="md-nav__link md-nav__link--active" for="__nav_2_8" id="__nav_2_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
           </div>
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_8_label" aria-expanded="true">
@@ -1053,6 +1085,29 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="WebSocketsAndPathCase/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WebSockets and path case behind a reverse proxy
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
               
             
           </ul>
@@ -9800,7 +9855,11 @@
 
 
 <h1 id="deployment-behind-a-reverse-proxy">Deployment behind a reverse proxy<a class="headerlink" href="#deployment-behind-a-reverse-proxy" title="Permanent link">¶</a></h1>
-<p>It is common to place a reverse proxy in front of Flexygo —nginx, IIS ARR, Cloudflare or a load balancer— to terminate TLS, publish several applications under the same domain or distribute load. It is compatible with both deployment modes, IIS and Kestrel, but <strong>the proxy must be configured</strong>: without that, the application cannot know what the original request looked like and behaves as if all traffic arrived unencrypted.</p>
+<p>It is common to place a reverse proxy in front of Flexygo —Apache, nginx, IIS ARR, Cloudflare or a load balancer— to terminate TLS, publish several applications under the same domain or distribute load. It is compatible with both deployment modes, IIS and Kestrel, but <strong>the proxy must be configured</strong>: without that, the application cannot know what the original request looked like and behaves as if all traffic arrived unencrypted.</p>
+<div class="admonition warning">
+<p class="admonition-title">WebSockets and path case</p>
+<p>The proxy also <strong>must let WebSockets through</strong> and <strong>must not be case-sensitive on the path</strong>. Otherwise WebSockets fail from outside even though they work inside the server, and the path written with different letter case returns 404. Symptoms, checks and the configuration for Apache, nginx, ARR and WAFs are in <a href="WebSocketsAndPathCase/">WebSockets and path case</a>.</p>
+</div>
 <hr>
 <h2 id="what-the-proxy-must-forward">What the proxy must forward<a class="headerlink" href="#what-the-proxy-must-forward" title="Permanent link">¶</a></h2>
 <p>With a proxy in front, the one opening the connection to Flexygo is the proxy, not the browser. As far as the application is concerned, <strong>all requests come from the same address and always over <code>http</code></strong>, even if the user is browsing over <code>https</code>. The proxy preserves that information in two headers, and both are required:</p>

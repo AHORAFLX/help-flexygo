@@ -429,6 +429,8 @@
       
         
       
+        
+      
     
     
     
@@ -544,6 +546,29 @@
   
   <span class="md-ellipsis">
     Instalador: Modo Migración
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../1Deployment/1Installer/PrepareEnvironment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Instalador: Preparar equipo
     
   </span>
   
@@ -1014,6 +1039,8 @@
           
         
       
+        
+      
     
     
     
@@ -1040,6 +1067,11 @@
 
             </a>
             
+              
+              <label class="md-nav__link " for="__nav_2_8" id="__nav_2_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
           </div>
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_8_label" aria-expanded="false">
@@ -1049,6 +1081,29 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../1Deployment/6ReverseProxy/WebSocketsAndPathCase/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WebSockets y mayúsculas en la ruta tras un proxy inverso
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
               
             
           </ul>
@@ -1922,6 +1977,24 @@
   <a href="#bucle-de-redirecciones-infinito-tras-un-proxy-inverso" class="md-nav__link">
     <span class="md-ellipsis">
       Bucle de redirecciones infinito tras un proxy inverso
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#los-websockets-fallan-desde-fuera-y-funcionan-dentro-del-servidor" class="md-nav__link">
+    <span class="md-ellipsis">
+      Los WebSockets fallan desde fuera y funcionan dentro del servidor
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-ruta-con-otras-mayusculas-da-404" class="md-nav__link">
+    <span class="md-ellipsis">
+      La ruta con otras mayúsculas da 404
     </span>
   </a>
   
@@ -9948,7 +10021,7 @@
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">}</span>
 </span></code></pre></div></li>
 <li>Asegúrate de que la URL incluye el protocolo (<code>http://</code> o <code>https://</code>) y la ruta virtual si la hay. Si Frontend y Backend están en el mismo servidor, usa una dirección local (<code>localhost</code>) y no el dominio público.</li>
-<li>Si usas HTTPS, verifica que el certificado SSL es válido y de confianza.</li>
+<li>Si <code>BackendEndpoint</code> tiene la URL pública, la del proxy, comprueba que el propio servidor puede abrirla: ver <a href="../../1Deployment/6ReverseProxy/WebSocketsAndPathCase/#public-url">El servidor de Flexygo debe abrir su propia URL pública</a>.</li>
 <li>Reinicia el pool de aplicaciones del Frontend en IIS.</li>
 </ol>
 <div class="admonition tip">
@@ -10002,6 +10075,14 @@
 <p class="admonition-title">Configuración completa</p>
 <p>Los requisitos de un despliegue con proxy delante están en <a href="../../1Deployment/6ReverseProxy/">Despliegue tras un proxy inverso</a>.</p>
 </div>
+<h3 id="los-websockets-fallan-desde-fuera-y-funcionan-dentro-del-servidor">Los WebSockets fallan desde fuera y funcionan dentro del servidor<a class="headerlink" href="#los-websockets-fallan-desde-fuera-y-funcionan-dentro-del-servidor" title="Permanent link">¶</a></h3>
+<p><strong>Síntoma:</strong> desde fuera, la consola del navegador muestra un error de conexión WebSocket a <code>…/hubs/generic</code> o <code>…/_blazor</code>, y en <strong>Red</strong>, filtrando por <strong>WS</strong>, esas peticiones no responden <strong>101</strong>. Dentro del servidor, contra el IIS, sí funcionan.</p>
+<p><strong>Causa:</strong> hay un proxy inverso delante (Apache, nginx, ARR, un WAF) que no deja pasar la petición de cambio a WebSocket.</p>
+<p><strong>Solución:</strong> configura el proxy para que deje pasar WebSockets. Los pasos para cada proxy están en <a href="../../1Deployment/6ReverseProxy/WebSocketsAndPathCase/">WebSockets y mayúsculas en la ruta tras un proxy inverso</a>. Si tampoco funcionan dentro del servidor, instala la característica <strong>Protocolo WebSocket</strong> en el IIS.</p>
+<h3 id="la-ruta-con-otras-mayusculas-da-404">La ruta con otras mayúsculas da 404<a class="headerlink" href="#la-ruta-con-otras-mayusculas-da-404" title="Permanent link">¶</a></h3>
+<p><strong>Síntoma:</strong> <code>https://servidor/miapp</code> funciona, pero <code>https://servidor/MIAPP</code> o <code>https://servidor/MiApp</code> da <strong>404</strong>. Contra el IIS, las dos funcionan.</p>
+<p><strong>Causa:</strong> hay un proxy inverso delante, normalmente Apache o nginx, que distingue mayúsculas en la ruta. El IIS no las distingue, pero la petición no le llega: el 404 lo devuelve el proxy.</p>
+<p><strong>Solución:</strong> haz que el proxy redirija cualquier combinación de mayúsculas a la ruta bien escrita. Ver <a href="../../1Deployment/6ReverseProxy/WebSocketsAndPathCase/">WebSockets y mayúsculas en la ruta tras un proxy inverso</a>.</p>
 <h3 id="la-auditoria-de-accesos-registra-siempre-la-misma-ip">La auditoría de accesos registra siempre la misma IP<a class="headerlink" href="#la-auditoria-de-accesos-registra-siempre-la-misma-ip" title="Permanent link">¶</a></h3>
 <p><strong>Síntoma:</strong> Todos los inicios de sesión aparecen con la misma dirección IP, o las restricciones de IP por usuario bloquean a quien no deberían.</p>
 <p><strong>Causa:</strong> Hay un proxy inverso delante y la aplicación está viendo su dirección en lugar de la del cliente. Flexygo sólo acepta la IP reenviada cuando la petición procede de un proxy declarado.</p>
@@ -10132,6 +10213,24 @@
   <a href="#bucle-de-redirecciones-infinito-tras-un-proxy-inverso" class="md-nav__link">
     <span class="md-ellipsis">
       Bucle de redirecciones infinito tras un proxy inverso
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#los-websockets-fallan-desde-fuera-y-funcionan-dentro-del-servidor" class="md-nav__link">
+    <span class="md-ellipsis">
+      Los WebSockets fallan desde fuera y funcionan dentro del servidor
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-ruta-con-otras-mayusculas-da-404" class="md-nav__link">
+    <span class="md-ellipsis">
+      La ruta con otras mayúsculas da 404
     </span>
   </a>
   

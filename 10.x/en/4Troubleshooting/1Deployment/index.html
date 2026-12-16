@@ -429,6 +429,8 @@
       
         
       
+        
+      
     
     
     
@@ -544,6 +546,29 @@
   
   <span class="md-ellipsis">
     Installer: Migration Mode
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../1Deployment/1Installer/PrepareEnvironment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Installer: Prepare machine
     
   </span>
   
@@ -1014,6 +1039,8 @@
           
         
       
+        
+      
     
     
     
@@ -1040,6 +1067,11 @@
 
             </a>
             
+              
+              <label class="md-nav__link " for="__nav_2_8" id="__nav_2_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
           </div>
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_8_label" aria-expanded="false">
@@ -1049,6 +1081,29 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../1Deployment/6ReverseProxy/WebSocketsAndPathCase/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WebSockets and path case behind a reverse proxy
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
               
             
           </ul>
@@ -1922,6 +1977,24 @@
   <a href="#infinite-redirect-loop-behind-a-reverse-proxy" class="md-nav__link">
     <span class="md-ellipsis">
       Infinite redirect loop behind a reverse proxy
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#websockets-fail-from-outside-and-work-inside-the-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      WebSockets fail from outside and work inside the server
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-path-with-different-letter-case-returns-404" class="md-nav__link">
+    <span class="md-ellipsis">
+      The path with different letter case returns 404
     </span>
   </a>
   
@@ -9948,7 +10021,7 @@
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">}</span>
 </span></code></pre></div></li>
 <li>Make sure the URL includes the protocol (<code>http://</code> or <code>https://</code>) and the virtual path, if any. If the Frontend and the Backend are on the same server, use a local address (<code>localhost</code>), not the public domain.</li>
-<li>If you use HTTPS, verify that the SSL certificate is valid and trusted.</li>
+<li>If <code>BackendEndpoint</code> holds the public URL, the proxy one, check that the server itself can open it: see <a href="../../1Deployment/6ReverseProxy/WebSocketsAndPathCase/#public-url">The Flexygo server must open its own public URL</a>.</li>
 <li>Restart the Frontend's application pool in IIS.</li>
 </ol>
 <div class="admonition tip">
@@ -10002,6 +10075,14 @@
 <p class="admonition-title">Full configuration</p>
 <p>The requirements for a deployment with a proxy in front are in <a href="../../1Deployment/6ReverseProxy/">Deployment behind a reverse proxy</a>.</p>
 </div>
+<h3 id="websockets-fail-from-outside-and-work-inside-the-server">WebSockets fail from outside and work inside the server<a class="headerlink" href="#websockets-fail-from-outside-and-work-inside-the-server" title="Permanent link">¶</a></h3>
+<p><strong>Symptom:</strong> from outside, the browser console shows a WebSocket connection error to <code>…/hubs/generic</code> or <code>…/_blazor</code>, and in <strong>Network</strong>, filtering by <strong>WS</strong>, those requests do not answer <strong>101</strong>. Inside the server, against IIS, they work.</p>
+<p><strong>Cause:</strong> there is a reverse proxy in front (Apache, nginx, ARR, a WAF) that does not let the request to switch to WebSocket through.</p>
+<p><strong>Solution:</strong> configure the proxy to let WebSockets through. The steps for each proxy are in <a href="../../1Deployment/6ReverseProxy/WebSocketsAndPathCase/">WebSockets and path case behind a reverse proxy</a>. If they do not work inside the server either, install the <strong>WebSocket Protocol</strong> feature on IIS.</p>
+<h3 id="the-path-with-different-letter-case-returns-404">The path with different letter case returns 404<a class="headerlink" href="#the-path-with-different-letter-case-returns-404" title="Permanent link">¶</a></h3>
+<p><strong>Symptom:</strong> <code>https://server/myapp</code> works, but <code>https://server/MYAPP</code> or <code>https://server/MyApp</code> returns <strong>404</strong>. Against IIS, both work.</p>
+<p><strong>Cause:</strong> there is a reverse proxy in front, usually Apache or nginx, that is case-sensitive on the path. IIS is not, but the request never reaches it: the 404 comes from the proxy.</p>
+<p><strong>Solution:</strong> make the proxy redirect any letter-case combination to the correctly written path. See <a href="../../1Deployment/6ReverseProxy/WebSocketsAndPathCase/">WebSockets and path case behind a reverse proxy</a>.</p>
 <h3 id="access-auditing-always-records-the-same-ip">Access auditing always records the same IP<a class="headerlink" href="#access-auditing-always-records-the-same-ip" title="Permanent link">¶</a></h3>
 <p><strong>Symptom:</strong> All sign-ins appear with the same IP address, or the per-user IP restrictions block people they should not.</p>
 <p><strong>Cause:</strong> There is a reverse proxy in front and the application sees its address instead of the client's. Flexygo only accepts the forwarded IP when the request comes from a declared proxy.</p>
@@ -10132,6 +10213,24 @@
   <a href="#infinite-redirect-loop-behind-a-reverse-proxy" class="md-nav__link">
     <span class="md-ellipsis">
       Infinite redirect loop behind a reverse proxy
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#websockets-fail-from-outside-and-work-inside-the-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      WebSockets fail from outside and work inside the server
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-path-with-different-letter-case-returns-404" class="md-nav__link">
+    <span class="md-ellipsis">
+      The path with different letter case returns 404
     </span>
   </a>
   

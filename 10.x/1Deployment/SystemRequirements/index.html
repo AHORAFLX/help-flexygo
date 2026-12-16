@@ -518,6 +518,8 @@
       
         
       
+        
+      
     
     
     
@@ -633,6 +635,29 @@
   
   <span class="md-ellipsis">
     Instalador: Modo Migración
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1Installer/PrepareEnvironment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Instalador: Preparar equipo
     
   </span>
   
@@ -1103,6 +1128,8 @@
           
         
       
+        
+      
     
     
     
@@ -1129,6 +1156,11 @@
 
             </a>
             
+              
+              <label class="md-nav__link " for="__nav_2_8" id="__nav_2_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
           </div>
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_8_label" aria-expanded="false">
@@ -1138,6 +1170,29 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../6ReverseProxy/WebSocketsAndPathCase/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WebSockets y mayúsculas en la ruta tras un proxy inverso
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
               
             
           </ul>
@@ -9894,6 +9949,7 @@
 <li><strong>SQL Server 2017 o superior</strong> (opcionalmente instalable también desde el instalador)</li>
 <li><strong>.NET Hosting Bundle</strong> (instalado automáticamente por el instalador si se detecta su ausencia)</li>
 <li><strong>Permisos de administrador</strong> en el equipo</li>
+<li><strong>Proxy inverso</strong>, si lo hay delante del IIS: debe dejar pasar <strong>WebSockets</strong> y no distinguir mayúsculas en la ruta (<a href="#websocket">ver abajo</a>)</li>
 </ul>
 <hr>
 <h2 id="instalacion-de-iis-y-sql-server"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M9 5h1V3H9zm0 8h1v-2H9zm0 8h1v-2H9zM5 3v2h2V3zm0 8v2h2v-2zm0 8v2h2v-2z"></path></svg></span> Instalación de IIS y SQL Server<a class="headerlink" href="#instalacion-de-iis-y-sql-server" title="Permanent link">¶</a></h2>
@@ -9906,6 +9962,10 @@
 <h2 id="websocket"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12 21 3.6-4.8c-1-.75-2.25-1.2-3.6-1.2s-2.6.45-3.6 1.2zm0-18C7.95 3 4.21 4.34 1.2 6.6L3 9c2.5-1.88 5.62-3 9-3s6.5 1.12 9 3l1.8-2.4C19.79 4.34 16.05 3 12 3m0 6c-2.7 0-5.19.89-7.2 2.4l1.8 2.4C8.1 12.67 9.97 12 12 12s3.9.67 5.4 1.8l1.8-2.4C17.19 9.89 14.7 9 12 9"></path></svg></span> WebSocket<a class="headerlink" href="#websocket" title="Permanent link">¶</a></h2>
 <p>Para el correcto funcionamiento de Flexygo, es necesario habilitar <strong>WebSocket</strong> en las características de Windows:</p>
 <p>Ve a <strong>Panel de control → Programas → Activar o desactivar las características de Windows</strong> y asegúrate de que <strong>WebSocket</strong> está habilitado bajo las características de IIS.</p>
+<div class="admonition warning">
+<p class="admonition-title">Con un proxy inverso delante</p>
+<p>Si hay un proxy inverso delante del IIS (Apache, nginx, otro IIS con ARR, un FortiWeb u otro WAF), <strong>debe dejar pasar WebSockets y no distinguir mayúsculas en la ruta</strong> de la aplicación. Si no, los WebSockets fallan desde fuera aunque funcionen dentro del servidor, y la ruta escrita con otras mayúsculas da 404. Ver <a href="../6ReverseProxy/WebSocketsAndPathCase/">WebSockets y mayúsculas en la ruta tras un proxy inverso</a>.</p>
+</div>
 <hr>
 <h2 id="sql-server"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3C7.58 3 4 4.79 4 7s3.58 4 8 4 8-1.79 8-4-3.58-4-8-4M4 9v3c0 2.21 3.58 4 8 4s8-1.79 8-4V9c0 2.21-3.58 4-8 4s-8-1.79-8-4m0 5v3c0 2.21 3.58 4 8 4s8-1.79 8-4v-3c0 2.21-3.58 4-8 4s-8-1.79-8-4"></path></svg></span> SQL Server<a class="headerlink" href="#sql-server" title="Permanent link">¶</a></h2>
 <div class="admonition danger">
