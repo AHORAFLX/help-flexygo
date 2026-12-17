@@ -62,6 +62,7 @@ By far the most frequent case is **`<tag/>` followed by more HTML** (2.1). The r
 | `$('flx-check').removeAttr('checked')` (or any element that is not an `<input>`) | Works the same; `.attr('checked', null)` avoids the Migrate warning | A |
 | `$(fn)` and `.ready(fn)` | Now always asynchronous: do not rely on them running immediately | A2 |
 | `$.Deferred().then(...)` | Asynchronous, like promises | A2 |
+| Top-level `let`, `const` or `class` in `Pages.Script` | jQuery 3 keeps these names in the document. Reopening the page or opening another that declares the same name stops the script with `Identifier … has already been declared`. From the core release that runs each script in its own block, no edits are needed. | A2 |
 | `:visible` / `:hidden` | An element with no box (no height or width) counts as hidden | A2 |
 | `.removeAttr('disabled')`, `'required'`… | Same result; on an `<input>`, `.prop('disabled', false)` avoids the warning | B |
 | `.bind` / `.unbind` / `.delegate` / `.undelegate` | `.on` / `.off` | B |

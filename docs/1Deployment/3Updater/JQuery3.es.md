@@ -62,6 +62,7 @@ Lo que más se va a ver, con mucha diferencia, es **`<etiqueta/>` seguida de má
 | `$('flx-check').removeAttr('checked')` (o cualquier elemento que no sea un `<input>`) | Funciona igual; `.attr('checked', null)` evita el aviso de Migrate | A |
 | `$(fn)` y `.ready(fn)` | Ahora siempre asíncronos: no contar con que se ejecutan en el momento | A2 |
 | `$.Deferred().then(...)` | Asíncrono, como las promesas | A2 |
+| `let`, `const` o `class` en el nivel superior de `Pages.Script` | jQuery 3 conserva los nombres en el documento. Al reabrir la página o abrir otra que los repita, el script falla con `Identifier … has already been declared`. Desde la versión del core que ejecuta cada script en su propio bloque ya no hace falta modificarlos. | A2 |
 | `:visible` / `:hidden` | Un elemento sin caja (sin alto ni ancho) cuenta como oculto | A2 |
 | `.removeAttr('disabled')`, `'required'`… | Mismo resultado; en un `<input>`, `.prop('disabled', false)` evita el aviso | B |
 | `.bind` / `.unbind` / `.delegate` / `.undelegate` | `.on` / `.off` | B |

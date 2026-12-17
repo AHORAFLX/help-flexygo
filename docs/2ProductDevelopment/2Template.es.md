@@ -27,6 +27,9 @@ Para desinstalarla:
 dotnet new uninstall Flexygo.Product.Template
 ```
 
+!!! tip "La plantilla de tu propio producto"
+    Si tu producto sirve de base para que otros construyan los suyos, puedes generar su propia plantilla de producto en TeamCity: consulta [Generar la plantilla de un producto](../3CICD/2TeamCity.md#generar-la-plantilla-de-un-producto).
+
 ---
 
 ## 2. Creación de un nuevo producto (CLI)

@@ -27,6 +27,9 @@ To uninstall it:
 dotnet new uninstall Flexygo.Product.Template
 ```
 
+!!! tip "The template of your own product"
+    If your product is the base others build theirs on, you can generate its own product template in TeamCity: see [Generating a product's template](../3CICD/2TeamCity.md#generating-a-products-template).
+
 ---
 
 ## 2. Creating a new product (CLI)
