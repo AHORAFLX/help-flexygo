@@ -53,6 +53,9 @@ Una fila de accesos directos a las listas más usadas, cada uno con su cifra:
 | **Exportar como proyecto** | Convierte la aplicación en un proyecto de la plantilla de producto ([Exportar la aplicación como proyecto](../../2ProductDevelopment/8ExportProject/2Reference.md)) |
 | **Traducir** | Traduce los textos de la base a otro idioma |
 
+!!! note "El signo de dólar en los guiones"
+    Después de actualizar Flexygo, la primera vez que se generan de nuevo los guiones de un proyecto, el signo de dólar (`$`) aparece en los guiones de datos como `\u0024`. Es normal: el valor guardado es el mismo, y los guiones generados antes siguen funcionando.
+
 ### Áreas
 
 A la izquierda, las áreas de configuración —**Páginas y módulos**, **Objetos**, **Seguridad**, **Lógica y reglas**, **Informes**, **Entorno**, **Otras herramientas**, **aplicación sin conexión**, **Conectores**—, cada una con el número de herramientas que tiene. El número cuenta **lo que el usuario puede ver**: con otra seguridad, otro número. Al elegir un área, a su derecha salen sus herramientas; en **Entorno** está, por ejemplo, el [panel de salud](HealthPanel.md).

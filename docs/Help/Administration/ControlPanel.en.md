@@ -53,6 +53,9 @@ A row of shortcuts to the most used lists, each with its figure:
 | **Export as project** | Converts the application into a project of the product template ([Export the application as a project](../../2ProductDevelopment/8ExportProject/2Reference.md)) |
 | **Translate** | Translates the database texts into another language |
 
+!!! note "The dollar sign in the scripts"
+    After updating Flexygo, the first time you generate the scripts of a project again, the dollar sign (`$`) appears in the data scripts as `\u0024`. It is normal: the stored value is the same, and the scripts generated before keep working.
+
 ### Areas
 
 On the left, the configuration areas —**Pages and modules**, **Objects**, **Security**, **Logic and rules**, **Reports**, **Environment**, **Other tools**, **Offline app**, **Connectors**—, each with the number of tools it contains. The number counts **what the user can see**: with different security, a different number. When you choose an area, its tools appear to its right; **Environment** contains, for example, the [health panel](HealthPanel.md).
