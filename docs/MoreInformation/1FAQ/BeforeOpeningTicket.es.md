@@ -2,7 +2,7 @@
 
 Antes de abrir un ticket de soporte, ten en cuenta las siguientes recomendaciones:
 
-1. **Asegúrate de tener el software actualizado.** Prueba con la última versión beta de Flexygo para evitar demoras en incidencias que ya estén resueltas.
+1. **Asegúrate de tener el software actualizado.** Comprueba que el problema sigue ocurriendo con la última versión **estable**. Usa una beta solo si te lo pide el equipo de soporte.
 
 2. **Consulta las preguntas frecuentes de la ayuda.** Es posible que tu problema ya esté resuelto en la sección **Más información → Preguntas frecuentes** de esta ayuda.
 
