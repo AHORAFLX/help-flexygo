@@ -31,7 +31,7 @@ El botón **Actualizar** de arriba vuelve a preguntar al repositorio de paquetes
 ## 2. Actualizar a una versión nueva
 
 1. En la versión **Nueva**, pulsa **Actualizar** y confirma.
-2. El asistente comprueba primero que el actualizador está al día, que se cumplen los **requisitos** y que no hay **ficheros bloqueados**. Si algo falla, lo dice y no sigue; si los requisitos solo dan **avisos**, puedes **Continuar**.
+2. El asistente comprueba primero que el actualizador está al día, que se cumplen los **requisitos** y que no hay **ficheros bloqueados**. Si algo falla, lo dice y no sigue; si los requisitos solo dan **avisos**, puedes **Continuar**. Si uno de ellos es el de la **carpeta custom**, ver [Sacar los documentos y las imágenes de la carpeta custom](DocumentsOutsideCustom.md).
 3. Después enseña el **progreso** por pasos: preparación del entorno, actualización del esquema de la base de datos (DACPAC), despliegue de la nueva versión, verificación e intercambio de versión. Mientras tanto, a la derecha, salen consejos de Flexygo. **Mostrar log** enseña el registro detallado, con filtros por nivel y por frontend y backend.
 4. Al final, la aplicación se reinicia con la versión nueva. La pantalla **Cambiando de versión** espera sola a que vuelva y se reconecta; no tienes que hacer nada.
 5. El resultado dice cuánto tardó, de qué versión venías y a qué hora terminó.

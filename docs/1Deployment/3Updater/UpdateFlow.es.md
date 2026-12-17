@@ -43,6 +43,9 @@ flowchart TD
 !!! warning ".NET 10 para actualizar a la 10.1"
     Desde la versión 10.1, Flexygo funciona sobre **.NET 10**. Antes de actualizar desde la 10.0, instala el Hosting Bundle de ASP.NET Core 10 en los servidores del frontend y del backend: el asistente lo comprueba en sus requisitos y no deja continuar sin él. Ver [Instalar .NET 10 antes de actualizar a la 10.1](Net10Runtime.md).
 
+!!! warning "Documentos e imágenes en la carpeta custom"
+    Cada actualización copia **fichero a fichero** la carpeta **custom** de la aplicación. Si los requisitos avisan de que tiene más de 100 ficheros o más de 2 GB, casi siempre es porque guarda los ficheros del gestor documental o del de imágenes. Sácalos con **DocumentPath** e **ImagePath**: ver [Sacar los documentos y las imágenes de la carpeta custom](DocumentsOutsideCustom.md).
+
 ## Resolver las diferencias personalizadas <span class="fh-version-tag" title="Disponible desde la versión 10">10.0+</span>
 
 Si habías cambiado valores de la configuración que la versión nueva también trae cambiados, la actualización los deja como **diferencias para revisar** (*Update conflicts · Modified values that differ from the new version*). Se abren con el botón **Conflicts** de la versión instalada en **Version management** o, en skin2026, desde la fila de la versión del menú lateral (*n differences to review*).

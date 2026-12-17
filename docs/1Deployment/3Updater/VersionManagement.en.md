@@ -31,7 +31,7 @@ The **Refresh** button at the top asks the package repository again for new vers
 ## 2. Updating to a new version
 
 1. On the **New** version, click **Update** and confirm.
-2. The wizard first checks that the updater is up to date, that the **prerequisites** are met and that no **files are locked**. If something fails, it says so and stops; if the prerequisites only give **warnings**, you can **Continue**.
+2. The wizard first checks that the updater is up to date, that the **prerequisites** are met and that no **files are locked**. If something fails, it says so and stops; if the prerequisites only give **warnings**, you can **Continue**. If one of them is the **custom folder** one, see [Move documents and images out of the custom folder](DocumentsOutsideCustom.md).
 3. Then it shows the **progress** step by step: environment preparation, database schema update (DACPAC), deploy new version, verification and version switch. Meanwhile, Flexygo tips show on the right. **Show log** shows the detailed log, with filters by level and by frontend and backend.
 4. At the end, the application restarts on the new version. The **Switching version** screen waits for it on its own and reconnects; you do not have to do anything.
 5. The result tells how long it took, which version you came from and when it finished.
