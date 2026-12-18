@@ -162,6 +162,8 @@ Tell an AI assistant connected to the Flexygo MCP what application you need: it 
 - **Installation:** Installation continues with the data databases when an existing configuration database is reused.
 - **Interface:** Pages behind an HTTPS proxy once again offer the option to reload after the application restarts.
 - **WebAPI Security:** WebAPI only accepts requests from permitted origins and warns if the configuration contains invalid values.
+- **Integrations:** MCP totals, counts, and sums respect each user's permissions.
+- **Integrations:** Webhooks return process results and preserve signed requests.
 
 ## Fixes
 
@@ -206,6 +208,8 @@ Tell an AI assistant connected to the Flexygo MCP what application you need: it 
     - **Views:** In editable lists in skin 2026, dependent values appear in their corresponding control as soon as the list loads.
     - **Processes:** Empty stored procedure parameters are once again received as NULL.
     - **Views:** Lists and views that display code containing $ signs once again load correctly.
+    - **Login:** You can sign in with Microsoft in the offline application without opening the web application.
+    - **Security:** Operations with stored procedures no longer fail when updating parameters or expose connection data.
 
 ## Deprecated
 
