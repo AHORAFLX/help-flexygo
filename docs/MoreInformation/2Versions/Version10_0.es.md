@@ -162,6 +162,8 @@ Describe a un asistente de IA conectado al MCP de Flexygo qué aplicación neces
 - **Instalación:** La instalación continúa con las bases de datos de datos cuando se reutiliza una base de configuración existente.
 - **Interfaz:** Las páginas detrás de un proxy HTTPS vuelven a ofrecer la recarga tras reiniciar la aplicación.
 - **Seguridad de la WebAPI:** La WebAPI solo acepta solicitudes desde los orígenes permitidos y avisa si la configuración contiene valores no válidos.
+- **Integraciones:** Los totales, recuentos y sumas de MCP respetan los permisos de cada usuario.
+- **Integraciones:** Los webhooks devuelven el resultado de los procesos y conservan las solicitudes firmadas.
 
 ## Correcciones
 
@@ -206,6 +208,8 @@ Describe a un asistente de IA conectado al MCP de Flexygo qué aplicación neces
     - **Vistas:** En las listas editables de la skin 2026, los valores dependientes aparecen en su control correspondiente desde que se carga la lista.
     - **Procesos:** Los parámetros vacíos de los procedimientos almacenados vuelven a recibirse como NULL.
     - **Vistas:** Las listas y vistas que muestran código con signos $ vuelven a cargar correctamente.
+    - **Inicio de sesión:** Puedes iniciar sesión con Microsoft en la aplicación sin conexión sin que se abra la aplicación web.
+    - **Seguridad:** Las operaciones con procedimientos almacenados ya no fallan al actualizar parámetros ni revelan datos de conexión.
 
 ## Obsoleto
 
