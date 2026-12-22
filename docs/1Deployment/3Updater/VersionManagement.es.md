@@ -1,5 +1,11 @@
 # Gestión de versiones <span class="fh-version-tag" title="Disponible desde la versión 10">10.0+</span>
 
+!!! info "Novedad en la versión 10.1"
+
+    En las instalaciones con IIS, puedes programar una actualización para que se ejecute a la hora que elijas. La versión se prepara antes. Puedes cambiar la hora o cancelar la actualización desde el aviso de la parte superior de la pantalla. También puedes consultar una vista previa en Playground.
+
+    Cuando llega la hora, se activa el modo mantenimiento y la actualización se ejecuta automáticamente. Durante el mantenimiento se muestra un único aviso y puede acceder el administrador que inició la actualización. Al terminar, la aplicación vuelve a estar disponible. Si algo impide la actualización, esta se detiene y se avisa a los administradores en la campana y por correo.
+
 **Gestión de versiones** es la ventana desde la que los administradores mantienen al día la instalación: ven qué versión tienen y cuáles hay, actualizan, vuelven a una versión anterior, borran las que ya no hacen falta, programan una actualización y leen las notas de versión. Su menú **Más acciones** lleva al modo mantenimiento, a refrescar las pantallas de los usuarios, al historial de operaciones y a los ajustes del actualizador.
 
 Se abre desde la **fila de la versión**, al pie del menú lateral de la skin 2026, o con la dirección `/version-info` de la aplicación. Solo pueden usarla los administradores.

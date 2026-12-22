@@ -1,5 +1,11 @@
 # Version management <span class="fh-version-tag" title="Available since version 10">10.0+</span>
 
+!!! info "New in version 10.1"
+
+    In IIS installations, you can schedule an update to run at a time you choose. The version is prepared beforehand. You can change the time or cancel the update from the notice at the top of the screen. You can also preview it in Playground.
+
+    At the scheduled time, maintenance mode turns on and the update runs automatically. During maintenance, a single notice is shown, and the administrator who started the update can access the application. When the update ends, the application becomes available again. If something prevents the update, it stops and administrators are notified in the bell and by email.
+
 **Version Management** is the window administrators use to keep the installation up to date: it shows which version is installed and which ones are available, and from it you update, go back to an earlier version, delete the ones you no longer need, schedule an update and read the release notes. Its **More actions** menu leads to maintenance mode, refreshing the users' screens, the operation history and the updater settings.
 
 It opens from the **version row** at the foot of the sidebar in the 2026 skin, or at the application's `/version-info` address. Only administrators can use it.

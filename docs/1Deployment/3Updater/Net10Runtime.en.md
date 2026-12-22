@@ -1,5 +1,11 @@
 # Install .NET 10 before updating to 10.1 <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>
 
+!!! info "New in version 10.1"
+
+    Along with the move to .NET 10, server libraries with known vulnerabilities have been updated or replaced; the security analysis no longer finds any. Browser plugins have also been renewed to reduce risks. Reports use DevExpress 25.2, and the MySQL, Oracle, Power BI and mail libraries have been updated; MySQL 8.4 servers now work too.
+
+    Also update products built with Flexygo by running `flexygo-product update` to move the whole solution to .NET 10. Builds stop if they detect packages with critical or high vulnerabilities.
+
 From version **10.1** on, Flexygo runs on **.NET 10**. Version 10.0 ran on .NET 9. Before you update an application from 10.0 to 10.1 or later, install **ASP.NET Core 10** on every server that runs its frontend or backend. Without it the new version does not start: IIS answers with **HTTP Error 500.31** (*Failed to load ASP.NET Core runtime*).
 
 ## What the updater does
