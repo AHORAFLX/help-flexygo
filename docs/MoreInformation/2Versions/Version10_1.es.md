@@ -1,102 +1,109 @@
 # Versión 10.1
 
-Flexygo 10.1 facilita las actualizaciones y reúne la salud, las métricas y la configuración de la aplicación en un solo panel. También actualiza la plataforma a .NET 10 y mejora el despliegue, las herramientas de desarrollo y la seguridad.
+Flexygo 10.1 incorpora actualizaciones programadas y un panel para consultar la salud y los recursos de la aplicación. También actualiza la plataforma a .NET 10 y amplía las herramientas para configurar, desplegar e integrar tus aplicaciones.
 
 ## Lo más destacado
 
 ### Actualizaciones programadas
 
-Programa una actualización para que se ejecute en segundo plano a la hora que elijas, y cámbiala o cancélala antes de que empiece. Al comenzar, se activa el modo mantenimiento; al terminar, la aplicación vuelve a estar disponible. Los administradores reciben avisos y pueden revisar una vista previa.
+Programa una actualización para que se ejecute en segundo plano a la hora que elijas, o modifica o cancela la programación desde la información de versión. La aplicación activa el modo mantenimiento durante el proceso y avisa a los administradores cuando termina.
 
-[Más información: flujo de actualización](../../1Deployment/3Updater/UpdateFlow.md)
+![Actualizaciones programadas](../../docs_assets/images/Versions/Version10_1/scheduled-updates.png)
 
-### Salud y recursos
+[Más información: gestión de versiones](../../1Deployment/3Updater/VersionManagement.md)
 
-Consulta alertas, recomendaciones, usuarios conectados, métricas y ajustes desde un único panel. También puedes revisar sugerencias para optimizar la aplicación, deshacer los índices recomendados y consultar los cambios registrados. Está disponible para administradores y desde el dashboard de la skin 2026.
+### Panel de salud y recursos
+
+Consulta en un mismo panel las alertas, recomendaciones, usuarios conectados y métricas de la aplicación, junto con sus ajustes y sugerencias de optimización. Los cambios quedan registrados y puedes deshacer los índices sugeridos. Está disponible para administradores y en el dashboard de la skin 2026.
+
+![Panel de salud y recursos](../../docs_assets/images/Versions/Version10_1/application-panel.png)
 
 [Más información: panel de salud](../../Help/Administration/HealthPanel.md)
 
-### Flexygo sobre .NET 10
+### Actualización a .NET 10
 
-Flexygo pasa a .NET 10 y deja de usar paquetes de servidor con vulnerabilidades conocidas. Antes de actualizar, instala en el servidor el Hosting Bundle de .NET 10; los productos creados con Flexygo también deben actualizarse con `flexygo-product update`. Las compilaciones se detendrán si detectan paquetes con vulnerabilidades críticas o altas.
+Flexygo pasa a .NET 10 y renueva los paquetes del servidor y los plugins del navegador para reducir vulnerabilidades. Antes de actualizar, instala el Hosting Bundle de .NET 10 en el servidor. Los productos creados con Flexygo también deben actualizarse con `flexygo-product update`.
 
-[Más información: requisitos de .NET 10](../../1Deployment/3Updater/Net10Runtime.md)
+![Actualización a .NET 10](../../docs_assets/images/Versions/Version10_1/net10-security.png)
+
+[Más información: instalar .NET 10](../../1Deployment/3Updater/Net10Runtime.md)
 
 ## Otras novedades
 
-### Actualizaciones e instalación
+### Actualizaciones
 
-- **Antes de actualizar:** consulta los problemas de base de datos, los permisos necesarios y las funcionalidades que se retirarán. [Más información](../../1Deployment/3Updater/UpgradeNotes.md)
-- **Preparación:** el Actualizador puede actualizarse a sí mismo, completar tareas largas y preparar cada noche la siguiente versión. [Más información](../../1Deployment/3Updater/UpdateFlow.md)
-- **Docker:** sigue un asistente para actualizar y consulta un resumen del resultado al terminar. [Más información](../../1Deployment/3Updater/DockerUpdate.md)
-- **Comprobaciones más rápidas:** las actualizaciones revisan antes las tablas sin cambios de usuario y la copia de configuración. [Más información](../../1Deployment/3Updater/UpdateFlow.md)
+- **Revisión previa:** consulta problemas de base de datos, permisos y posibles efectos de las funciones que se retirarán antes de actualizar. [Más información](../../1Deployment/3Updater/UpgradeNotes.md)
+- **Proceso de actualización:** el Actualizador puede actualizarse a sí mismo, completar preparaciones largas y guiar las actualizaciones en Docker hasta mostrar un resumen. [Más información](../../1Deployment/3Updater/DockerUpdate.md)
+- **Preparación automática:** puedes preparar cada noche la siguiente versión en segundo plano y consultar el resultado de la tarea. [Más información](../../1Deployment/3Updater/VersionManagement.md)
 
-### Configuración y correo
+### Instalación y despliegue
 
-- **Valores y formatos:** completa valores de página, listas y menús, y aplica formatos a los datos desde la configuración. [Más información](../../Help/Templates/Formats.md)
-- **Ajustes de la aplicación:** los administradores pueden consultar y modificar los ajustes desde su pantalla; en desarrollo, los cambios se aplican en la siguiente solicitud. [Más información](../../Help/Administration/AppSettings.md)
-- **Panel de control:** separa los elementos por origen y los objetos y colecciones por proyecto. [Más información](../../Help/Administration/ControlPanel.md)
-- **Correo con Microsoft 365:** envía correos de la aplicación sin usar la contraseña de un usuario. [Más información](../../1Deployment/2ConfigWizard/Microsoft365Mail.md)
+- **Comprobación de disponibilidad:** el endpoint `/health` permite revisar si la aplicación y sus bases de datos están disponibles.
+- **Recursos de despliegue:** el asesor compara la configuración y el espacio disponible con las recomendaciones de la calculadora, que también estima los servidores necesarios.
+- **Exportación de productos:** al exportar un proyecto puedes elegir si incluir el modelo de datos de su conexión. [Más información](../../2ProductDevelopment/8ExportProject/2Reference.md)
+- **Actualización en Docker:** la guía explica cómo actualizar mediante imágenes y conservar las personalizaciones de la página de mantenimiento. [Más información](../../1Deployment/3Updater/DockerUpdate.md)
 
-### Despliegue y productos
+### Configuración y administración
 
-- **Estado de la aplicación:** el endpoint `/health` permite comprobar si la aplicación y sus bases de datos están disponibles. [Más información](../../1Deployment/Architecture.md)
-- **Recursos de despliegue:** el asesor de instalación compara la configuración y el espacio disponible con las recomendaciones de la calculadora de recursos. [Más información](../../1Deployment/SystemRequirements.md)
-- **Tamaño del despliegue:** calcula los servidores recomendados según las características de uso. [Más información](../../1Deployment/SystemRequirements.md)
-- **Exportar un producto:** elige si quieres incluir el modelo de datos de la conexión del proyecto. [Más información](../../2ProductDevelopment/8ExportProject/2Reference.md)
+- **Valores y formatos:** la configuración permite completar valores de páginas, listas y menús, y dar formato a los datos. [Más información](../../Help/Templates/Formats.md)
+- **Panel de control:** separa los elementos por origen y organiza los objetos y las colecciones por proyecto. [Más información](../../Help/Administration/ControlPanel.md)
+- **Ajustes de la aplicación:** los administradores pueden consultar y modificar los ajustes desde su pantalla de configuración. [Más información](../../Help/Administration/AppSettings.md)
+- **Configuración en desarrollo:** los cambios se aplican en la siguiente solicitud sin recargar la caché; también puedes ajustar cuánto esperan las llamadas del frontend al backend. [Más información](../../1Deployment/2ConfigWizard/AppSettingsReference.md)
 
 ### Herramientas de desarrollo
 
-- **Filtros:** créalos y configúralos desde el asistente de objetos. [Más información](../../Help/Modules/ObjectFilters.md)
-- **Tablas:** selecciona el esquema al crear una tabla en una base de datos nueva.
-- **Módulos:** colócalos con el botón derecho o arrastrándolos, y cambia su distribución; el atajo Ctrl+Mayús+M requiere permiso de diseño. [Más información](../../Help/Modules/ModuleManagement.md)
-- **Scripts y colecciones:** genera scripts desde el acceso rápido y configura colecciones desde el banco de trabajo del objeto.
-- **C# 14:** los procesos integrados y las vistas recompiladas en tiempo de ejecución pueden usar esta versión.
+- **Asistente de objetos:** crea y configura filtros con sus propiedades y botones, y selecciona el esquema al crear una tabla en una base de datos nueva. [Más información](../../Help/Modules/ObjectFilters.md)
+- **Diseño de módulos:** coloca módulos con el botón derecho o arrastrándolos, cambia su distribución y usa Ctrl+Mayús+M si tienes permiso de diseño. [Más información](../../Help/Modules/ModuleManagement.md)
+- **Accesos de desarrollo:** genera scripts desde el acceso rápido y configura los ajustes de una colección desde el banco de trabajo del objeto.
+- **Código y scripts:** los procesos integrados y las vistas recompiladas pueden usar C# 14; los scripts respetan la cultura del usuario y permiten esperar procesos.
+- **Exportación de proyectos:** consulta qué SDK de .NET se utilizará y recibe un aviso si es demasiado antiguo. [Más información](../../2ProductDevelopment/8ExportProject/2Reference.md)
 
 ### Integraciones e inteligencia artificial
 
-- **Procedimientos almacenados:** admite parámetros vacíos como NULL y claves numéricas o GUID en operaciones con procedimientos JSON. [Más información](../../Help/Programming/CustomStored.md)
-- **Brevo:** añade o quita contactos de una lista indicando solo su correo electrónico.
-- **Asistentes de IA:** consulta vistas de datos con parámetros y valida sus valores según el tipo declarado. [Más información](../../Help/AIAssistants/2Reference.md)
-- **MCP y pantallas:** los asistentes pueden trabajar con pantallas de Flexygo si el usuario lo aprueba. [Más información](../../Help/AIAssistants/2Reference.md)
+- **Correo con Microsoft 365:** envía correos de la aplicación sin usar la contraseña de un usuario. [Más información](../../1Deployment/2ConfigWizard/Microsoft365Mail.md)
+- **Procedimientos y datos:** los procedimientos almacenados admiten parámetros vacíos como NULL, y los procedimientos JSON aceptan claves numéricas y GUID al guardar objetos.
+- **Brevo:** añade o quita contactos de una lista indicando solo su dirección de correo. [Más información](../../Help/Connectors/SendinBlue.md)
+- **Asistentes de IA:** pueden consultar vistas con parámetros y validar los valores según el tipo declarado. [Más información](../../Help/AIAssistants/2Reference.md)
+- **MCP y pantallas:** los asistentes conectados por MCP pueden trabajar con las pantallas de Flexygo, previa aprobación del usuario. [Más información](../../Help/AIAssistants/3Decisions.md)
 
-### Interfaz y experiencia de uso
+### Interfaz y navegación
 
-- **Atajos de la skin 2026:** busca, navega, trabaja con registros y accede a opciones de diseño mediante el teclado. [Más información](../../Help/Information/KeyboardShortcuts.md)
-- **Búsqueda de administración:** el cuadro de búsqueda de la skin 2026 funciona en Usuarios, Roles, Facultades y Perfiles. [Más información](../../Help/Administration/Skin2026.md)
+- **Skin 2026:** incorpora atajos para buscar, navegar, trabajar con registros y acceder a opciones de diseño; la búsqueda también funciona en Usuarios, Roles, Facultades y Perfiles. [Más información](../../Help/Administration/Skin2026.md)
 - **Mapas:** elige Google, mapas abiertos o selección automática para mostrar mapas sin depender de una clave de Google. [Más información](../../Help/Modules/Maps.md)
-- **Diseño de menús:** en la skin 2026 puedes editar y administrar el menú con el botón derecho. [Más información](../../Help/Administration/Skin2026.md)
-- **Búsqueda en listas:** distingue entre filtrar la página actual y buscar en todos los resultados; los kanban indican cuando no hay resultados. [Más información](../../Help/Modules/Kanban.md)
+- **Menú de la skin 2026:** puedes editarlo y administrarlo con el botón derecho. [Más información](../../Help/Administration/Skin2026.md)
+- **Búsqueda en listas:** distingue entre filtrar la página actual y buscar entre todos los resultados.
+- **Navegación y modo oscuro:** la skin 2026 mejora la continuidad al actualizar o volver a una página y adapta al modo oscuro el recortador de imágenes y las vistas de esqueletos. [Más información](../../Help/Administration/Skin2026.md)
 
-### Rendimiento e informes
+### Datos, procesos e informes
 
-- **Carga más rápida:** páginas, módulos, procesos, ajustes y varias pantallas reutilizan información para abrirse antes.
-- **Actualización de base de datos:** muestra el avance de sus fases y tablas. [Más información](../../1Deployment/3Updater/UpdateFlow.md)
-- **Exportaciones a Excel:** puedes exportar informes y listados a la vez sin que se mezclen los archivos.
-- **Informes:** el diseñador ofrece más textos traducidos en español, catalán, francés, italiano, portugués y alemán.
+- **Parámetros de proceso:** los parámetros ocultos o bloqueados conservan sus valores y avisan si necesitan un registro que no está disponible.
+- **Validación de formularios:** los errores muestran sus traducciones en lugar de limitarse al mensaje de campo obligatorio. [Más información](../../Help/Programming/FormValidators.md)
+- **Informes:** exporta informes y listados a Excel a la vez sin que se mezclen los archivos; el diseñador ofrece más textos traducidos.
+- **Botones de proceso:** los botones genéricos pueden mostrarse sin icono.
 
-### Seguridad y compatibilidad
+### Rendimiento y seguridad
 
-- **Contenido protegido:** formularios, registros, listas y popovers evitan que se ejecute código no deseado. [Más información](../../MoreInformation/4Security/SecureDevelopmentGuide.md)
-- **Roles:** las restricciones de visibilidad y edición también se aplican al consultar y guardar registros. [Más información](../../Help/Administration/RolesAndPermissions/1Overview.md)
-- **Instaladores:** dejan de incluir la configuración de pruebas con credenciales locales. [Más información](../../MoreInformation/4Security/SecureConfigurationGuide.md)
-- **Skin 2026:** el recortador de imágenes y las vistas de esqueletos se adaptan al modo oscuro, y la navegación conserva mejor el contexto. [Más información](../../Help/Administration/Skin2026.md)
+- **Carga más rápida:** páginas, módulos, procesos, configuración y varias pantallas reutilizan definiciones y cargan con mayor rapidez.
+- **Actualización de la base de datos:** muestra el avance de sus fases y tablas.
+- **Protección de contenido:** formularios, registros, listas y popovers protegen el contenido para evitar que se ejecute código no deseado.
+- **Seguridad y roles:** los instaladores ya no incluyen credenciales locales de prueba; las restricciones de visibilidad y edición también se aplican al consultar y guardar registros. [Más información](../../Help/Administration/RolesAndPermissions/1Overview.md)
 
 ## Correcciones
 
 ??? note "Ver las correcciones de esta versión"
 
-    - **Instalación y despliegue:** la aplicación encuentra sus archivos tras actualizarse, inicia en IIS con ajustes ASP.NET heredados y reutiliza bases de datos existentes. [Más información](../../1Deployment/1Installer/Introduction.md)
-    - **Configuración:** se corrigen la visualización de descripciones, el guardado de ajustes, la telemetría y el tratamiento de conexiones. [Más información](../../Help/Administration/AppSettings.md)
-    - **Filtros, formularios y vistas:** vuelven a funcionar con fechas, zonas horarias, caracteres especiales, parámetros vacíos y cambios en el diseñador.
-    - **Herramientas y procesos:** se corrigen el inicio de proyectos, los scripts, las confirmaciones MCP y la ejecución de procesos con claves compuestas. [Más información](../../Help/Programming/Events.md)
-    - **Inicio de sesión:** vuelven a funcionar el acceso con Microsoft sin conexión, los códigos SMS y la validación de contraseñas LDAP.
-    - **Integraciones e IA:** se corrigen los valores predeterminados, webhooks, conexiones MySQL y consultas MCP, respetando filtros, permisos y sesiones. [Más información](../../Help/Administration/RolesAndPermissions/4WebAPIMCP.md)
-    - **Seguridad:** se corrigen vulnerabilidades y controles de acceso en registros, Swagger UI, WebAPI y MCP. [Más información](../../Help/Programming/WebAPISecurity.md)
-    - **Interfaz y listas:** se recuperan la reconexión tras un proxy HTTPS, la carga de páginas y menús, los avisos y la visualización de datos.
-    - **Informes y agenda:** se corrigen los informes relacionados, Crystal Reports con autenticación de Windows, las fechas y las tareas programadas. [Más información](../../Help/Modules/SchedulerCalendar.md)
+    - **Configuración y Actualizador:** vuelven a funcionar correctamente los permisos, el guardado inmediato de ajustes, la telemetría y la carga de las descripciones de objetos.
+    - **Instalación y despliegue:** se corrigen la detección y reutilización de bases de datos, la selección del origen de paquetes y el inicio en IIS y tras actualizar.
+    - **Inicio de sesión:** vuelven a funcionar el acceso sin conexión con Microsoft, la verificación por SMS y la validación de contraseñas LDAP.
+    - **Integraciones y WebAPI:** se corrigen los valores predeterminados al crear registros, las conexiones MySQL, los webhooks y la aplicación de permisos, orígenes y procesos permitidos. [Más información](../../Help/Programming/WebAPISecurity.md)
+    - **Inteligencia artificial:** los asistentes respetan filtros, permisos e idioma al consultar datos, y muestran avisos cuando la aplicación no está disponible. [Más información](../../Help/AIAssistants/2Reference.md)
+    - **Interfaz:** se corrigen la reconexión tras un proxy HTTPS, la navegación, los avisos, los menús y la carga de páginas, también en instalaciones Linux y Docker.
+    - **Formularios, filtros y listas:** vuelven a funcionar el redimensionado de campos, los valores con comillas o tildes, los filtros de fecha y la aplicación de condiciones y permisos.
+    - **Informes, vistas y procesos:** se corrigen los informes relacionados, Crystal Reports con autenticación de Windows, los parámetros vacíos y las agendas.
+    - **Seguridad:** se corrigen vulnerabilidades en dependencias, la protección de datos sensibles, el acceso a Swagger sin iniciar sesión y la renovación de sesiones MCP de cuentas bloqueadas. [Más información](../../MoreInformation/4Security/VulnerabilityManagement.md)
 
 ## Obsoleto
 
-- **jQuery 2.2.4:** se retirará en Flexygo 10.2; adapta tus proyectos a jQuery 3 antes de actualizar. [Más información](../../1Deployment/3Updater/JQuery3.md)
+- **Runtime:** instala ASP.NET Core 10 antes de actualizar a Flexygo 10.1. [Más información](../../1Deployment/3Updater/Net10Runtime.md)
+- **jQuery 2.2.4:** adapta tus proyectos a jQuery 3 antes de que Flexygo retire jQuery 2.2.4 en la versión 10.2. [Más información](../../1Deployment/3Updater/JQuery3.md)
 - **Diseñador GIPE:** deja de estar disponible; gestiona los flujos de trabajo desde la página de edición genérica.
