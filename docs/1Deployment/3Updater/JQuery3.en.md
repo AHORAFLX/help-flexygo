@@ -26,11 +26,13 @@ The core is already adapted. This page is for **the code of a project or product
 
 ## 1. Steps
 
-1. **Open the browser console** on your own screens (section 6): each `JQMIGRATE:` warning says what is old and where it is called from.
-2. **Scan** the project with `jquery3-scan.py` (section 3) to also find what you have not visited. It only reads: it changes nothing.
-3. **Fix** it with the table in section 2 (and the warnings table in section 6) and the git recipe in section 4.
-4. **Test** the screens where each warning comes from, with the console open: no errors and no `JQMIGRATE` warnings coming from the project's code.
+1. **Scan** the project with `jquery3-scan.py` (section 3) while still on 10.0. It only reads: it changes nothing.
+2. **Fix** it with the table in section 2 and the git recipe in section 4. The fixed code works the same on 10.0.
+3. **Update a test environment first** to 10.1 and go through your own screens there with the **browser console** open (section 6): each `JQMIGRATE:` warning says what is old and where it is called from. These warnings do not appear on 10.0.
+4. **Fix what it reports** and repeat until there are no errors and no `JQMIGRATE` warnings coming from the project's code. Then update production.
 5. Only if something breaks in production and there is no time to fix it: turn on the **`jQueryLegacy`** setting (section 5) as an **emergency switch**. It is insecure and it disappears in 10.2.
+
+If you maintain a **product that others use**, tell them in its release notes too: [how to do it](../../2ProductDevelopment/3ProductManagement.md#dep-notice).
 
 By far the most frequent case is **`<tag/>` followed by more HTML** (2.1). The rest is rare and is in the table.
 
@@ -62,7 +64,7 @@ By far the most frequent case is **`<tag/>` followed by more HTML** (2.1). The r
 | `$('flx-check').removeAttr('checked')` (or any element that is not an `<input>`) | Works the same; `.attr('checked', null)` avoids the Migrate warning | A |
 | `$(fn)` and `.ready(fn)` | Now always asynchronous: do not rely on them running immediately | A2 |
 | `$.Deferred().then(...)` | Asynchronous, like promises | A2 |
-| Top-level `let`, `const` or `class` in `Pages.Script` | jQuery 3 keeps these names in the document. Reopening the page or opening another that declares the same name stops the script with `Identifier … has already been declared`. From the core release that runs each script in its own block, no edits are needed. | A2 |
+| Top-level `let`, `const` or `class` in `Pages.Script` | jQuery 3 keeps these names in the document. Reopening the page or opening another that declares the same name stops the script with `Identifier … has already been declared`. 10.1 runs each script in its own block, so no edits are needed. | A2 |
 | `:visible` / `:hidden` | An element with no box (no height or width) counts as hidden | A2 |
 | `.removeAttr('disabled')`, `'required'`… | Same result; on an `<input>`, `.prop('disabled', false)` avoids the warning | B |
 | `.bind` / `.unbind` / `.delegate` / `.undelegate` | `.on` / `.off` | B |
@@ -153,7 +155,7 @@ Every category A fix works the same with jQuery 2.2.4: they can be delivered bef
 
 ## 6. The browser console: what each warning says
 
-Open the application, press **F12** (or right-click → **Inspect**) and go to the **Console** tab. Go through the project's screens: every time the code uses something old, a yellow warning starting with **`JQMIGRATE:`** appears, once per message, with the trace of the caller. Expand the trace: the first line that is not from `jquery` or `jquery-migrate` is the code to change (a project file, a template or a script in the database).
+With the application already on 10.1, open it, press **F12** (or right-click → **Inspect**) and go to the **Console** tab. Go through the project's screens: every time the code uses something old, a yellow warning starting with **`JQMIGRATE:`** appears, once per message, with the trace of the caller. Expand the trace: the first line that is not from `jquery` or `jquery-migrate` is the code to change (a project file, a template or a script in the database).
 
 To see all the warnings together, type `jQuery.migrateWarnings` in the console.
 

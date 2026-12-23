@@ -26,11 +26,13 @@ El core ya está adaptado. Esta página es para el **código de un proyecto o pr
 
 ## 1. Pasos
 
-1. **Abrir la consola del navegador** en las pantallas propias (apartado 6): cada aviso `JQMIGRATE:` dice qué es antiguo y desde dónde se llama.
-2. **Escanear** el proyecto con `jquery3-scan.py` (apartado 3) para encontrar también lo que no se ha visitado. Solo lee: no cambia nada.
-3. **Corregir** con la tabla del apartado 2 (y la de avisos del apartado 6) y la receta git del apartado 4.
-4. **Probar** las pantallas donde cuelga cada aviso, con la consola abierta: sin errores y sin avisos `JQMIGRATE` que vengan del código del proyecto.
+1. **Escanear** el proyecto con `jquery3-scan.py` (apartado 3), todavía en la 10.0. Solo lee: no cambia nada.
+2. **Corregir** con la tabla del apartado 2 y la receta git del apartado 4. El código corregido funciona igual en la 10.0.
+3. **Actualizar primero un entorno de pruebas** a la 10.1 y recorrer allí las pantallas propias con la **consola del navegador** abierta (apartado 6): cada aviso `JQMIGRATE:` dice qué es antiguo y desde dónde se llama. En la 10.0 esos avisos no salen.
+4. **Corregir lo que avise** y repetir, hasta que no haya errores ni avisos `JQMIGRATE` que vengan del código del proyecto. Entonces, actualizar producción.
 5. Solo si algo se rompe en producción y no da tiempo a corregirlo: activar el ajuste **`jQueryLegacy`** (apartado 5) como **interruptor de emergencia**. Es inseguro y desaparece en la 10.2.
+
+Si lo que mantienes es un **producto que usan otros**, avísales también en sus notas de versión: [cómo hacerlo](../../2ProductDevelopment/3ProductManagement.md#avisar-dep).
 
 Lo que más se va a ver, con mucha diferencia, es **`<etiqueta/>` seguida de más HTML** (2.1). Lo demás es poco y está en la tabla.
 
@@ -62,7 +64,7 @@ Lo que más se va a ver, con mucha diferencia, es **`<etiqueta/>` seguida de má
 | `$('flx-check').removeAttr('checked')` (o cualquier elemento que no sea un `<input>`) | Funciona igual; `.attr('checked', null)` evita el aviso de Migrate | A |
 | `$(fn)` y `.ready(fn)` | Ahora siempre asíncronos: no contar con que se ejecutan en el momento | A2 |
 | `$.Deferred().then(...)` | Asíncrono, como las promesas | A2 |
-| `let`, `const` o `class` en el nivel superior de `Pages.Script` | jQuery 3 conserva los nombres en el documento. Al reabrir la página o abrir otra que los repita, el script falla con `Identifier … has already been declared`. Desde la versión del core que ejecuta cada script en su propio bloque ya no hace falta modificarlos. | A2 |
+| `let`, `const` o `class` en el nivel superior de `Pages.Script` | jQuery 3 conserva los nombres en el documento. Al reabrir la página o abrir otra que los repita, el script falla con `Identifier … has already been declared`. La 10.1 ejecuta cada script en su propio bloque, así que no hace falta modificarlos. | A2 |
 | `:visible` / `:hidden` | Un elemento sin caja (sin alto ni ancho) cuenta como oculto | A2 |
 | `.removeAttr('disabled')`, `'required'`… | Mismo resultado; en un `<input>`, `.prop('disabled', false)` evita el aviso | B |
 | `.bind` / `.unbind` / `.delegate` / `.undelegate` | `.on` / `.off` | B |
@@ -153,7 +155,7 @@ Todos los arreglos de la categoría A funcionan igual con jQuery 2.2.4: se puede
 
 ## 6. La consola del navegador: qué dice cada aviso
 
-Abre la aplicación, pulsa **F12** (o clic derecho → **Inspeccionar**) y ve a la pestaña **Consola**. Recorre las pantallas del proyecto: cada vez que el código usa algo antiguo sale un aviso amarillo que empieza por **`JQMIGRATE:`**, una sola vez por mensaje, con la traza de quién lo llamó. Despliega la traza: la primera línea que no es de `jquery` ni de `jquery-migrate` es el código que hay que cambiar (un fichero del proyecto, una plantilla o un script de la base).
+Con la aplicación ya en la 10.1, ábrela, pulsa **F12** (o clic derecho → **Inspeccionar**) y ve a la pestaña **Consola**. Recorre las pantallas del proyecto: cada vez que el código usa algo antiguo sale un aviso amarillo que empieza por **`JQMIGRATE:`**, una sola vez por mensaje, con la traza de quién lo llamó. Despliega la traza: la primera línea que no es de `jquery` ni de `jquery-migrate` es el código que hay que cambiar (un fichero del proyecto, una plantilla o un script de la base).
 
 Para ver todos los avisos juntos, escribe en la consola `jQuery.migrateWarnings`.
 

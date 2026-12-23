@@ -16,7 +16,7 @@ Escanea códigos (diferentes tipos de códigos de barras y QR) utilizando la cá
 
 | Parámetro | Tipo | Descripción |
 | ------ | ------ | ------ |
-| `options` | [`BarcodeScannerOptions`](types.md#barcodescanneroptions) | Objeto BarcodeScannerOptions con: { {boolean} preferFrontCamera?: Preferir cámara frontal (iOS/Android). {boolean} showFlipCameraButton?: Mostrar botón para cambiar de cámara (iOS/Android). {boolean} showTorchButton?: Mostrar botón de linterna (iOS/Android). {boolean} disableAnimations?: Desactivar animaciones (solo iOS). {boolean} disableSuccessBeep?: Desactivar sonido de éxito (solo iOS). {string} prompt?: Texto de aviso (solo Android). {string} formats?: Formatos separados por comas. Por defecto todos excepto `PDF_417` y `RSS_EXPANDED`. Formatos disponibles: QR_CODE, DATA_MATRIX, UPC_E, UPC_A, EAN_8, EAN_13, CODE_128, CODE_39, CODE_93, CODABAR, ITF, RSS14, RSS_EXPANDED, PDF_417, AZTEC, MSI {string} orientation?: Orientación (solo Android). Puede ser `portrait` o `landscape`. Por defecto ninguna, permitiendo rotación libre. {boolean} torchOn?: Iniciar con linterna encendida (solo Android). {number} resultDisplayDuration?: Mostrar texto escaneado durante X ms (por defecto 1500, 0 lo oculta). } |
+| `options` | `BarcodeScannerOptions` | Objeto BarcodeScannerOptions con: { {boolean} preferFrontCamera?: Preferir cámara frontal (iOS/Android). {boolean} showFlipCameraButton?: Mostrar botón para cambiar de cámara (iOS/Android). {boolean} showTorchButton?: Mostrar botón de linterna (iOS/Android). {boolean} disableAnimations?: Desactivar animaciones (solo iOS). {boolean} disableSuccessBeep?: Desactivar sonido de éxito (solo iOS). {string} prompt?: Texto de aviso (solo Android). {string} formats?: Formatos separados por comas. Por defecto todos excepto `PDF_417` y `RSS_EXPANDED`. Formatos disponibles: QR_CODE, DATA_MATRIX, UPC_E, UPC_A, EAN_8, EAN_13, CODE_128, CODE_39, CODE_93, CODABAR, ITF, RSS14, RSS_EXPANDED, PDF_417, AZTEC, MSI {string} orientation?: Orientación (solo Android). Puede ser `portrait` o `landscape`. Por defecto ninguna, permitiendo rotación libre. {boolean} torchOn?: Iniciar con linterna encendida (solo Android). {number} resultDisplayDuration?: Mostrar texto escaneado durante X ms (por defecto 1500, 0 lo oculta). } |
 
 #### Devuelve
 
@@ -138,7 +138,7 @@ Guarda una imagen base64 en la base de datos local (tabla flxImages). *No se rec
 
 | Parámetro | Tipo | Descripción |
 | ------ | ------ | ------ |
-| `image` | [`ImageObject`](types.md#imageobject) | Objeto imagen con propiedades: {"ImageId", "ObjectName", "ObjectId", "ObjectGUID", "Name", "Descrip", "ImageClassId", "MainImage", "OrderNumber", "CreationDate", "URL", "B64","_isInserted"} |
+| `image` | `ImageObject` | Objeto imagen con propiedades: {"ImageId", "ObjectName", "ObjectId", "ObjectGUID", "Name", "Descrip", "ImageClassId", "MainImage", "OrderNumber", "CreationDate", "URL", "B64","_isInserted"} |
 
 #### Devuelve
 

@@ -105,6 +105,14 @@ Content-Type: application/json
 }
 ```
 
+## Create records and query views <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> { #values-101 }
+
+When creating a record through the WebAPI, omit a property to use its default. This also applies to properties without a corresponding table column. Invalid defaults are skipped. An explicit `null` keeps the value empty. When updating, omitted properties do not receive defaults.
+
+For example, if `Priority` defaults to `Normal`, sending `{"Title":"Demo"}` on creation lets the default apply. Sending `{"Title":"Demo","Priority":null}` leaves `Priority` empty if the property allows it.
+
+Empty view parameters reach SQL as `NULL`, including numbers and dates. If a value has the wrong type, check the type identified in the message. Counts respect subqueries, the view’s own ordering and module filters. See [Security and call logs](WebAPISecurity.md#origins-101).
+
 ## Web API Methods
 
 | Description | Method | Url | Url Params | Data | Code |

@@ -21,6 +21,20 @@ Or you can add directly the flx-map web component.
 
 ![Standard map](../../docs_assets/images/Maps/Main.png "Standard map")
 
+## Open map without a Google key <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>
+
+Since 10.1 map modules also work **without a Google key**: they use an open map (MapLibre with OpenFreeMap tiles), with no cost and no key. The **`MapProvider`** setting decides which map is used:
+
+| Value | What it does |
+|---|---|
+| `auto` (default) | Google Maps if the `GoolgeAPIKey` setting has a key; otherwise, the open map. If Google rejects the key, it also switches to the open map. |
+| `google` | Google Maps. Without a key, the open map. |
+| `open` | Always the open map. |
+
+- Markers, marker clustering, circles, polygons and routes work on both maps, in light and dark themes. The marker template opens in the popup, and **See in google maps** still goes to Google Maps.
+- The open map **only places points with latitude and longitude**. If there are addresses without coordinates, it says so: "This map only places points with latitude and longitude: 3 address(es) without coordinates were not placed.". To see them, fill in their coordinates or use Google Maps with a key.
+- When you update, each installation keeps its value.
+
 ## Module Options
 
 1.  Add your SQL sentence to the module in order to create markers: 

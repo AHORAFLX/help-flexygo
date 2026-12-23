@@ -385,6 +385,10 @@ Use the flx-code editor in any of these three established types htmlcode, javaco
 
 ## HTML Editor
 
+### HTML sanitisation <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> { #html-101 }
+
+`SanitizeHtmlEdit` is on by default. Flexygo sanitises content when saving and displaying it. If part of the HTML is missing when you reopen a record, check for scripts, event handlers or JavaScript links. Move that behaviour to the page code. Review custom tooltips and popovers too. Validation messages display `<b>` and `<br>` literally.
+
 ![](../../docs_assets/images/Controls/HTMLEditor.PNG "HTML Editor")
 
 HTML Editor module use the flx-htmledit web component. You can add your HTML Editor by referencing HTML Editor module.

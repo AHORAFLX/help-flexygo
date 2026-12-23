@@ -79,13 +79,38 @@ Diagnostic guide for the most common problems when configuring and starting up F
 
 Before raising it, see whether the operation can be made shorter: a call that takes minutes keeps a person waiting. The [application panel](../Help/Administration/HealthPanel.md) tells where the time goes.
 
+### HTTP 500.19 with code 0x80070021, or 405 when editing and deleting
+
+**Symptom:** the application does not open and shows **HTTP 500.19**, code **0x80070021**, "This configuration section cannot be used at this path"; or it opens, but the WebAPI's PUT and DELETE requests return **405**.
+
+**Cause:** IIS has the `modules` or `handlers` sections locked, or WebDAV keeps those requests.
+
+**Solution:** follow [IIS: WebDAV and locked sections](../1Deployment/IisWebDav.md).
+
+When installing or migrating, the installer allows the sections by itself. If it says that IIS could not enable or verify the configuration, run the command from the message in **64-bit Windows PowerShell** as administrator and repeat the operation.
+
+### HTTP 500.24 with inherited ASP.NET impersonation <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>
+
+If the Frontend or Backend fails to start under an IIS site that uses ASP.NET impersonation, check the affected application's `web.config`. The product template already includes this element in both projects.
+
+1. Open the `system.webServer` block inside `<location path="." inheritInChildApplications="false">`.
+2. If a `validation` element exists, update its attribute. Otherwise, add the following line inside the block.
+
+    ```xml
+    <validation validateIntegratedModeConfiguration="false" />
+    ```
+
+3. Save the file and reopen the application. You can keep the parent site's settings.
+
+Check projects created from older templates too. The [updater preserves the existing file](../1Deployment/3Updater/UpdateFlow.md#what-happens-to-webconfig-in-iis).
+
 ### After updating, the application answers error 500.31 <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>
 
 **Symptom:** after updating to 10.1 or later, IIS answers with **HTTP Error 500.31** (*Failed to load ASP.NET Core runtime*).
 
-**Cause:** from 10.1 on, Flexygo runs on .NET 10 and the server does not have **ASP.NET Core 10**. The version wizard checks it before updating, but it cannot see it if the update was done some other way or if it was uninstalled afterwards.
+**Cause:** from 10.1 on, Flexygo runs on .NET 10 and the server does not have the **.NET 10 Hosting Bundle**. The version wizard checks it before updating, but it cannot see it if the update was done some other way or if it was uninstalled afterwards.
 
-**Solution:** install the ASP.NET Core 10 Hosting Bundle and restart IIS. See [Install .NET 10 before updating to 10.1](../1Deployment/3Updater/Net10Runtime.md).
+**Solution:** install the .NET 10 Hosting Bundle and restart IIS. See [Install .NET 10 before updating to 10.1](../1Deployment/3Updater/Net10Runtime.md).
 
 ### Infinite redirect loop behind a reverse proxy
 

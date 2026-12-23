@@ -230,7 +230,7 @@
       {%- endif -%}
       <script id="__config" type="application/json">
         {{- {
-          "base": base_url,
+          "base": base_url ~ "/en/" if config.theme.language == "en" else base_url,
           "features": features,
           "translations": {
             "clipboard.copy": lang.t("clipboard.copy"),
@@ -246,7 +246,7 @@
           },
           "search": "assets/javascripts/workers/search.d50fe291.min.js" | url,
           "tags": _.tags or none,
-          "version": _.version or none
+          "version": none if config.theme.language == "en" else _.version or none
         } | tojson -}}
       </script>
     {% endblock %}

@@ -106,7 +106,7 @@ Mediante la configuración de estos objetos reutilizables, puedes crear rápidam
 
 ## Módulos
 
-Los productos Flexygo se construyen utilizando [módulos](./Help/Modules/Modules), que son componentes fáciles de configurar con múltiples capacidades, como mostrar [gráficos](./Help/Modules/Chart.md), crear un [Kanban](./Help/Modules/Kanban), mostrar [mapas](./Help/Modules/Maps) con ubicaciones y [rutas](./Help/Modules/Maps#routes), y muchas funcionalidades más.
+Los productos Flexygo se construyen utilizando [módulos](./Help/Modules/Modules), que son componentes fáciles de configurar con múltiples capacidades, como mostrar [gráficos](./Help/Modules/Chart.md), crear un [Kanban](./Help/Modules/Kanban), mostrar [mapas](./Help/Modules/Maps) con ubicaciones y [rutas](./Help/Modules/Maps#rutas), y muchas funcionalidades más.
 
 ## Creación de informes
 

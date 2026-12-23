@@ -25,3 +25,46 @@ Before installing, check the [system requirements](SystemRequirements.md).
 ## Updating
 
 Flexygo is updated from the application itself with the version wizard, which checks the requirements before it starts and can undo an update. See [Flexygo Updater](3Updater/UpdateFlow.md). To go from 10.0 to 10.1, install .NET 10 on the servers first: see [Install .NET 10 before updating to 10.1](3Updater/Net10Runtime.md).
+
+## Checking that it answers: `/health` <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>
+
+Since 10.1, the frontend and the backend have the address `/health`. A monitoring tool (or a load balancer) uses it to know whether the application and its databases answer. No sign-in is needed.
+
+- **Who it is for:** whoever watches the server.
+- **What you need:** nothing. It is on and has no settings.
+- **Address:** the application's address plus `/health`, for example `https://erp.contoso.com/health`. In an IIS sub-application, with its folder: `https://contoso.com/myapp/health`.
+
+### What it answers
+
+| Answer | HTTP code | What it means |
+| --- | --- | --- |
+| `OK` | 200 | The frontend, the backend and both databases answer. |
+| `BACKEND_UNREACHABLE: The backend does not answer` | 503 | The frontend gets no answer from the backend. |
+| `CONFIG_DB_UNREACHABLE: The configuration database does not answer` | 503 | The configuration database does not answer. |
+| `DATA_DB_UNREACHABLE: The data database does not answer` | 503 | The product's data database does not answer. |
+| `DATABASES_UNREACHABLE: The configuration and data databases do not answer` | 503 | Neither database answers. |
+
+To watch the whole application, query the **frontend's** `/health`: it asks the backend, and the backend runs `SELECT 1` on both databases. The backend's `/health` checks only the databases.
+
+### How it behaves
+
+- It only accepts `GET` and `HEAD`. Any other method gets 405.
+- It also answers in **maintenance mode**: an administrator turns maintenance on on purpose, and it is not a failure.
+- Each step waits **3 seconds** at most, with no retries.
+- It keeps the result for **5 seconds**: querying it very often does not load the databases.
+- The answer carries `Cache-Control: no-store` and never includes servers, paths, database names or the error text.
+- If the product's data database is not SQL Server, or is not written, it is not checked.
+- An installation that has not gone through the setup wizard yet answers `OK`: there is no database to check yet.
+
+### Trying it
+
+```powershell
+Invoke-WebRequest https://erp.contoso.com/health -UseBasicParsing | Select-Object StatusCode, Content
+```
+
+With `curl`: `curl -i https://erp.contoso.com/health`.
+
+### What it does not do
+
+- It does not measure performance or resource use: that is what the [application panel](../Help/Administration/HealthPanel.md) is for.
+- It does not exist before 10.1. There, check that the sign-in page answers.

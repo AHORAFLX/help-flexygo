@@ -18,7 +18,7 @@ Compila recursivamente una cadena de plantilla sustituyendo los marcadores por l
 | ------------------- | --------------------------------- | ----------------- | -------------------------------------------------------------------------------------- |
 | `json`              | `any`                             | `undefined`       | El objeto JSON que contiene los valores para sustituir en la plantilla.                |
 | `template`          | `string`                          | `undefined`       | La cadena de plantilla que contiene los marcadores a sustituir.                        |
-| `conf`              | [`ConfToken`](types.md#conftoken) | `undefined`       | El objeto de configuración que contiene información del usuario y de los recursos.     |
+| `conf`              | `ConfToken` | `undefined`       | El objeto de configuración que contiene información del usuario y de los recursos.     |
 | `contextFunctions?` | `any`                             | `undefined`       | Objeto opcional que contiene funciones que pueden ser llamadas dentro de la plantilla. |
 | `lastTemplate?`     | `string`                          | `undefined`       | La última plantilla procesada para evitar recursión infinita.                          |
 | `AddTimeZone?`      | `boolean`                         | `false`           | Indica si se debe añadir información de zona horaria al formatear fechas.              |
@@ -43,7 +43,7 @@ Compila una cadena de plantilla sustituyendo los marcadores por los valores corr
 | ------------------- | ----------------------------------------- | ----------------- | -------------------------------------------------------------------------------------- |
 | `json`              | `any`                                     | `undefined`       | El objeto JSON que contiene los valores para sustituir en la plantilla.                |
 | `template`          | `string`                                  | `undefined`       | La cadena de plantilla que contiene los marcadores a sustituir.                        |
-| `files`             | [`fileResource`](types.md#fileresource)[] | `undefined`       | Un array de recursos de archivo que pueden usarse en la plantilla.                     |
+| `files`             | `fileResource`[] | `undefined`       | Un array de recursos de archivo que pueden usarse en la plantilla.                     |
 | `contextFunctions?` | `any`                                     | `undefined`       | Objeto opcional que contiene funciones que pueden ser llamadas dentro de la plantilla. |
 | `AddTimeZone?`      | `boolean`                                 | `false`           | Indica si se debe añadir información de zona horaria al formatear fechas.              |
 
@@ -65,7 +65,7 @@ Dado un objeto, el tipo de plantilla y el nombre de la página, devuelve la plan
 
 | Parámetro  | Tipo                                      | Descripción                                                                                    |
 | ---------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `object`   | [`ObjectConfig`](types.md#objectconfig-1) | La configuración del objeto que contiene las páginas disponibles.                              |
+| `object`   | `ObjectConfig` | La configuración del objeto que contiene las páginas disponibles.                              |
 | `typeId`   | `string`                                  | El tipo de plantilla a buscar (por ejemplo, `'edit'`, `'list'`).                               |
 | `pageName` | `string`                                  | El nombre específico de la página a buscar. Si se proporciona, tiene prioridad sobre `typeId`. |
 

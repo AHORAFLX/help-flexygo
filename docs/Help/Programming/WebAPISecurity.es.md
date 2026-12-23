@@ -42,6 +42,16 @@ El token se pide con `POST /token` (`grant_type=password`, `username`, `password
 
 ---
 
+### Orígenes y diagnóstico de llamadas <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span> { #origins-101 }
+
+En **Seguridad → WebAPI**, revisa los orígenes permitidos. Separa las entradas con comas o punto y coma. Puedes indicar direcciones IP, subdominios con comodín y orígenes de la aplicación sin conexión. Comprueba los avisos al guardar. La comparación ignora las mayúsculas y la barra final. La presencia de la cabecera `Origin` por sí sola no concede acceso.
+
+- Si una llamada devuelve **400**, comprueba los parámetros y el objeto del proceso. Usa el objeto para el que está definido y omítelo si el proceso no tiene objeto. La identidad del llamante procede del servidor.
+- Ante un **403**, comprueba el rol y el origen indicado en la respuesta. Los filtros de visibilidad se aplican incluso al abrir por clave. Al guardar se comprueban también los permisos de edición y el acceso a la empresa o sede. Los procesos .NET conservan su propia comprobación.
+- El registro guarda el estado real de la respuesta, incluido **500** en los errores no controlados. Una petición rechazada antes de entrar en la API no genera una entrada. Las llamadas correctas no guardan el cuerpo enviado y se ocultan los datos sensibles en los errores.
+
+Consulta la documentación interactiva en **Scalar**. La antigua ruta de Swagger UI ya no está disponible.
+
 ## 2. Las negativas: un estado por motivo, y la frase
 
 Cada negativa lleva su estado HTTP y una frase en el cuerpo que dice **qué** se negó y **por qué**. Respuestas reales:
@@ -102,7 +112,7 @@ La tabla completa:
 Dos reglas que cierran caminos por los que antes se podía actuar sobre un registro sin pasar por su seguridad:
 
 - **Un proceso definido sobre un objeto solo se ejecuta a través de ese objeto**: `POST /webapi/exec/{Proceso}/{Objeto}/{id}` o, para la colección, `POST /webapi/exec/{Proceso}/{Colección}?filter=…`. Sin objeto, 400. Un proceso que no está ligado a ningún objeto sigue corriendo como siempre, sin objeto.
-- **Solo sobre los objetos en los que está definido** <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>. Pedido sobre otro objeto, o un proceso sin objeto pedido con uno, responde 400 y dice cómo llamarlo. Siguen haciendo falta las dos seguridades: la del proceso y la del proceso sobre ese objeto. Lo mismo vale para el MCP de la aplicación: el asistente sabe que el proceso no es de ese objeto antes de pedirte ningún parámetro.
+- **Solo sobre los objetos en los que está definido** <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>. Pedido sobre otro objeto, o un proceso sin objeto pedido con uno, responde 400 y dice cómo llamarlo. Siguen haciendo falta las dos seguridades: la del proceso y la del proceso sobre ese objeto.
 - **Un parámetro que es un campo del registro no se puede pisar desde el cuerpo.** Si el valor por defecto de un parámetro es exactamente `{{Campo}}` y ese campo es del objeto, se toma del registro de la ruta y lo que llegue en el cuerpo se ignora. Así, la comprobación de estado y el proceso miran **el mismo** registro. Los demás parámetros (`{{currentDate}}`, los que el usuario rellena…) se siguen mandando.
 - **La identidad de quien llama la pone el servidor** <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>. Un parámetro cuyo valor por defecto es, entero, una variable de identidad (`{{currentUserId}}`, `{{currentRoleId}}`…) toma siempre el valor del servidor, aunque la llamada mande otro. En las pantallas pasa lo mismo con los parámetros **ocultos o bloqueados**; uno visible y editable (un «asignar a» que propone el usuario actual) conserva lo que se elija.
 

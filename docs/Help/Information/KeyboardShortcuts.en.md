@@ -89,7 +89,7 @@ For whoever develops the application. They are only for users with design permis
 | ++ctrl+alt+e++ | Opens the settings of the module that holds the cursor or, if the cursor is in none, of the module with the mouse over its header. If there is none, opens the page's properties. <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> |
 | ++ctrl+alt+o++ | Opens the settings of the page's object (or of the one you chose in **Quick access**). <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> |
 | ++ctrl+alt+r++ | Reloads the cache. <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> |
-| ++ctrl+shift+m++ | Opens **Place modules** to arrange the page's modules. Pressed again, closes it. |
+| ++ctrl+shift+m++ | With design permission, opens or closes [Place modules](../Administration/Skin2026.md#placement-101). |
 | ++f2++ | Opens the application settings. |
 
 !!! note "AltGr is Ctrl + Alt"

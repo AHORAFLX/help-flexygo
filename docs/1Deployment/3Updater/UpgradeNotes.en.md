@@ -4,11 +4,16 @@ Version 10 brings many new features that change nothing of what you already had:
 
 It is ordered by who notices it. If you only have a minute, start with the checklist.
 
+!!! info "Going from 10.0 to 10.1?"
+    Before updating you only have to prepare **two things**: [.NET 10](Net10Runtime.md) on the servers and [your code for jQuery 3](JQuery3.md), if you have code of your own. The rest of this page is for those coming from a version earlier than 10.0 and for less common cases.
+
 ## Checklist
 
 | | Check | If… |
 |---|---|---|
 | ☐ | [SQL Server 2017 or later](#3-configuration-and-deployment) | the SQL server is older than SQL Server 2017 |
+| ☐ | [Prerequisites, permissions and database checks](VersionManagement.md#prerequisites) | the wizard shows errors or warnings |
+| ☐ | [Removed features](VersionManagement.md#removed-items) | you are about to update now or schedule an update |
 | ☐ | [.NET 10 on the servers](Net10Runtime.md) | you are updating to 10.1 or later |
 | ☐ | [`<i/>` tags and your own jQuery code](JQuery3.md) | you are updating to 10.1 or later and your product has its own JavaScript, templates or HTML |
 | ☐ | [Process calls through the WebAPI](#1-integrations-through-the-webapi) | you have integrations that run processes with `/webapi/exec` |
@@ -17,6 +22,7 @@ It is ordered by who notices it. If you only have a minute, start with the check
 | ☐ | [Your own administration pages](#node-security-and-page-security) | you created pages that only an administrator should see |
 | ☐ | [Your own style sheets, interface and logo](#4-moving-a-profile-from-flexy2022-to-skin2026) | you are going to move users from flexy2022 to skin2026 |
 | ☐ | [Your own code on calendars, forms or icons](#5-for-product-developers) | your product has custom JavaScript or CSS |
+| ☐ | [Embedded processes with C# 14](#5-for-product-developers) | you update to 10.1 or later and you have embedded C# processes |
 
 ---
 
@@ -91,11 +97,11 @@ The **general** rules are new: they are set per process (by role, user or facult
 | What | Now | What to do |
 |---|---|---|
 | SQL server | The minimum requirement is **SQL Server 2017** or later | Update the SQL server before updating the application. See [System requirements](../SystemRequirements.md) |
-| The servers' .NET | From 10.1 on, Flexygo runs on **.NET 10** | Install the ASP.NET Core 10 Hosting Bundle before updating. See [Install .NET 10 before updating to 10.1](Net10Runtime.md) |
+| The servers' .NET | From 10.1 on, Flexygo runs on **.NET 10** | Install the .NET 10 Hosting Bundle before updating. See [Install .NET 10 before updating to 10.1](Net10Runtime.md) |
 | Configuration file | `appsettings.{Environment}.json` is loaded; `appsettings.Development.json` is not published | Check which file holds your configuration |
 | Updater packages | In `C:\ProgramData\Flexygo\Packages` (`FLEXYGO_PACKAGES_ROOT` wins if it exists) | Permissions and space on the new path |
 | Maintenance mode | It is turned on from the application's panel and keeps everyone out except the administrator who turned it on. The system processes `EnableMaintenanceMode` and `DisableMaintenanceMode` are withdrawn | If you called them from a button or an integration, use the panel |
-| Upload size | Up to 2 GB in Kestrel, IIS and `web.config` | Check the proxy's limit, if there is one |
+| Upload size | Up to 2 GB in Kestrel, IIS and `web.config` | Check the proxy's limit, if there is one (in nginx, `client_max_body_size`) |
 | Static resources | Compressed and with long caching; the address changes with the content | Check the cache of a CDN or proxy |
 | News on the sign-in page | They are fetched from an external service | Without internet access, set `DisableNews` to `true` |
 
@@ -136,8 +142,11 @@ Some pieces were fixed in both skins and now bring out of the box what you may a
 
 ## 5. For product developers
 
+- **Tell the people who use your product** <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>: Flexygo's notices are not inherited. If your product moves to 10.1, its notes have to say that custom code must be adapted to jQuery 3. [How to do it](../../2ProductDevelopment/3ProductManagement.md#dep-notice).
 - **Calendars**: they move to FullCalendar 6. What changes and how to migrate your own code, with examples, in [Calendars with FullCalendar 6](../../Help/Modules/SchedulerCalendarV10.md#0-when-updating-a-product).
 - **Charts:** the ECharts module is the recommended one from now on. Move your charts to it following [Charts with ECharts](../../Help/Modules/ECharts.md#0-when-updating-a-product); the old module may be withdrawn in a future version.
+- **C# 14 in processes and views** <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>: embedded processes (C# code saved in the configuration) are compiled with C# 14; before, with C# 10. Views recompiled at run time also use C# 14; before, C# 12. What already compiled still compiles, with one exception: in C# 14, `field` inside a property's `get` or `set` is that property's backing field. If your process reads a member of its own called `field` there, it no longer compiles and the error (CS9258) says to write `this.field` or `@field`. Change it that way and save the process again.
+- **GIPE workflows removed** <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>: the engine no longer worked in version 10. The update removes its screens, its tables and the data they held.
 
 | What | Before | Now | What to do |
 |---|---|---|---|

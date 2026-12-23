@@ -105,6 +105,14 @@ Content-Type: application/json
 }
 ```
 
+## Crear registros y consultar vistas <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span> { #values-101 }
+
+Al crear un registro mediante la WebAPI, omite la propiedad si quieres que Flexygo use su valor predeterminado. Esto también vale para propiedades que no corresponden a una columna. Se omiten los valores predeterminados que no sean válidos. Un `null` explícito conserva el valor vacío. Al actualizar, las propiedades omitidas no reciben valores predeterminados.
+
+Por ejemplo, si `Priority` tiene como valor inicial `Normal`, enviar `{"Title":"Demo"}` al crear deja que se aplique. Enviar `{"Title":"Demo","Priority":null}` deja `Priority` vacía, si la propiedad admite ese valor.
+
+Los parámetros de vista sin valor llegan a SQL como `NULL`, incluidos números y fechas. Si envías un valor de otro tipo, revisa el tipo indicado en el mensaje. Los recuentos respetan las subconsultas, el orden de la vista y los filtros del módulo. Consulta [Seguridad y registro de llamadas](WebAPISecurity.md#origins-101).
+
 ## Métodos de la API Web
 
 | Descripción | Método | Url | Parámetros de Url | Datos | Código |

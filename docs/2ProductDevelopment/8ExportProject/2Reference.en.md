@@ -96,6 +96,12 @@ The preview line sums up the choice (for example, *1 of 8 folders, 3 of 3 files 
 
 ---
 
+### Check the SDK version <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> { #sdk-101 }
+
+In the preview, check the `dotnet` path and the highest SDK version the exporter found. A warning appears if the template needs a later version. For example, with a .NET 10 template and only SDK 9 installed, you can generate the files but need the newer SDK to build them. Install the matching SDK on the build machine and check the version again.
+
+If you include the model, select **Update data model** on the connection in the resulting product. The next section explains which connection is exported.
+
 ## 4. The data model: the `DataConnectionString` database
 
 Since 10.1 <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>, under **The data model** the window has a **check** for the **`DataConnectionString`** connection, ticked by default. Ticked, the schema of that database travels (tables, views, procedures, functions, types and triggers); unticked, it does not. **No other connection is exported**, and the configuration one never counts: it travels separately as `Conf.Database`.

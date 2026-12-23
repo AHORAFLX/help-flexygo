@@ -1,6 +1,13 @@
-# Correo de la aplicación con Microsoft 365 <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>
+# OAuth con Microsoft para el correo del sistema <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>
 
-Flexygo envía el **correo de la aplicación** desde un buzón de Microsoft 365 a través de **Microsoft Graph**, sin la contraseña de nadie y sin SMTP. Es el correo de recuperar la contraseña, los avisos a los administradores, la cola de correo y las plantillas que no usan la cuenta personal de un usuario. En Microsoft Entra se registra una aplicación con un secreto, y Flexygo la usa para enviar desde un único buzón.
+El **correo del sistema** es el que envía la propia aplicación: recuperar la contraseña, los avisos a los administradores, la cola de correo y las plantillas que no usan la cuenta de un usuario. Se configura una sola vez, en la sección `MailSettings` del `appsettings` del Backend.
+
+Hasta la 10.0 solo admitía un servidor SMTP con usuario y contraseña. Desde la 10.1 admite también **OAuth**, de momento **solo con Microsoft**: registras una aplicación en Microsoft Entra y Flexygo envía desde un único buzón de Microsoft 365 a través de **Microsoft Graph**. Si no lo activas, el correo sigue saliendo por SMTP como antes.
+
+!!! info "No son las cuentas de correo de los usuarios"
+    Las cuentas propias de un usuario o de un perfil se configuran aparte: ver [Ajustes de cuenta de email](../../Help/Information/MailAccountsSettings.md) y, para las del correo web, [Cuentas de correo con OAuth](../../MoreInformation/3DidYouKnow/OAuthMailAccounts.md).
+
+En las pantallas de Flexygo, esta opción se llama **Microsoft 365 (OAuth2)**. Se elige en el [asistente de configuración](#wizard-oauth) al instalar o, si la aplicación ya está instalada, en [Entorno > Configuración de la aplicación](#settings-oauth).
 
 Esta página va de principio a fin. La puede seguir alguien que nunca ha entrado en el portal de Microsoft: cada paso dice dónde pulsar y qué copiar, y cada decisión enlaza la página oficial de Microsoft que la respalda.
 
@@ -11,9 +18,12 @@ Esta página va de principio a fin. La puede seguir alguien que nunca ha entrado
 
 ## 1. Elige cómo dar el permiso de envío
 
-Hay dos maneras de dar permiso a la aplicación para enviar. Todo lo demás es igual en las dos. Lee las pegas, mira la documentación de Microsoft que se enlaza y decide.
+Hay dos maneras de dar permiso a la aplicación para enviar. Todo lo demás es igual en las dos.
 
-| | **Opción 1: todo con pantallas** | **Opción 2: un solo buzón** |
+!!! danger "Antes de elegir: la opción 1 da acceso a todos los buzones de la organización"
+    Con la opción 1, quien tenga el identificador de la aplicación y el secreto puede **enviar en nombre de cualquier persona de la empresa**. Si además das el permiso para adjuntos grandes, también puede **leer, cambiar y borrar el correo de todos**. La opción 2 lo limita a **un solo buzón**, a cambio de unas órdenes de PowerShell que se ejecutan una vez.
+
+| | [**Opción 1: todo con pantallas**](#option-1) | [**Opción 2: un solo buzón**](#option-2) |
 |---|---|---|
 | Dónde se da el permiso | En Entra: permisos de Microsoft Graph (sección 6) | En Exchange Online: RBAC for Applications (sección 7) |
 | Qué buzones puede usar la aplicación | **Todos los de la organización** | **Solo el buzón de Flexygo** |
@@ -132,24 +142,29 @@ Puedes rellenar las casillas y pulsar **Comprobar** ya: comprueba el inquilino, 
 
 En este modo no se usan **Remitente**, **Servidor**, **Puerto**, **SSL** ni **Contraseña**, y la pantalla los oculta. Todo sale desde el buzón: aunque una plantilla indique otro remitente, se mantiene el nombre visible, pero la dirección es la del buzón. Exchange guarda una copia en la carpeta **Enviados** del buzón.
 
-### Vía A: al instalar, en el asistente de configuración
+### Vía A: al instalar, en el asistente de configuración { #wizard-oauth }
 
 1. En el paso **Correo saliente**, elige la pestaña **Microsoft 365 (OAuth2)**.
 2. Rellena **Id. de inquilino**, **Id. de aplicación**, **Secreto de cliente**, **Caducidad del secreto (opcional)** y **Buzón (UPN)**. El buzón también se asigna como correo de los usuarios admin y guest.
 3. En **Destinatario de prueba** pon tu dirección y pulsa **Enviar prueba**. Se prueban los datos escritos, antes de guardarlos.
 4. Si la prueba va bien, pulsa **Guardar y terminar**.
 
-    ![El paso Correo saliente del asistente, con la pestaña Microsoft 365 (OAuth2)](../../docs_assets/images/Microsoft365Mail/setup-wizard.png)
+    ![El paso Correo saliente del asistente, con la pestaña Microsoft 365 (OAuth2)](../../docs_assets/images/Microsoft365Mail/wizard-oauth-es.png)
 
-### Vía B: en una aplicación ya instalada
+### Vía B: en una aplicación ya instalada { #settings-oauth }
 
 1. Entra en Flexygo como administrador y abre **Configuración de la aplicación**: en el **panel de control**, área **Entorno**. En la skin flexy2022: *Admin Work Area > Environment > Application configuration*. También está en **Salud y recursos**, pestaña **Configuración**. Más detalles en [Configuración de la aplicación](../../Help/Administration/AppSettings.md).
+
+    ![Panel de control, área Entorno, con Configuración de la aplicación señalada](../../docs_assets/images/AppSettings/environment-es.png)
+
 2. En la pestaña **Backend**, busca la tarjeta **Correo** y pulsa **Editar**.
 3. En **Autenticación**, elige **Microsoft 365 (OAuth2)**. Aparecen las casillas de Microsoft 365 y la ayuda plegable **Configuración de Microsoft 365 y avisos de caducidad**.
-4. Rellena las casillas de la tabla de arriba.
-5. Pulsa **Comprobar**. Flexygo pide un token a Entra **sin enviar nada**. Comprueba el inquilino, la aplicación y el secreto, pero **no** el permiso de envío ni el buzón. Si todo está bien, sale **Los valores funcionan. Ya puedes guardarlos.**
-6. Pulsa **Guardar**. El correo queda marcado como configurado.
 
+    ![Configuración de la aplicación, pestaña Backend: la tarjeta Correo en edición, con Microsoft 365 (OAuth2) elegido y sus casillas](../../docs_assets/images/Microsoft365Mail/settings-card-es.png)
+
+4. Rellena las casillas de la tabla de arriba.
+5. Pulsa **Comprobar**. Flexygo pide un token a Entra **sin enviar nada**. Comprueba el inquilino, la aplicación y el secreto, pero **no** el permiso de envío ni el buzón. Si todo está bien, sale **Los valores funcionan. Ya puedes guardarlos.** y el botón cambia a **Guardar**.
+6. Pulsa **Guardar**. El correo queda marcado como configurado.
 7. Con la tarjeta ya guardada, en **Destinatario de prueba** sale tu correo. Cámbialo si quieres y pulsa **Enviar prueba**. Esta prueba usa los datos guardados y envía de verdad por Microsoft Graph, así que comprueba el permiso y el buzón.
 
 ### Qué tiene que pasar
@@ -184,7 +199,7 @@ En un contenedor, el secreto puede ir en la variable de entorno `MailSettings__C
 
 ---
 
-## 6. Opción 1: permisos de Microsoft Graph en Entra
+## 6. Opción 1: permisos de Microsoft Graph en Entra { #option-1 }
 
 Todo se hace en pantallas del Microsoft Entra admin center ([Configure app access to web APIs](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-configure-app-access-web-apis)). El paso 6 lo tiene que hacer un **Privileged Role Administrator**.
 
@@ -213,7 +228,7 @@ Ahora haz la prueba de envío de la sección 5.
 
 ---
 
-## 7. Opción 2: un solo buzón con Exchange Online
+## 7. Opción 2: un solo buzón con Exchange Online { #option-2 }
 
 !!! success "Probada con Flexygo"
     Probada con envíos reales: con el buzón autorizado el correo sale, también con adjuntos; con otro buzón de la organización Microsoft responde **403** y no se envía nada.

@@ -66,7 +66,7 @@ Podemos ejecutar cualquier proceso en el repositorio de flexygo utilizando el m�
 * @param {boolean} showprogress - falso para ocultar el indicador de progreso
  */
 
-execProcess(processname: string, objectname: string, objectwhere: string, defaults: string | flexygo.nav.PageDefaults, processparams: any, targetid: string, excludeHist: boolean, triggerElement: JQuery, callBack?: any, showProgress?: boolean):void
+execProcess(processname: string, objectname: string, objectwhere: string, defaults: any, processparams: any, targetid: string, excludeHist: boolean, triggerElement: JQuery | null, callBack?: any, showProgress?: boolean, originalProcess?: flexygo.Process | null, errorCallback?: any, eventData?: any, quiet?: boolean): Promise<any>
 ```
 
 ##### Ejemplo de ejecución de un proceso con parámetros
@@ -81,6 +81,30 @@ if(qs!=null){
 	flexygo.nav.execProcess('TranslateTextTo','sysProcess','',null,[{"key":'Text',"value":qs},{"key":'Lang',"value":'es'}],'current',false,$(this),function (ret){TextBox.setValue(ret.JSCode)})
 }
 ```
+
+### Esperar el resultado y dar formato <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span> { #await-101 }
+
+En la 10.1, `execProcess` y `execProcessObj` devuelven una promesa. Usa `await` dentro de una función asíncrona. Este ejemplo para un objeto ficticio `Order` deja que el código que llama al proceso muestre los mensajes.
+
+```javascript
+async function runOrderProcess(processName, orderFilter) {
+    const response = await flexygo.nav.execProcessObj({
+        processname: processName,
+        objectname: "Order",
+        objectwhere: orderFilter,
+        targetid: "current",
+        excludeHist: true,
+        quiet: true
+    });
+    return response;
+}
+```
+
+Con `quiet: true` se ocultan los mensajes de éxito, aviso y error del proceso. Gestiona el rechazo de la promesa en el código que llama a la función. Si se abre el formulario de parámetros o se rechaza la confirmación, el resultado es `null`. Los callbacks existentes siguen funcionando.
+
+- `flexygo.ui.getModule("OrderList", element)` busca el módulo por nombre en el contexto del elemento, incluida la ventana o el panel lateral, y devuelve `null` si no lo encuentra.
+- `flexygo.utils.parser.formatDate(value)` y `flexygo.utils.parser.formatNumber(value, 2)` usan la cultura del usuario. El editor de tablas también la aplica a fechas y números.
+- Puedes volver a abrir páginas con declaraciones `let` y `const`, incluso si otra página usa los mismos nombres. Prueba también la actualización del módulo cuando el script esté en una plantilla.
 
 ## Acciones de objeto
 

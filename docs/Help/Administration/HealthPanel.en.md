@@ -22,11 +22,18 @@ The **application panel** brings together on one screen, for administrators only
 - In the **control panel**, **Environment** area → **Health and resources**.
 - From the administrator home screen, the **Health** card → **Health and resources** ([Administrator home screen](AdminDashboard.md)).
 
-It is an **administrators'** screen: the data is only served to a user with the administrator role, and anyone else gets a clear refusal from the application, not an error. The control panel entry is in skin2026.
+Only **administrators** can open the panel. It is also available from the **flexy2022** control panel, where it follows the theme colours. In skin2026 you also get Health recommendations and a link to the alert history.
 
 The **How the panel works** button, on the **Overview** tab, opens the panel's help inside the application itself.
 
 ---
+
+### When the application is slow
+
+1. In **Health**, open the alert and identify the component or database that raised it. An unavailable measurement is different from a value within the recommended range.
+2. In **Metrics**, select the period in question and compare total request time with SQL time. Check **Live users** to understand the load.
+3. In **Investigate**, review blocking and slow queries for the same period. If you create a suggested index, compare performance before and after. You can undo it from the list of indexes created by the panel.
+4. For sizing, open **Resource calculator** and enter the concurrent user count and SQL Server location. Copy the result to share with the server administrator.
 
 ## 2. The tabs
 
@@ -49,7 +56,7 @@ Every figure says where it comes from. When a permission is missing, the panel s
 
 ---
 
-## 3. Health
+## 3. Health { #health }
 
 At the top, the summary: how many **alarms** and **warnings** there are, how many **connected users**, whether Frontend, Backend and SQL Server are on the same machine or on several, and the **Alert history** link (11). The panel refreshes itself every 30 seconds, and **Refresh** does it immediately.
 
@@ -66,6 +73,16 @@ Below, one card per component. Each row gives its figure and, if it is wrong, ca
 
 At the bottom there may be a note with things worth knowing even if they are not an alarm, for example which cleanup jobs are disabled.
 
+**When the backup and the cleanup warn** <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>:
+
+- **Last full backup**: a warning if it is more than **30 hours** old and an alarm if it is more than **7 days** old. The 30 hours let the daily backup run and fire when a night is missed. If the database is in **SIMPLE** recovery, the reason explains it: a restore goes back to the last full backup and everything written after it is lost. While the backup stays old there is a single warning; it is not raised again with each new backup that is still late, and another warning is raised if it turns into an alarm.
+- **Cleanup jobs switched off**: it only warns about those with **rows waiting to be cleaned**, with how many in brackets ("Cleaner jobs switched off with rows waiting to be cleaned: ClearExpiredTokens (1200)"). Those of a feature you do not use (AbhSign signatures, SMS, locations) have no rows and do not warn. A job of your own project, which the panel cannot count, shows without a number.
+
+<figure markdown="span">
+  ![Old full backup and a disabled ClearExpiredTokens job with 1,200 rows pending](../../docs_assets/images/HealthPanel/backup-cleanup-en.png)
+  <figcaption>In this sample database the last full backup is 36 hours old. The notice below names the disabled job and gives the number of rows waiting for cleanup.</figcaption>
+</figure>
+
 !!! note "If permissions are missing, it says so"
     Part of the SQL Server data (memory, CPU, connections and disk space) requires the **VIEW SERVER STATE** server permission for the user the application uses to log in to SQL Server. If it does not have it, the panel does not make up those figures or set them to zero: it says so, naming the missing permission. Each database's data is read with the normal permissions on it.
 
@@ -73,7 +90,7 @@ In **skin2026** the panel only flags what needs looking at —alarms and warning
 
 ---
 
-## 4. Recommendations: what they do before you run them
+## 4. Recommendations: what they do before you run them { #recommendations }
 
 In skin2026, **Health** recommends what the installation is missing: backups, Query Store, SQL Server memory and index and statistics maintenance. Each recommendation first checks that what it proposes does not exist yet (SQL Server Agent jobs, maintenance plans, the server's backup history) and says what it is based on.
 
@@ -92,7 +109,7 @@ On the **Express** edition, which has no SQL Server Agent, the job recommendatio
 
 ---
 
-## 5. Metrics
+## 5. Metrics { #metrics }
 
 What the Backend spends its time on, measured by itself: requests, median and 95th percentile of the response time, time in SQL, process runs, where the time goes and what is slower than the week before. You choose the period: the last hour, 24 hours, 7 days or 30 days.
 
@@ -105,7 +122,7 @@ One row per minute is kept for 2 days and one per hour for 35 days. Only the Bac
 
 ---
 
-## 6. Investigate
+## 6. Investigate { #investigate }
 
 To find out why something is slow or keeps waiting. You choose the period: the last hour, 24 hours or 7 days.
 
@@ -131,7 +148,7 @@ Every index created here appears under **Created from this panel** with how its 
 
 ---
 
-## 7. Live users
+## 7. Live users { #live-users }
 
 The people online now, **one row per person** and not per tab: their role, the page they have open, since when, the last page they opened and from which device. Click a person to see the pages they opened today.
 
@@ -144,22 +161,22 @@ A person is **idle** when they have not opened any page in 15 minutes. Only page
 
 ---
 
-## 8. Configuration
+## 8. Configuration { #configuration }
 
-The configuration of both processes, in two tabs: **Backend** and **Frontend**. Each block —network, logging, mail, scheduled jobs, each database connection— shows its values, and what may be changed from here has its **Edit** button. The connection to the configuration database is read-only. Passwords are never shown: only whether they are configured.
+Select **Backend** or **Frontend**, then **Edit** on the card you want to change. Network, logging, mail and job settings depend on the selected process. From 10.1, configuration excludes database connections. You can check their availability in **Health**.
 
-**Check now** checks at once that what is configured answers, and while editing a block **Verify** tests it before saving. Saved changes that only take effect after restarting the process are marked **pending restart**: **Restart now** restarts it when the application is hosted in IIS; otherwise, restart it from Docker or from the service that runs it.
+On the backend, **Check now** repeats the tests. If **Check** appears when editing, test the value before saving. Changes awaiting a restart are marked. Use **Restart now** on IIS. For Docker or a service, restart the process from its environment.
 
 It is the same screen the control panel opens; what each block shows and how to change it is explained in [Application configuration](AppSettings.md).
 
 <figure markdown="span">
-  ![The Backend Configuration: each block with its values and its Edit button](../../docs_assets/images/HealthPanel/configuracion.png)
-  <figcaption>The Backend Configuration: each block with its values and its Edit button</figcaption>
+  ![Backend tab with Network, Logging, Mail and Scheduled jobs](../../docs_assets/images/AppSettings/backend-en.png)
+  <figcaption>Backend tab with Network, Logging, Mail and Scheduled jobs</figcaption>
 </figure>
 
 ---
 
-## 9. Resource calculator
+## 9. Resource calculator { #calculator }
 
 At the top, **Servers for a deployment** says which servers the deployment you describe needs, which may not be the current one. Answer three questions; everything else has a sensible default:
 
@@ -192,7 +209,7 @@ Guide figures for 50, 100 and 200 people are in [System requirements](../../1Dep
 
 ---
 
-## 10. Warnings arrive on their own
+## 10. Warnings arrive on their own { #notices }
 
 You don't need to have the panel open. Every quarter of an hour the installation checks the same things **Health** shows, and for each new alarm or warning:
 
@@ -203,7 +220,7 @@ Each problem notifies once: it is not repeated every quarter of an hour while it
 
 ---
 
-## 11. The alert history
+## 11. The alert history { #history }
 
 **Alert history** opens the notification list filtered to health notifications: every alarm and warning that has been raised, with its reason and when.
 

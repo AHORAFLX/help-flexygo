@@ -79,13 +79,38 @@ Guía de diagnóstico para los problemas más frecuentes al configurar y poner e
 
 Antes de subirlo, mira si la operación se puede acortar: una llamada que tarda minutos tiene a la persona esperando. El [panel de la aplicación](../Help/Administration/HealthPanel.md) dice en qué gasta el tiempo.
 
+### HTTP 500.19 con el código 0x80070021, o 405 al editar y borrar
+
+**Síntoma:** la aplicación no abre y muestra **HTTP 500.19**, código **0x80070021**, «Esta sección de configuración no puede utilizarse en esta ruta»; o abre, pero los PUT y DELETE de la WebAPI dan **405**.
+
+**Causa:** IIS tiene bloqueadas las secciones `modules` o `handlers`, o WebDAV se queda esas peticiones.
+
+**Solución:** sigue [IIS: WebDAV y secciones bloqueadas](../1Deployment/IisWebDav.md).
+
+Al instalar o migrar, el instalador permite las secciones por su cuenta. Si muestra **IIS no ha podido habilitar o comprobar la configuración**, ejecuta la orden del mensaje en **Windows PowerShell de 64 bits** como administrador y repite la operación.
+
+### HTTP 500.24 al heredar la suplantación de ASP.NET <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>
+
+Si el Frontend o el Backend falla al arrancar bajo un sitio de IIS que usa suplantación de ASP.NET, revisa el `web.config` de la aplicación afectada. La plantilla de producto ya incluye este elemento en ambos proyectos.
+
+1. Abre el bloque `system.webServer` dentro de `<location path="." inheritInChildApplications="false">`.
+2. Si ya hay un elemento `validation`, ajusta su atributo. Si falta, añade la línea siguiente dentro del bloque.
+
+    ```xml
+    <validation validateIntegratedModeConfiguration="false" />
+    ```
+
+3. Guarda el archivo y vuelve a abrir la aplicación. Puedes mantener la configuración del sitio padre.
+
+Comprueba también los proyectos creados con plantillas anteriores. El [actualizador conserva el archivo existente](../1Deployment/3Updater/UpdateFlow.md#que-pasa-con-webconfig-en-iis).
+
 ### Tras actualizar, la aplicación da el error 500.31 <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>
 
 **Síntoma:** después de actualizar a la 10.1 o posterior, IIS responde con **HTTP Error 500.31** (*Failed to load ASP.NET Core runtime*).
 
-**Causa:** desde la 10.1, Flexygo funciona sobre .NET 10 y el servidor no tiene **ASP.NET Core 10**. El asistente de versiones lo comprueba antes de actualizar, pero no lo ve si la actualización se hizo por otra vía o si se desinstaló después.
+**Causa:** desde la 10.1, Flexygo funciona sobre .NET 10 y el servidor no tiene el **Hosting Bundle de .NET 10**. El asistente de versiones lo comprueba antes de actualizar, pero no lo ve si la actualización se hizo por otra vía o si se desinstaló después.
 
-**Solución:** instala el Hosting Bundle de ASP.NET Core 10 y reinicia IIS. Ver [Instalar .NET 10 antes de actualizar a la 10.1](../1Deployment/3Updater/Net10Runtime.md).
+**Solución:** instala el Hosting Bundle de .NET 10 y reinicia IIS. Ver [Instalar .NET 10 antes de actualizar a la 10.1](../1Deployment/3Updater/Net10Runtime.md).
 
 ### Bucle de redirecciones infinito tras un proxy inverso
 

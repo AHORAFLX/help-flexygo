@@ -96,6 +96,12 @@ La línea de la vista previa resume lo elegido (por ejemplo, *1 of 8 folders, 3 
 
 ---
 
+### Comprobar la versión del SDK <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span> { #sdk-101 }
+
+En la vista previa, mira la ruta de `dotnet` y la versión más alta del SDK que ha encontrado el exportador. Si la plantilla necesita una versión posterior, aparece un aviso. Por ejemplo, con una plantilla para .NET 10 y solo el SDK 9, puedes generar los ficheros pero falta el SDK para compilarlos. Instala el SDK adecuado donde vayas a compilar y vuelve a comprobar la versión.
+
+Si incluyes el modelo, marca **Actualizar modelo de datos** en la conexión del producto creado. El apartado siguiente explica qué conexión se exporta.
+
 ## 4. El modelo de datos: la base de `DataConnectionString`
 
 Desde la 10.1 <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>, en **The data model** la ventana tiene una **casilla** para la conexión **`DataConnectionString`**, marcada de entrada. Marcada, viaja el esquema de esa base (tablas, vistas, procedimientos, funciones, tipos y triggers); desmarcada, no viaja. **Ninguna otra conexión se exporta**, y la de configuración nunca cuenta: viaja aparte como `Conf.Database`.

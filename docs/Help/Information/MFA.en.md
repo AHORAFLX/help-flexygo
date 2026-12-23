@@ -11,6 +11,10 @@ With flexygo MFA, **administrators** have the freedom to choose between two veri
 Remember that to use **MFA by SMS** you must have [Abh SMS integration](../AhoraBusinessHub/AbhSms.md).
 {: .flx-warning-card }
 
+### If the SMS does not arrive <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>
+
+Check that the mobile number is confirmed. If delivery fails, verification remains pending. Request another code from the same screen. Resending does not restart the countdown.
+
 ## Granular control
 
 Furthermore, at flexygo we understand that not all users require the same level of security. Therefore, we have incorporated the ability to define which **roles or users** will have two-step verification enabled. This allows for accurate and efficient management of application security.

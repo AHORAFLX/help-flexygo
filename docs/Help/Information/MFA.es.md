@@ -11,6 +11,10 @@ Con flexygo MFA, los **administradores** pueden elegir entre dos métodos de ver
 Recuerda que para usar **MFA por SMS** debes tener configurada la [integración de Abh SMS](../AhoraBusinessHub/AbhSms.md).
 {: .flx-warning-card }
 
+### Si no llega el SMS <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>
+
+Comprueba que el número de móvil está confirmado. Si el envío falla, la verificación sigue pendiente. Solicita otro código desde la misma pantalla. El reenvío no reinicia la cuenta atrás.
+
 ## Control granular
 
 En flexygo entendemos que no todos los usuarios requieren el mismo nivel de seguridad. Por esta razón, se ha incorporado la posibilidad de definir qué **roles o usuarios** tendrán habilitada la verificación en dos pasos. Esto permite una gestión precisa y eficiente de la seguridad de la aplicación.

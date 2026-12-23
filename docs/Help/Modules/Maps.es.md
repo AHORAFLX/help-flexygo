@@ -21,6 +21,20 @@ O puedes agregar directamente el componente web flx-map.
 
 ![Standard map](../../docs_assets/images/Maps/Main.png "Standard map")
 
+## Mapa abierto sin clave de Google <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>
+
+Desde la 10.1 los módulos de mapa funcionan también **sin clave de Google**: usan un mapa abierto (MapLibre con los mapas de OpenFreeMap), sin coste y sin clave. Qué mapa se usa lo decide el ajuste **`MapProvider`**:
+
+| Valor | Qué hace |
+|---|---|
+| `auto` (por defecto) | Google Maps si el ajuste `GoolgeAPIKey` tiene una clave; si no, el mapa abierto. Si Google rechaza la clave, también pasa al mapa abierto. |
+| `google` | Google Maps. Sin clave, el mapa abierto. |
+| `open` | Siempre el mapa abierto. |
+
+- En los dos mapas funcionan los marcadores, su agrupación, los círculos, los polígonos y las rutas, con tema claro y oscuro. La plantilla del marcador se abre en la ventana emergente, y **Ver en google maps** sigue llevando a Google Maps.
+- El mapa abierto **solo sitúa puntos con latitud y longitud**. Si hay direcciones sin coordenadas, lo dice: «Este mapa solo sitúa puntos con latitud y longitud: 3 dirección(es) sin coordenadas no se han situado.». Para verlas, rellena sus coordenadas o usa Google Maps con clave.
+- Al actualizar se conserva el valor que tenga cada instalación.
+
 ## Opciones del Módulo
 
 1.  Agrega tu sentencia SQL al módulo para crear marcadores: 

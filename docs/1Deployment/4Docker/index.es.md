@@ -262,6 +262,7 @@ En la plantilla ya se pasa sola: `tools/build-docker-images.ps1` la toma del `-T
     ```bash
     docker run --rm --entrypoint cat <registro>/<producto>-backend:<versión> /app/conf/appsettings.json
     ```
+
 - **El volumen `conf` del backend tiene que ser persistente**: guarda las cadenas de conexión, las claves y la marca de instalación hecha. Si se pierde, la instalación empieza de cero.
 - **Las contraseñas van en un `.env`** junto al compose, fuera de git, y el compose las usa con `${...}`. Nunca escritas en el compose.
 - **La imagen de base de datos ya es SQL Server Express.** `MSSQL_PID` solo hace falta para cambiar a una edición con licencia.

@@ -1,21 +1,29 @@
-# Application mail with Microsoft 365 <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>
+# OAuth with Microsoft for system mail <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>
 
-Flexygo sends the **application mail** from a Microsoft 365 mailbox through **Microsoft Graph**, without anyone's password and without SMTP. That is the mail for password recovery, administrator notices, the mail queue and the templates that do not use a user's personal account. You register an application with a secret in Microsoft Entra, and Flexygo uses it to send from a single mailbox.
+**System mail** is the mail the application itself sends: password recovery, administrator notices, the mail queue and the templates that do not use a user's account. You set it up once, in the `MailSettings` section of the Backend `appsettings`.
+
+Up to 10.0 it only supported an SMTP server with a user and password. From 10.1 it also supports **OAuth**, for now **only with Microsoft**: you register an application in Microsoft Entra and Flexygo sends from a single Microsoft 365 mailbox through **Microsoft Graph**. If you do not turn it on, mail keeps going out through SMTP as before.
+
+!!! info "These are not the users' mail accounts"
+    Accounts that belong to a user or a profile are set up separately: see [Mail Accounts Settings](../../Help/Information/MailAccountsSettings.md) and, for web mail accounts, [Mail accounts with OAuth](../../MoreInformation/3DidYouKnow/OAuthMailAccounts.md).
+
+On the Flexygo screens this option is called **Microsoft 365 (OAuth2)**. Choose it in the [configuration wizard](#wizard-oauth) when installing or, if the application is already installed, in [Environment > Application configuration](#settings-oauth).
 
 This page goes from start to finish. Someone who has never opened the Microsoft portal can follow it: each step says where to click and what to copy, and each decision links to the official Microsoft page that backs it.
 
 !!! note "Menu names"
     Microsoft menu names are given as they appear in the official documentation, checked on **16 Dec 2026** (sources and their dates are at the end).
 
-The screenshots on this page show the application in Spanish.
-
 ---
 
 ## 1. Choose how to grant the send permission
 
-There are two ways to give the application permission to send. Everything else is the same for both. Read the drawbacks, look at the Microsoft documentation linked here and decide.
+There are two ways to give the application permission to send. Everything else is the same for both.
 
-| | **Option 1: all through screens** | **Option 2: one mailbox only** |
+!!! danger "Before you choose: option 1 gives access to every mailbox in the organization"
+    With option 1, whoever has the application ID and the secret can **send on behalf of anyone in the company**. If you also grant the permission for large attachments, they can **read, change and delete everyone's mail** too. Option 2 limits it to **one mailbox**, in return for a few PowerShell commands that you run once.
+
+| | [**Option 1: all through screens**](#option-1) | [**Option 2: one mailbox only**](#option-2) |
 |---|---|---|
 | Where the permission is granted | In Entra: Microsoft Graph permissions (section 6) | In Exchange Online: RBAC for Applications (section 7) |
 | Which mailboxes the application can use | **Every mailbox in the organization** | **Only the Flexygo mailbox** |
@@ -134,24 +142,29 @@ You can fill in the fields and select **Check** now: it checks the tenant, the a
 
 **Sender**, **Server**, **Port**, **SSL** and **Password** are not used in this mode, and the screen hides them. Everything leaves from the mailbox: if a template names another sender, its display name is kept, but the address is the mailbox's. Exchange keeps a copy in the mailbox **Sent Items** folder.
 
-### Route A: when installing, in the configuration wizard
+### Route A: when installing, in the configuration wizard { #wizard-oauth }
 
 1. In the **Outgoing mail** step, choose the **Microsoft 365 (OAuth2)** tab.
 2. Fill in **Tenant ID**, **Application ID**, **Client secret**, **Secret expiry (optional)** and **Mailbox (UPN)**. The mailbox is also set as the email of the admin and guest users.
 3. In **Test recipient**, enter your address and select **Send test email**. It tests the values you typed, before saving them.
 4. If the test works, select **Save and finish**.
 
-### Route B: in an application already installed
+    ![The Outgoing mail step of the wizard, with the Microsoft 365 (OAuth2) tab](../../docs_assets/images/Microsoft365Mail/wizard-oauth-en.png)
+
+### Route B: in an application already installed { #settings-oauth }
 
 1. Sign in to Flexygo as an administrator and open **Application configuration**: in the **control panel**, area **Environment**. In the flexy2022 skin: *Admin Work Area > Environment > Application configuration*. It is also in **Health and resources**, tab **Configuration**. More in [Application configuration](../../Help/Administration/AppSettings.md).
+
+    ![Control panel, Environment area, with Application configuration highlighted](../../docs_assets/images/AppSettings/environment-en.png)
+
 2. In the **Backend** tab, find the **Mail** card and select **Edit**.
 3. In **Authentication**, choose **Microsoft 365 (OAuth2)**. The Microsoft 365 fields appear, with the collapsible help **Microsoft 365 setup and expiry alerts**.
+
+    ![Application configuration, Backend tab: the Mail card being edited, with Microsoft 365 (OAuth2) chosen and its fields](../../docs_assets/images/Microsoft365Mail/settings-card-en.png)
+
 4. Fill in the fields from the table above.
-5. Select **Check**. Flexygo asks Entra for a token **without sending anything**. This checks the tenant, the application and the secret, but **not** the send permission or the mailbox. If everything is right, it says **The values work. You can save them now.**
+5. Select **Check**. Flexygo asks Entra for a token **without sending anything**. This checks the tenant, the application and the secret, but **not** the send permission or the mailbox. If everything is right, it says **The values work. You can save them now.** and the button changes to **Save**.
 6. Select **Save**. Mail is marked as configured.
-
-    ![The Mail card being edited, with Microsoft 365 (OAuth2)](../../docs_assets/images/Microsoft365Mail/mail-card.png)
-
 7. With the card saved, **Test recipient** shows your email. Change it if you like and select **Send test email**. This test uses the saved values and really sends through Microsoft Graph, so it does check the permission and the mailbox.
 
 ### What must happen
@@ -186,7 +199,7 @@ In a container, the secret can go in the `MailSettings__ClientSecret` environmen
 
 ---
 
-## 6. Option 1: Microsoft Graph permissions in Entra
+## 6. Option 1: Microsoft Graph permissions in Entra { #option-1 }
 
 Everything is done in the Microsoft Entra admin center screens ([Configure app access to web APIs](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-configure-app-access-web-apis)). Step 6 must be done by a **Privileged Role Administrator**.
 
@@ -215,7 +228,7 @@ Now send the test from section 5.
 
 ---
 
-## 7. Option 2: one mailbox only, with Exchange Online
+## 7. Option 2: one mailbox only, with Exchange Online { #option-2 }
 
 !!! success "Tested with Flexygo"
     Tested with real sends: with the authorized mailbox the mail goes out, attachments included; with another mailbox of the organization Microsoft answers **403** and nothing is sent.

@@ -14,6 +14,21 @@ Para utilizar el formato, necesitamos tres parámetros. El primero es la propied
 <span> {{ Property | format : values }} </span>
 ```
 
+## Valores de la página en listas y menús <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>
+
+Una fila de una lista o un nodo de menú puede usar un valor predeterminado de la página o un dato de la plantilla que lo contiene. Si el registro y el contexto aún no tienen ese dato, Flexygo conserva el marcador para completarlo después.
+
+Por ejemplo, si la página recibe `EmployeeId` con valor `3`, el filtro `Employees.EmployeeId = {{EmployeeId}}` de un nodo queda en `Employees.EmployeeId = 3` al aplicar los valores de la página.
+
+También se conservan los formatos de fecha (`date`), número (`decimal`), texto (`string`), URL (`url`) y tiempo relativo (`fromnow` y `tonow`). Puedes elegir un icono con `switch` o mostrar un texto alternativo con `isnull`.
+
+```html
+<i class="flx-icon {{Active|switch:[1:icon-check,else:hide]}}"></i>
+<span>{{Note|isnull:Sin nota}}</span>
+```
+
+Si `Active` vale `1` y `Note` es nulo, aparece el icono de verificación y el texto «Sin nota». Para que el formato se resuelva en ese segundo paso, escribe el marcador sin espacios alrededor de `|` y deja el HTML, las comillas y otros marcadores fuera de sus argumentos.
+
 ## Booleano
 
 Para agregar un estilo, primero indicamos la propiedad, seguida por el tipo de dato y finalmente necesitamos dos parámetros para completar el tipo Booleano (valor verdadero, valor falso).

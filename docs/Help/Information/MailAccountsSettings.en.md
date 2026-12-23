@@ -2,6 +2,10 @@
 
 Configure email account for users and profiles by overwriting the SMTP settings of the `MailSettings` section of the **Backend** `appsettings.json`. In case you configure mail setting account for an user it'll take it to send mails. In case you configure mail setting account for a profile it'll take it to send mail. If you related both it'll use the user configuration. If there aren't any configuration, the application will take the `MailSettings` SMTP settings (see [Reference: appsettings.json](../../1Deployment/2ConfigWizard/AppSettingsReference.md)).
 
+## Automated mail <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>
+
+Flexygo marks security notices, password recovery messages, verification messages and mentions with `Auto-Submitted: auto-generated`. Mail and support systems that recognize this header can suppress automatic replies and avoid duplicate tickets. To mark your own notifications, pass `AutoSubmitted: true` to `SendTemplateMail`. The default is `false`. Messages written by a person are unchanged.
+
 ## Create Mail Account
 
 You can manage the mail accounts settings from the control panel → **Security** area → *Mail Accounts* (in the flexy2022 skin: *Admin Work Area > Security > Mail Accounts*).

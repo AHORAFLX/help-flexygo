@@ -285,6 +285,10 @@ Utilice el editor flx-code en cualquiera de estos tres tipos establecidos: htmlc
 
 ## Editor HTML
 
+### Limpieza de HTML <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span> { #html-101 }
+
+El ajuste `SanitizeHtmlEdit` viene activado. Flexygo limpia el contenido al guardarlo y al mostrarlo. Si al volver a abrir la ficha falta parte del HTML, comprueba si el texto incluía scripts, controladores de eventos o enlaces de JavaScript. Pasa ese comportamiento al código de la página. Revisa también los tooltips y popovers personalizados. En un mensaje de validación, `<b>` y `<br>` se leen literalmente.
+
 ![](../../docs_assets/images/Controls/HTMLEditor.PNG "Editor HTML")
 
 El módulo Editor HTML utiliza el componente web flx-htmledit. Puede añadir su Editor HTML referenciando el módulo Editor HTML.

@@ -1,6 +1,6 @@
 # Did you know Flexygo's AI can generate your data model?
 
-From the wizard for creating a new object, you can select the **Create data model** button. Using this option, the AI assistant called Aitor "Lowdy" can help you generate the scripts needed for your data model according to your specific requirements.
+From the wizard for creating a new object, you can select the **Create data model** button. Using this option, the AI assistant can help you generate the scripts needed for your data model according to your specific requirements.
 
 ## Features
 

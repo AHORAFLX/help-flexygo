@@ -41,10 +41,16 @@ flowchart TD
     In addition to write permissions, the **Application Pool** user needs permissions to **stop processes** (*kill process*) during the update. Without these permissions, the updater will not be able to stop the running application before replacing the binary files.
 
 !!! warning ".NET 10 to update to 10.1"
-    From version 10.1 on, Flexygo runs on **.NET 10**. Before updating from 10.0, install the ASP.NET Core 10 Hosting Bundle on the frontend and backend servers: the wizard checks it among its requirements and does not let you continue without it. See [Install .NET 10 before updating to 10.1](Net10Runtime.md).
+    From version 10.1 on, Flexygo runs on **.NET 10**. Before updating from 10.0, install the .NET 10 Hosting Bundle on the frontend and backend servers: the wizard checks it among its requirements and does not let you continue without it. See [Install .NET 10 before updating to 10.1](Net10Runtime.md).
 
 !!! warning "Documents and images in the custom folder"
     Every update copies the application's **custom** folder **file by file**. If the prerequisites warn that it has more than 100 files or more than 2 GB, it is almost always because it holds the files of the document or image manager. Move them out with **DocumentPath** and **ImagePath**: see [Move documents and images out of the custom folder](DocumentsOutsideCustom.md).
+
+## What happens to `web.config` in IIS <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> { #what-happens-to-webconfig-in-iis }
+
+The updater handles the root `web.config` files for the Frontend and Backend separately. If a file exists, the updater copies it in full over the packaged file. This preserves local IIS settings. If either application has no file, it keeps the one from the package.
+
+Look for `'web.config' preserved` in the update log to check which files were copied. If the new version requires a change to this file, compare the two versions and apply the change to the retained file.
 
 ## Resolving the customized differences <span class="fh-version-tag" title="Available since version 10">10.0+</span>
 
@@ -63,15 +69,19 @@ In **Version management**, the actions menu has **Refresh screens**, which makes
 
 ## Scheduling an update <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>
 
-Instead of updating right away, you can leave the update **scheduled** for a time when nobody is working, for example at night. In **Version management**, on the version you want to go to, the **Update** button group has **Schedule update**:
+Once the application is on 10.1 (the move from 10.0 to 10.1 is started by hand), instead of updating right away you can leave the update **scheduled** for a time when nobody is working, for example at night. In **Version management**, on the version you want to go to, the **Update** button group has **Schedule update**:
 
 1. Choose **Starts at**, the start date and time, in the time zone shown below it. It must be at least one minute from now.
 2. **Prepare the version beforehand (minutes)**: how many minutes before the start the version is downloaded and prepared, so the update takes less. Between 0 and 1440 (one day).
-3. **Schedule** and confirm.
+3. If [removed items](VersionManagement.md#removed-items) appear, review them and tick the checkbox. Select **Schedule** and confirm the date and version.
 
 Scheduling is for **IIS** installations. In Kestrel the button is disabled and says why when you hover it; Docker is updated with its images.
 
-**What happens at that time.** The **maintenance mode** is turned on, the update runs with nobody signed in, and the maintenance mode is turned off when it ends, however it ends. If something prevents the update (prerequisites, locked files, pending customized differences), it is aborted and the administrators are told. If the prerequisites only give **warnings**, they wait 10 minutes for you to decide.
+**At the scheduled time** the updater can still download packages if early preparation failed. It checks the version status, [prerequisites](VersionManagement.md#prerequisites) and locked files.
+
+- A blocking error or unresolved differences that prevent the update stop the operation before deployment. Check the history for the reason.
+- If only warnings remain or files are still locked after retries, the administrator who scheduled the update has **10 minutes** to open it in Version management and take over. If nobody intervenes, that attempt is cancelled.
+- Once the checks pass, the update runs in the background. Administrators can follow its progress, including the current phase and table during the database update.
 
 Meanwhile:
 
@@ -80,13 +90,34 @@ Meanwhile:
 - When it ends, the result is kept in the operations history and administrators get a notice in the **bell** and by **mail**.
 
 !!! note "The maintenance mode follows the update"
-    Every update or version switch, scheduled or launched from the wizard, puts the application in maintenance while it runs. The administrator who launched it from the wizard can stay in; everybody else sees the maintenance page. The change takes about 15 seconds to show at the start and at the end.
+    Maintenance mode comes on during the update. The administrator who started it can stay signed in. Other users see a single notice. Maintenance ends when the operation finishes, even if it fails. The change can take a few seconds to appear.
+
+In a development environment, **Playground → Version info → Scheduled update** previews the banner and management dialog with sample data.
 
 <figure markdown="span">
   ![Schedule update dialog with the date and the preparation minutes](../../docs_assets/images/VersionManagement/schedule-en.png){ width="520" }
   ![Band Update to the version starts in 13 hours, with Manage](../../docs_assets/images/VersionManagement/schedule-banner-en.png)
   <figcaption>Scheduling the update and the band that recalls it. See also <a href="../VersionManagement/">Version management</a></figcaption>
 </figure>
+
+## The updater updates itself <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>
+
+The installer adds the updater when it is missing. Reading its full configuration requires an administrator session or the internal service identity. Only the service exchanges the package source address and options between applications.
+
+During a configuration update, the updater verifies the copy and skips detailed comparisons for tables without user changes. Detected customizations still go through the same review.
+
+The updater (the `updater` folder of each application) keeps itself up to date. You do not install or update it by hand.
+
+- **When:** when the wizard prepares each update, and every night in the **UpdaterWarmup** job (next section).
+- **What it does:** it downloads the latest `Flexygo.Updater` package from the project's feed and replaces the backend's `updater` folder and, when it can reach it, the frontend's. It first saves a copy in `.updater` and puts it back if the copy fails. Then it deletes its old packages.
+- **Frontend on another machine:** if the backend cannot reach the frontend's folder, it asks the frontend, which updates itself.
+- **When an application is installed:** the updater is only installed if the `updater` folder has none.
+- **Timeout:** the self-update and the preparation delegated to the frontend have their own timeout instead of the general limit. A slow preparation is no longer cut halfway.
+- **Missing packages:** if the feed lacks one of the packages, the preparation does not fail: it goes on with the others and the log says so.
+
+The **Application Pool** permissions above apply here too: if it cannot write to the `updater` folder, the self-update fails.
+
+Before confirming an update, review the [removed items](VersionManagement.md#removed-items).
 
 ## The next version, prepared every night <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>
 

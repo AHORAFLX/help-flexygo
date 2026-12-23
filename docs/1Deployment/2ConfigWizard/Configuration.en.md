@@ -86,6 +86,10 @@ Do not close the window while it runs. If something fails, the changes are rolle
 
 ---
 
+#### If the wizard cannot find a database <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>
+
+Check the connection and database named in the message. If the configuration or a data database is missing, verify its name and use the create option where appropriate. If SQL Server denies access, check the credentials for that connection. A temporary outage after installation does not reopen the wizard.
+
 ### 3. Project and administrator
 
 This step only appears when the configuration database is **new**. If it already existed, the step is skipped and the project and users it holds are used.
@@ -127,6 +131,8 @@ The **Schema source** works as in step 2, with one difference: without a schema,
 
 ---
 
+When deploying a product data model to an existing database, such as an ERP database, check the target before confirming. The wizard uses the connection you just validated even when it is saved at the end. The ERP database must already exist. Reusing the configuration, including on Docker, takes you to the data connections and mail steps with the existing project and accounts.
+
 ### 5. Outgoing mail
 
 Flexygo uses this server to recover passwords and send notifications. The step is **optional**: if you do not have the server yet, click **Skip** and set it up later. If mail was already configured, the wizard skips this step.
@@ -139,10 +145,12 @@ Flexygo uses this server to recover passwords and send notifications. The step i
 | Sender | Address shown as the sender. It is also set as the email of the admin and guest users |
 | SMTP user and SMTP password | Account used to authenticate with the server |
 
+To send with OAuth instead of a user and password, choose the **Microsoft 365 (OAuth2)** tab <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> and follow the guide [OAuth with Microsoft for system mail](Microsoft365Mail.md#wizard-oauth).
+
 Click **Save and finish**.
 
 <figure markdown="span">
-  ![Outgoing mail](../../docs_assets/images/CoreDeployment/Asistente/setup-mail.png)
+  ![Outgoing mail](../../docs_assets/images/CoreDeployment/Asistente/setup-mail-en.png)
   <figcaption>Step 5 — Outgoing mail server</figcaption>
 </figure>
 

@@ -10,7 +10,7 @@
     If WebSockets fail from outside and work inside the server, or if the path written with different letter case (`/MYAPP` instead of `/myapp`) returns 404, the proxy (Apache, nginx, ARR, a WAF) must let WebSockets through and must not be case-sensitive on the path.
     👉 [WebSockets and path case behind a reverse proxy](./1Deployment/6ReverseProxy/WebSocketsAndPathCase.md)
 
-Flexygo is an AI Low-Code platform to build products fast thanks to it's easy to use interface, you can build anything with little to no knowdlege about HTML, CSS, JS or C#. But if you ever want to develop more complex applications you'll have access to all of them so you can create the exact idea you had in mind.
+Flexygo is an AI Low-Code platform to build products fast thanks to its easy-to-use interface, you can build anything with little to no knowledge about HTML, CSS, JS or C#. But if you ever want to develop more complex applications you'll have access to all of them so you can create the exact idea you had in mind.
 
 <ul class="fh-home-cards">
     <li class="fh-home-card">
@@ -109,7 +109,7 @@ Flexygo does also have the possibilty of creating an aside [mobile app](./Help/O
 Flexygo's [Offline app](./Help/OfflineApp/AccessandDescription) does use [Ionic](https://ionicframework.com/docs/v4/components) at is base, with [Capacitor](https://capacitorjs.com/docs) and [Stencil](https://stenciljs.com/). It also uses [SQLite](https://sqlite.org/) as its way to store the data that will come in a synchronization with your Flexygo project.
 
 ### Development
-Flexygo's [Offline app](./Help/OfflineApp/AccessandDescription) product development requires of a bigger programming knowdledge as the pages must be built with HTML, CSS, JS and Ionic knowdlege.
+Flexygo's [Offline app](./Help/OfflineApp/AccessandDescription) product development requires of a bigger programming knowledge as the pages must be built with HTML, CSS, JS and Ionic knowledge.
 
 ### Tracking
 Flexygo's [Offline app](./Help/OfflineApp/AccessandDescription) has [tracking](./Help/OfflineApp/Trackingconfiguration) functionality which allows getting the exact location data of the configured devices even when the app is closed. It can be configured to just track during ceratin periods of time.

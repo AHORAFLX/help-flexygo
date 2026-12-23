@@ -18,7 +18,7 @@ Recursively compiles a template string by replacing markers with corresponding v
 | ------ | ------ | ------ | ------ |
 | `json` | `any` | `undefined` | The JSON object containing values to replace in the template. |
 | `template` | `string` | `undefined` | The template string containing markers to be replaced. |
-| `conf` | [`ConfToken`](types.md#conftoken) | `undefined` | The configuration object containing user and resource information. |
+| `conf` | `ConfToken` | `undefined` | The configuration object containing user and resource information. |
 | `contextFunctions?` | `any` | `undefined` | An optional object containing functions that can be called within the template. |
 | `lastTemplate?` | `string` | `undefined` | The last processed template string to prevent infinite recursion. |
 | `AddTimeZone?` | `boolean` | `false` | Whether to add timezone information when formatting dates. |
@@ -45,7 +45,7 @@ Compiles a template string by replacing markers with corresponding values from a
 | ------ | ------ | ------ | ------ |
 | `json` | `any` | `undefined` | The JSON object containing values to replace in the template. |
 | `template` | `string` | `undefined` | The template string containing markers to be replaced. |
-| `files` | [`fileResource`](types.md#fileresource)[] | `undefined` | An array of file resources that can be used in the template. |
+| `files` | `fileResource`[] | `undefined` | An array of file resources that can be used in the template. |
 | `contextFunctions?` | `any` | `undefined` | An optional object containing functions that can be called within the template. |
 | `AddTimeZone?` | `boolean` | `false` | Whether to add timezone information when formatting dates. |
 
@@ -69,7 +69,7 @@ Given an object, the template type and the pagename it returns the proper templa
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `object` | [`ObjectConfig`](types.md#objectconfig-1) | The object configuration containing available pages. |
+| `object` | `ObjectConfig` | The object configuration containing available pages. |
 | `typeId` | `string` | The type of template to search for (e.g., 'edit', 'list'). |
 | `pageName` | `string` | The specific page name to search for. If provided, it takes precedence over typeId. |
 

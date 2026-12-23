@@ -42,6 +42,16 @@ The token is requested with `POST /token` (`grant_type=password`, `username`, `p
 
 ---
 
+### Origins and call diagnostics <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> { #origins-101 }
+
+In **Security → WebAPI**, review the allowed origins. Separate entries with commas or semicolons. IP addresses, wildcard subdomains and offline application origins are supported. Review any warnings when saving. Matching ignores case and a trailing slash. Sending the `Origin` header alone does not grant access.
+
+- For **400**, check the parameters and the process object. Use the object the process is defined for and omit it for a process without an object. The caller’s identity comes from the server.
+- For **403**, check the role and the origin shown in the response. Visibility filters apply even when opening a record by key. Saving also checks edit permissions and access to the company or site. .NET processes keep their own checks.
+- The log records the actual response status, including **500** for unhandled errors. Requests rejected before reaching the API have no entry. Successful calls do not store the submitted body and errors mask sensitive data.
+
+Open **Scalar** for the interactive documentation. The former Swagger UI route is no longer available.
+
 ## 2. Refusals: one status per reason, plus the sentence
 
 Each refusal carries its HTTP status and a sentence in the body saying **what** was refused and **why**. Real responses:
@@ -102,7 +112,7 @@ The full table:
 Two rules that close paths through which it used to be possible to act on a record without going through its security:
 
 - **A process defined on an object only runs through that object**: `POST /webapi/exec/{Process}/{Object}/{id}` or, for the collection, `POST /webapi/exec/{Process}/{Collection}?filter=…`. Without the object, 400. A process not bound to any object still runs as always, without an object.
-- **Only on the objects it is defined on** <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>. Requested on another object, or a process with no object requested with one, it answers 400 and says how to call it. Both securities are still required: the process's and the process's on that object. The same applies to the application's MCP: the assistant knows the process is not for that object before asking you for any parameter.
+- **Only on the objects it is defined on** <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>. Requested on another object, or a process with no object requested with one, it answers 400 and says how to call it. Both securities are still required: the process's and the process's on that object.
 - **A parameter that is a field of the record cannot be overridden from the body.** If a parameter's default value is exactly `{{Field}}` and that field belongs to the object, it is taken from the record in the path and whatever arrives in the body is ignored. That way, the state check and the process look at **the same** record. The other parameters (`{{currentDate}}`, those the user fills in…) are still sent.
 - **The caller's identity is set by the server** <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>. A parameter whose default value is, whole, an identity variable (`{{currentUserId}}`, `{{currentRoleId}}`…) always takes the server's value, even when the call sends another one. Screens do the same with **hidden or locked** parameters; a visible, editable one (an "assign to" that proposes the current user) keeps what is chosen.
 

@@ -262,6 +262,7 @@ The template already passes it: `tools/build-docker-images.ps1` takes it from `-
     ```bash
     docker run --rm --entrypoint cat <registry>/<product>-backend:<version> /app/conf/appsettings.json
     ```
+
 - **The backend's `conf` volume must be persistent**: it keeps the connection strings, the keys and the installation-done mark. If it is lost, the installation starts from scratch.
 - **Passwords go in a `.env`** next to the compose, out of git, and the compose uses them with `${...}`. Never written in the compose.
 - **The database image already runs SQL Server Express.** `MSSQL_PID` is only needed to switch to a licensed edition.

@@ -772,3 +772,10 @@ button.close {
         }
     }
 }
+
+/* Keep heading badges in the text flow on narrow screens. */
+@media screen and (max-width: 44.9844em) {
+    [dir="ltr"] .md-typeset :is(h1, h2, h3, h4, h5) .fh-version-tag {
+        position: static;
+    }
+}

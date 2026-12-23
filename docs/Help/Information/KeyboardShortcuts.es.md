@@ -89,7 +89,7 @@ Para quien desarrolla la aplicación. Son solo para los usuarios con permiso de 
 | ++ctrl+alt+e++ | Abre la configuración del módulo en el que está el cursor o, si el cursor no está en ninguno, la del módulo con el ratón sobre la cabecera. Si no hay ninguno, abre las propiedades de la página. <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span> |
 | ++ctrl+alt+o++ | Abre la configuración del objeto de la página (o del que hayas elegido en el **Acceso rápido**). <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span> |
 | ++ctrl+alt+r++ | Recarga la caché. <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span> |
-| ++ctrl+shift+m++ | Abre **Colocar módulos** para organizar los módulos de la página. Otra vez lo cierra. |
+| ++ctrl+shift+m++ | Con permiso de diseño, abre o cierra [Colocar módulos](../Administration/Skin2026.md#placement-101). |
 | ++f2++ | Abre los ajustes de la aplicación. |
 
 !!! note "AltGr es Ctrl + Alt"

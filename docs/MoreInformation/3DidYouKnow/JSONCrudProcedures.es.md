@@ -9,3 +9,5 @@ Esta funcionalidad **complementa la opción preexistente que utiliza XML** para 
 Para obtener información detallada y ejemplos prácticos sobre esta característica, se recomienda consultar la ayuda integrada de Flexygo a través de: **Ayuda → Programación → Tipos de actualización**.
 
 ![](../../docs_assets/images/DidYouKnow/JSONCrudProcedures/1.png)
+
+[Devolver una clave numérica o GUID desde el procedimiento](../../Help/Programming/UpdateTypes.md#keys-101)

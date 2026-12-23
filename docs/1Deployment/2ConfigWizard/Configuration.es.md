@@ -86,6 +86,10 @@ No cierres la ventana mientras dura. Si algo falla, se revierten los cambios: pu
 
 ---
 
+#### Si el asistente no encuentra una base <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>
+
+Lee qué conexión y qué base indica el aviso. Si la base de configuración o una de datos aún no existe, comprueba el nombre y utiliza la opción de creación cuando corresponda. Si SQL Server deniega el acceso, revisa las credenciales de esa conexión. Una vez terminada la instalación, perder temporalmente el acceso a la base no vuelve a abrir el asistente.
+
 ### 3. Proyecto y administrador
 
 Este paso solo aparece si la base de datos de configuración es **nueva**. Si ya existía, se omite y se usan el proyecto y los usuarios que contiene.
@@ -127,6 +131,8 @@ El **Origen del esquema** funciona igual que en el paso 2, con una diferencia: s
 
 ---
 
+Al desplegar el modelo de datos de un producto en una base existente, por ejemplo la de un ERP, comprueba el destino antes de confirmar. El asistente usa la conexión que acabas de validar, aunque se guarde al final. La base del ERP debe existir. Si reutilizas la configuración, también en Docker, pasa directamente a las conexiones de datos y al correo con el proyecto y las cuentas existentes.
+
 ### 5. Correo saliente
 
 Flexygo usa este servidor para recuperar contraseñas y enviar notificaciones. El paso es **opcional**: si aún no tienes el servidor, pulsa **Omitir** y configúralo más tarde. Si el correo ya estaba configurado, el asistente se salta este paso.
@@ -139,10 +145,12 @@ Flexygo usa este servidor para recuperar contraseñas y enviar notificaciones. E
 | Remitente | Dirección que aparece como remitente. También se asigna como correo de los usuarios admin y guest |
 | Usuario SMTP y Contraseña SMTP | Cuenta con la que se autentica en el servidor |
 
+Para enviar con OAuth en lugar de usuario y contraseña, elige la pestaña **Microsoft 365 (OAuth2)** <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span> y sigue la guía [OAuth con Microsoft para el correo del sistema](Microsoft365Mail.md#wizard-oauth).
+
 Pulsa **Guardar y terminar**.
 
 <figure markdown="span">
-  ![Correo saliente](../../docs_assets/images/CoreDeployment/Asistente/setup-mail.png)
+  ![Correo saliente](../../docs_assets/images/CoreDeployment/Asistente/setup-mail-es.png)
   <figcaption>Paso 5 — Servidor de correo saliente</figcaption>
 </figure>
 

@@ -57,6 +57,9 @@ flexygo-product update -s "PATH_TO_YOUR_SOLUTION" [-v VERSION] [-n NAMESPACE]
 - ```-v```: Version to update to (**optional**; if not specified, it updates to the latest available)
 - ```-n```: Namespace of the product whose NuGets to update, e.g. ```Flexygo``` or ```flxSAT``` (**optional**; see [Non-Flexygo products](#non-flexygo-products))
 
+!!! warning "Moving to 10.1 needs the .NET 10 SDK"
+    Install it on the machine where you run `update` and on the build server. If a `global.json` in the solution folder, or in one above it, pins version 9, `update` fails: see [how to tell and how to change it](../1Deployment/3Updater/Net10Runtime.md#sdk-10).
+
 This automatically does the following:
 
 - Searches for the solution's ```Frontend```, ```Backend```, ```Processes```, and ```Conf.Database``` projects.
@@ -83,6 +86,40 @@ By default the tool **detects the product's namespace on its own**, by reading t
 ```bash
 flexygo-product products
 ```
+
+### Tell the people who use your product { #dep-notice }
+
+When your product moves to a Flexygo version that **removes something or needs code to be adapted**, the people who use it have to know before they update. **Flexygo's notice is not inherited**: the updater only reads the release notes of the package being updated, which is your product's. If your notes do not say it, nobody sees it.
+
+!!! warning "When your product moves to 10.1, tell them about jQuery 3"
+    Anyone with their own JavaScript or templates on top of your product must [adapt them to jQuery 3](../1Deployment/3Updater/JQuery3.md). The updater does not check it. You do not need to mention .NET 10: if the server does not have it, the updater stops and says so.
+
+There are two ways, depending on how you publish your product:
+
+- **If your notes are generated from the commits**, change the version in a commit that starts with `DEP:`. The subject says what the people who use it have to do, and the body has the link to the guide:
+
+    ```
+    DEP: Custom JavaScript must be adapted to jQuery 3 before updating
+
+    - The product moves to Flexygo 10.1, which serves jQuery 3 instead of jQuery 2.2.4
+    - Guide: https://ayuda.ahora.es/flexygo/10.x/1Deployment/3Updater/JQuery3/
+    ```
+
+    Do not write just "Update Flexygo to 10.1": that would be the notice, and it does not say what to do.
+
+- **If you write the notes by hand**, add a `Deprecated:` block to `<releaseNotes>` in the `.nuspec` files of the Frontend and the Backend. A blank line separates it from the rest, with one point per line:
+
+    ```xml
+    <releaseNotes>
+    New features:
+    - Your new feature
+
+    Deprecated:
+    - Adapt your own JavaScript to jQuery 3 before updating. Guide: https://ayuda.ahora.es/flexygo/10.x/1Deployment/3Updater/JQuery3/
+    </releaseNotes>
+    ```
+
+Before you publish it for everyone, update a test environment and check that the point appears in the [removed items](../1Deployment/3Updater/VersionManagement.md#removed-items).
 
 ### c) Packaging addons
 

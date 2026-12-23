@@ -10,9 +10,10 @@ Antes de comenzar, asegúrate de que el entorno dispone de:
 
 - **IIS** instalado y configurado (el instalador puede instalarlo si no lo está)
 - **SQL Server 2017 o superior** (opcionalmente instalable también desde el instalador)
-- **.NET Hosting Bundle**: el de **ASP.NET Core 10** desde la versión 10.1 (la 10.0 usa el de .NET 9). El instalador lo instala si no está; para actualizar una aplicación que ya tienes, ver [Instalar .NET 10 antes de actualizar a la 10.1](3Updater/Net10Runtime.md)
+- **.NET Hosting Bundle**: el de **.NET 10** desde la versión 10.1 (la 10.0 usa el de .NET 9). El instalador lo instala si no está; para actualizar una aplicación que ya tienes, ver [Instalar .NET 10 antes de actualizar a la 10.1](3Updater/Net10Runtime.md)
 - **Permisos de administrador** en el equipo
 - **Proxy inverso**, si lo hay delante del IIS: debe dejar pasar **WebSockets** y no distinguir mayúsculas en la ruta ([ver abajo](#websocket))
+- **IIS**: debe permitir a la aplicación las secciones `modules` y `handlers`, y no quedarse los PUT y DELETE con WebDAV ([cómo dejarlo bien](IisWebDav.md))
 
 ---
 
@@ -29,7 +30,7 @@ En modo avanzado, el instalador ofrece opciones automáticas para:
 
 Para el correcto funcionamiento de Flexygo, es necesario habilitar **WebSocket** en las características de Windows:
 
-Ve a **Panel de control → Programas → Activar o desactivar las características de Windows** y asegúrate de que **WebSocket** está habilitado bajo las características de IIS.
+Ve a **Panel de control → Programas → Activar o desactivar las características de Windows** y asegúrate de que **WebSocket** está habilitado bajo las características de IIS. En Windows Server está en **Administrador del servidor → Agregar roles y características**, en **Servidor web (IIS) → Servidor web → Desarrollo de aplicaciones → Protocolo WebSocket**.
 
 !!! warning "Con un proxy inverso delante"
     Si hay un proxy inverso delante del IIS (Apache, nginx, otro IIS con ARR, un FortiWeb u otro WAF), **debe dejar pasar WebSockets y no distinguir mayúsculas en la ruta** de la aplicación. Si no, los WebSockets fallan desde fuera aunque funcionen dentro del servidor, y la ruta escrita con otras mayúsculas da 404. Ver [WebSockets y mayúsculas en la ruta tras un proxy inverso](6ReverseProxy/WebSocketsAndPathCase.md).
