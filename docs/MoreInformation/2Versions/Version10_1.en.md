@@ -1,118 +1,119 @@
 # Version 10.1
 
-Flexygo 10.1 makes updates easier to manage and brings the application’s health, resources and settings together in one panel. It also includes changes for safer deployment and development, and expands the ways you can work with the interface, integrations and AI.
+Flexygo 10.1 makes it easier to manage updates and gives you a clearer view of your applications’ health and settings. It also moves the platform to .NET 10 and brings improvements to deployment, development, security and everyday work.
 
 ## Highlights
 
 ### Scheduled updates
 
-Schedule, change or cancel an update from the version information, and review the action before confirming it. Flexygo prepares the version and installs it at the scheduled time without you keeping the screen open; it enables maintenance mode during the process and notifies you when it finishes.
+Schedule, change or cancel an update from the version information, and review the action before confirming it. The version is prepared in advance and installed at the scheduled time, even if you close the page. Maintenance mode is enabled during the update, and the application becomes available again when it finishes.
 
 ![Scheduled updates](../../docs_assets/images/Versions/Version10_1/scheduled-updates.png)
 
 [More information: version management](../../1Deployment/3Updater/VersionManagement.md)
 
-### Health and resources in one panel
+### Health and resources
 
-View alerts, recommendations, connected users and metrics alongside the application settings. The panel also records changes and lets you undo suggested indexes; it is available to administrators and from the skin 2026 dashboard.
+View application alerts, recommendations, connected users, metrics and settings in one panel. You can also review suggestions for improving the application, undo suggested indexes and see recorded changes. The panel is available to administrators and from the skin 2026 dashboard.
 
-![Health and resources in one panel](../../docs_assets/images/Versions/Version10_1/application-panel.png)
+![Health and resources](../../docs_assets/images/Versions/Version10_1/application-panel.png)
 
-[More information: application panel](../../Help/Administration/HealthPanel.md)
+[More information: health panel](../../Help/Administration/HealthPanel.md)
 
-### Flexygo on .NET 10
+### Upgrade to .NET 10
 
-Flexygo moves to .NET 10 and updates its server packages and browser plugins to reduce vulnerabilities. Before upgrading, install the .NET 10 Hosting Bundle on the server; products built with Flexygo must also be updated, and builds will stop if they contain packages with critical or high vulnerabilities.
+Flexygo moves to .NET 10 and updates its server packages and browser plugins to reduce vulnerabilities. Before updating, install the .NET 10 Hosting Bundle on the server. Products built with Flexygo must also be updated using `flexygo-product update`.
 
-![Flexygo on .NET 10](../../docs_assets/images/Versions/Version10_1/net10-security.png)
+![Upgrade to .NET 10](../../docs_assets/images/Versions/Version10_1/net10-security.png)
 
-[More information: install .NET 10](../../1Deployment/3Updater/Net10Runtime.md)
+[More information: .NET requirements](../../1Deployment/3Updater/Net10Runtime.md)
 
 ## Other new features
 
-### Updates
+### Updates and installation
 
-- **Pre-update checks:** review database issues, permissions, features being removed and warnings before upgrading. [More information](../../1Deployment/3Updater/UpgradeNotes.md)
-- **Updater preparation:** it can update itself and complete tasks that exceed the usual timeout; it also prepares the next version every night. [More information](../../1Deployment/3Updater/UpdateFlow.md)
-- **Docker updates:** a wizard guides the process and shows a summary when it finishes. [More information](../../1Deployment/3Updater/DockerUpdate.md)
-- **Faster checks:** updates check unchanged tables and the configuration copy more quickly; the version-change window closes when the connection is restored. [More information](../../1Deployment/3Updater/UpdateFlow.md)
+- **Before updating:** check for database issues, required permissions, features being removed and possible warnings. [More information](../../1Deployment/3Updater/UpgradeNotes.md)
+- **Updater:** it can update itself and complete preparation tasks even when they exceed the usual timeout. [More information](../../1Deployment/3Updater/UpdateFlow.md)
+- **Docker:** updates follow a wizard and finish with a summary; the guide explains image-based updates and how to keep maintenance customizations. [More information](../../1Deployment/3Updater/DockerUpdate.md)
+- **Background preparation:** gets the next version ready each night to speed up updates. [More information](../../1Deployment/3Updater/VersionManagement.md)
+- **Installation and updates:** translations, static data and other content load faster.
 
 ### Administration and settings
 
-- **Page values:** fill in configuration values, formats, icons and alternatives using data from the page. [More information](../../Help/Administration/AppSettings.md)
-- **Application settings:** administrators can view and change them; in development, changes take effect on the next request, and you can configure how long calls can run. [More information](../../Help/Administration/AppSettings.md)
-- **Control panel:** filter items by source and objects and collections by project. [More information](../../Help/Administration/ControlPanel.md)
-- **Monitoring:** system alerts detect disabled cleanup tasks and old backups.
-- **Skin 2022:** displays the settings and health panels in a light design adapted to its colours. [More information](../../Help/Administration/HealthPanel.md)
+- **Page-based settings:** fill in values, formats, icons and alternatives using data from the page itself.
+- **Application settings:** administrators can view and change them from the settings page. [More information](../../Help/Administration/AppSettings.md)
+- **Control panel:** filter items by source, and objects and collections by project. [More information](../../Help/Administration/ControlPanel.md)
+- **Settings changes:** in development, they take effect on the next request without reloading the cache; you can also set how long frontend-to-backend calls can run. [More information](../../1Deployment/2ConfigWizard/AppSettingsReference.md)
+- **Encrypted connections:** connection strings remain encrypted during IIS preloading, and the settings explain the `encrypt` attribute. [More information](../../1Deployment/2ConfigWizard/EncryptedSettings.md)
 
-### Installation and deployment
-
-- **Availability check:** the `/health` address lets you check whether the application and its databases are available.
-- **Deployment resources:** the installation advisor compares the environment with recommendations, and the calculator estimates the servers needed for the expected usage. [More information](../../1Deployment/Architecture.md)
-- **Export a product:** choose whether to include the connection’s data model when exporting a project. [More information](../../2ProductDevelopment/8ExportProject/2Reference.md)
-- **Installations and updates:** translations, static data and other content load faster.
-- **Configuration database:** SQL Server 2017 or later is required. [More information](../../1Deployment/SystemRequirements.md)
-
-### Development tools
-
-- **Object filters:** create and configure them from the object wizard with their properties and buttons. [More information](../../Help/Modules/ObjectFilters.md)
-- **New tables:** select the schema when creating a table with the wizard.
-- **Object management:** configure collections from the object workbench and manage menu nodes with a right-click in skin 2026. [More information](../../Help/Administration/Skin2026.md)
-- **Scripts and processes:** generate scripts from quick access; scripts respect the user’s culture and can wait for processes to finish.
-- **C# 14:** integrated processes and views recompiled at runtime can use this version.
-- **Page design:** place modules with a right-click or by dragging them, and change the layout from a clearer toolbar. [More information](../../Help/Modules/ModuleManagement.md)
-
-### Integrations and artificial intelligence
+### Deployment and email
 
 - **Email with Microsoft 365:** send application emails without using a user’s password. [More information](../../1Deployment/2ConfigWizard/Microsoft365Mail.md)
-- **Stored procedures:** accept empty parameters as `NULL` and avoid errors when updating parameters or displaying connection passwords. [More information](../../Help/Programming/CustomStored.md)
-- **JSON procedures:** objects saved with them support numeric keys and GUIDs when inserted or modified. [More information](../../MoreInformation/3DidYouKnow/JSONCrudProcedures.md)
-- **Brevo:** add or remove contacts from a list using only their email address. [More information](../../Help/Connectors/SendinBlue.md)
-- **AI assistants:** query parameterised views, validate their values and can work with Flexygo screens if the user approves. [More information](../../Help/AIAssistants/2Reference.md)
-- **MCP:** improves tool approvals and lets you track the progress of long-running processes. [More information](../../Help/AIAssistants/3Decisions.md)
+- **Availability check:** the `/health` endpoint lets you check whether the application and its databases are available.
+- **Installation advisor:** compares the settings and available space with the resource calculator’s recommendations.
+- **Deployment resources:** calculates the recommended servers based on usage requirements.
+- **Export a project:** when turning it into a product, you can choose whether to include the data model from its connection. [More information](../../2ProductDevelopment/8ExportProject/2Reference.md)
 
-### Interface and skins
+### Development and design
 
-- **Search and navigation:** search works in the Users, Roles, Faculties and Profiles tabs; skin 2026 adds shortcuts for search, favourites and recent pages, navigation and working with records. [More information](../../Help/Information/KeyboardShortcuts.md)
-- **Menus:** the Ctrl+Shift+M shortcut no longer opens module placement without design permission; the sidebar shows Import only when an active import configuration exists. [More information](../../Help/Administration/Skin2026.md)
-- **Alerts:** indicate whether WebSocket is blocked and who enabled maintenance mode. [More information](../../MoreInformation/3DidYouKnow/MaintenanceMode.md)
-- **jQuery 3:** Flexygo replaces jQuery 2.2.4; adapt your project’s JavaScript and templates to use jQuery 3, as the option to return to the previous version will disappear in 10.2. [More information](../../1Deployment/3Updater/JQuery3.md)
-- **Skin 2026:** the image cropper and skeleton views adapt to dark mode; navigation better preserves context when refreshing or returning to a page. [More information](../../Help/Administration/Skin2026.md)
+- **Filters:** create and configure filters in the object wizard, with the required properties and buttons. [More information](../../Help/Modules/ObjectFilters.md)
+- **Create tables:** the wizard lets you choose the schema when creating a table in a new database.
+- **Menus in skin 2026:** manage menu nodes with the right mouse button. [More information](../../Help/Administration/Skin2026.md)
+- **Quick access:** generate scripts from quick access, just as you can from the control panel. [More information](../../Help/Administration/ControlPanel.md)
+- **C# 14:** built-in processes and views recompiled at runtime can use this version.
+- **Collections:** configure them from the object workbench.
 
-### Data, forms and reports
+### Integrations and offline applications
 
-- **Offline synchronisation:** supports documents and images, keeps their category and applies deletions made on the device. [More information](../../Help/OfflineApp/ReturnDataProcess.md)
-- **Hidden fields:** offline applications keep them when submitting changes. [More information](../../Help/OfflineApp/DesigningApp.md)
-- **Form validation:** errors show their translations, including when they contain variable values. [More information](../../Help/Programming/FormValidators.md)
-- **List search:** distinguishes filtering the current page from searching all results; kanban boards show “No results” if the board record is missing. [More information](../../Help/Modules/Kanban.md)
-- **Reports:** export reports and lists to Excel at the same time without the files getting mixed up; the designer includes more translations.
-- **Maps:** choose Google, open maps or automatic selection to display maps without relying on a Google key. [More information](../../Help/Modules/Maps.md)
+- **Stored procedures and JSON objects:** support empty parameters as `NULL` and numeric or GUID keys when saving records. [More information](../../Help/Programming/CustomStored.md)
+- **Brevo:** add or remove contacts from a list using only their email address.
+- **Offline sync:** downloads documents and images and keeps each application’s own resources. [More information](../../Help/OfflineApp/ReturnDataProcess.md)
+- **Offline fields:** sync preserves fields that were not received and hidden fields when submitting changes. [More information](../../Help/OfflineApp/ReturnDataProcess.md)
+- **AI assistants:** query parameterized data views and validate their values; assistants connected through MCP can work with Flexygo screens when the user approves. [More information](../../Help/AIAssistants/2Reference.md)
 
-### Security and performance
+### Interface and user experience
 
-- **Data protection:** form content, edit fields and records are protected against the execution of dangerous code. [More information](../../MoreInformation/4Security/SecureDevelopmentGuide.md)
-- **Permissions:** role permissions are respected when viewing records and saving changes. [More information](../../Help/Administration/RolesAndPermissions/1Overview.md)
-- **Installers:** no longer include test settings with local credentials; PDF document signing is also protected against a vulnerability. [More information](../../MoreInformation/4Security/VulnerabilityManagement.md)
-- **Faster loading:** pages, modules and processes reuse their definitions in memory; settings and several screens also load faster.
-- **Database updates:** show the progress of their stages and tables. [More information](../../1Deployment/3Updater/UpdateFlow.md)
+- **Search in skin 2026:** works in the Users, Roles, Faculties and Profiles tabs. [More information](../../Help/Administration/Skin2026.md)
+- **Skin 2026 shortcuts:** speed up search, access to favorites and recent pages, navigation and work with records. [More information](../../Help/Information/KeyboardShortcuts.md)
+- **Maps:** choose Google, open maps or automatic selection without relying on a Google key. [More information](../../Help/Modules/Maps.md)
+- **System alerts:** monitoring flags disabled cleanup tasks and old backups.
+- **Process parameters:** hidden or locked parameters accept configured values and check whether they can retrieve them.
+- **Content protection:** form content, editing fields and records are protected against dangerous code.
+
+### Developer experience
+
+- **.NET SDK:** when exporting a project, you can check which SDK will be used and get a warning if it is too old. [More information](../../2ProductDevelopment/8ExportProject/2Reference.md)
+- **Designer and MCP changes:** take effect on the next request without clearing the cache when data is saved. [More information](../../2ProductDevelopment/MCP/4Tools.md)
+- **Scripts:** respect the user’s culture and let you wait for processes to finish.
+- **Tour editor:** markers follow the selected item as you scroll through the page.
+- **Module placement:** use the right mouse button or drag modules, and change the layout from a clearer toolbar. [More information](../../Help/Modules/ModuleManagement.md)
+
+### Performance, reports and compatibility
+
+- **Report designer:** adds more translated text in Spanish, Catalan, French, Italian, Portuguese and German.
+- **Excel exports:** export reports and lists at the same time without the files getting mixed up.
+- **Pages, modules and processes:** open faster by reusing their definitions in memory.
+- **Loading and updates:** settings and several screens load faster; database updates show progress through their stages and tables.
+- **Automated email:** messages are identified to prevent automatic replies and duplicate tickets.
+- **Lists and kanban:** search distinguishes between the current page and all results, and kanban shows when the board has no records. [More information](../../Help/Modules/Kanban.md)
 
 ## Fixes
 
 ??? note "See the fixes in this version"
 
-    - **Updater and settings:** version selection, waiting for web and server tasks, access to settings, saving without cache and sending diagnostic data are fixed.
-    - **Installation and deployment:** database detection and reuse, choosing another package source, startup in IIS and finding files after an update are fixed.
-    - **Sign-in and security:** LDAP validation, SMS codes and offline sign-in with Microsoft work again; permissions, sessions and data protection are strengthened. [More information](../../Help/Administration/RolesAndPermissions/1Overview.md)
-    - **WebAPI and MCP:** allowed origins and permissions are enforced; processes are limited to the relevant object, and issues with sessions, records and data are fixed. [More information](../../Help/Programming/WebAPISecurity.md)
-    - **Artificial intelligence:** filters, sorting, schemas, counts and sums respect permissions and filters; assistants give notice if the server becomes unavailable. [More information](../../Help/AIAssistants/2Reference.md)
-    - **Filters, views and lists:** issues with dates and time zones, values containing quotes or accents, empty parameters, print filters, conditions and values containing dollar signs are fixed.
-    - **Forms and processes:** field resizing, async functions and processes with composite keys work again; parameter and validation issues are fixed.
-    - **Interface:** reconnection behind an HTTPS proxy, page and menu loading, unread alerts, images on Linux and Docker, and several skin 2026 controls are fixed.
-    - **Reports and scheduled tasks:** related reports use the right record and filters, Crystal Reports works with Windows authentication, and schedules calculate dates and times correctly.
-    - **Offline applications and integrations:** search, validation, default values, external connections, webhooks and synchronisation are fixed; sensitive data is also protected. [More information](../../Help/OfflineApp/DesigningApp.md)
+    - **Updater:** offers only later versions, waits for both web and server steps to finish, and handles reconnection and access to its settings correctly. [More information](../../1Deployment/3Updater/UpdateFlow.md)
+    - **Settings:** fixes cover access to settings, saving, telemetry, startup with read-only settings, and the use of connections and placeholders. [More information](../../Help/Administration/AppSettings.md)
+    - **Installation and deployment:** wizards recognize existing or missing databases and let you continue with another package source; Flexygo starts again after updates in IIS. [More information](../../1Deployment/1Installer/Introduction.md)
+    - **Sign-in and security:** fixes cover offline sign-in with Microsoft, SMS codes and LDAP; permissions are enforced, data is protected and known vulnerabilities are addressed. [More information](../../Help/Administration/RolesAndPermissions/1Overview.md)
+    - **WebAPI, MCP and integrations:** allowed origins and permissions are enforced, processes run only on their defined objects, and searches, connections and webhooks are fixed. [More information](../../Help/Programming/WebAPISecurity.md)
+    - **Artificial intelligence:** filters, schemas, totals and calculations respect permissions and language, and assistants report when the application restarts or becomes unavailable. [More information](../../Help/AIAssistants/2Reference.md)
+    - **Filters and views:** values with quotes, accents or braces, dates across time zones and empty parameters work again; counts and sorting are also fixed. [More information](../../Help/Modules/ObjectFilters.md)
+    - **Forms, lists and records:** fixes cover resizing, dependent values, print filters and permissions, exports, and various display and editing issues. [More information](../../Help/Modules/Modules.md)
+    - **Interface and processes:** reconnection behind an HTTPS proxy, navigation after busy sign-ins, script execution and scheduled task handling work correctly again.
+    - **Reports, home screen and skins:** fixes cover related reports and Crystal Reports, home screen card content, and the display of images and notifications across skins.
 
 ## Deprecated
 
+- **jQuery:** Flexygo 10.1 uses jQuery 3 instead of jQuery 2.2.4. Update your project’s JavaScript and templates; the option to switch back to jQuery 2.2.4 is removed in version 10.2. [More information](../../1Deployment/3Updater/JQuery3.md)
+- **SQL Server:** the configuration database requires SQL Server 2017 or later; upgrade earlier versions. [More information](../../1Deployment/SystemRequirements.md)
 - **Updater:** Install the .NET 10 Hosting Bundle on your IIS servers before updating to Flexygo 10.1. [More information](../../1Deployment/3Updater/Net10Runtime.md)
-- **Deployment:** From 10.1 Flexygo uses jQuery 3 instead of jQuery 2.2.4: adapt your project's JavaScript and templates before you update, because some things break from day one. The way back to jQuery 2.2.4 goes away in 10.2. [More information](../../1Deployment/3Updater/JQuery3.md)
-- **System requirements:** The configuration database requires SQL Server 2017 or later. [More information](../../1Deployment/SystemRequirements.md)
