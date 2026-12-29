@@ -101,7 +101,7 @@ qué operaciones vas a realizar y espera mi confirmación.
 - Si el agente no usa las herramientas de Flexygo cuando debería, recuérdaselo explícitamente: `"Usa las herramientas de Flexygo MCP para esto"`.
 - Cuando el agente proponga varios enfoques, elige uno antes de continuar. La ambigüedad sostenida consume contexto sin avanzar.
 - Si una respuesta fue incorrecta, corrígela en el siguiente mensaje antes de continuar con la tarea — no la ignores o el agente construirá sobre el error.
-- Cuando actualices el servidor (`dotnet tool update -g flexygo-mcp`), abre un **chat nuevo**: un chat ya empezado sigue con las herramientas de antes. El servidor te avisa cuando hay una versión nueva publicada, y la línea de estado dice `server X runs, Y installed → new chat` mientras el chat siga con la versión anterior.
+- Cuando actualices el servidor (`dotnet tool update -g flexygo-mcp --source https://nuget.ahorabh.com/v3/index.json`), abre un **chat nuevo**: un chat ya empezado sigue con las herramientas de antes. El servidor te avisa cuando hay una versión nueva publicada, y la línea de estado dice `server X runs, Y installed → new chat` mientras el chat siga con la versión anterior.
 
 ---
 

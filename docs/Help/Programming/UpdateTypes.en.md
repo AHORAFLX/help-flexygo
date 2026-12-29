@@ -52,6 +52,10 @@ Use optimized Stored procedures for updating only fields that have changed
 
 ## Stored procedure JSON
 
+### Numeric keys and GUIDs <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> { #keys-101 }
+
+When inserting or updating a record with JSON, return each key in `@Values` under the property name. Flexygo converts the value to the column type. For example, return `{"TestId":29}` for an integer. For a `uniqueidentifier` key, return the GUID as a string. In the insert example, find the line that updates `$.TestId` with `JSON_MODIFY`.
+
 <fh-modal class="button" modal_id="fhmodal_insert_json" modal_title="Insert object with stored procedure JSON">Insert object</fh-modal>
 <fh-modal class="button" modal_id="fhmodal_update_json" modal_title="Update object with stored procedure JSON">Update object</fh-modal>
 <fh-modal class="button" modal_id="fhmodal_delete_json" modal_title="Delete object with stored procedure JSON">Delete object</fh-modal>

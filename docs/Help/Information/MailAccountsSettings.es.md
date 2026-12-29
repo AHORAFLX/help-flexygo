@@ -6,6 +6,10 @@ Si la configuras para un perfil, se usará la del perfil.
 Si ambos están relacionados, prevalece la configuración del usuario.  
 Si no existe ninguna configuración personalizada, la aplicación usará la configuración SMTP de `MailSettings` (ver [Referencia: appsettings.json](../../1Deployment/2ConfigWizard/AppSettingsReference.md)).
 
+## Correos automáticos <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>
+
+Flexygo marca los avisos de seguridad, recuperación de contraseña, verificación y menciones con `Auto-Submitted: auto-generated`. Así, los sistemas de correo y soporte que reconocen la cabecera pueden evitar respuestas automáticas y tickets duplicados. Para marcar tus propios avisos, pasa `AutoSubmitted: true` a `SendTemplateMail`. El valor predeterminado es `false`. Los mensajes escritos por una persona siguen igual.
+
 ## Create Mail Account
 
 Puedes gestionar la configuración de cuentas de correo desde el panel de control → área **Seguridad** → *Cuentas Mail* (en la skin flexy2022: *Admin Work Area > Security > Mail Accounts*).

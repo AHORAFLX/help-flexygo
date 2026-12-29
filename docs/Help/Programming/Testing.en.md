@@ -13,100 +13,96 @@ You can find more information about testing with **flexygo** here [Test Unitario
 
 ## Test Example
 
-In the example we see a test that runs through all the application nodes definition and checks that they load correctly. The node has a feature that if it should fail during the load it changes its title to **Node Error** so its malfunction is very easy to detect.
+The tests of Flexygo 10 use **xUnit**. The tests screen lists the `[Fact]` methods of the classes marked with `[Collection(...)]`: those are the ones that check the installation and need its database. Plain unit tests, without a collection, do not appear on the screen; the integration machine runs them with `dotnet test`.
 
-### Test coding Example
+The collection is what prepares Flexygo before the tests: it reads the configuration (`conf/appsettings.json` and `conf/appsettings.local.json`), opens the connection and signs in a user. A product can use the same preparation as Flexygo's tests by declaring, in its own dll, a collection with their fixture, `flexygo_UnitTest.TestConfToken`:
 
-```vbnet
-''' <summary>
-''' Tests Nodes.
-''' </summary>
-<TestMethod()>
-Public Sub TestNodes()
-  Try
-    '' Nodes dont throw exception but can have an error in the description
-    Dim WebInterfaceMainNavigationNodes As NavigationNodes = _ConfUserSecurity.Profile.WebInterface.MainNavigationNodes
-    For Each n As NavigationNode In WebInterfaceMainNavigationNodes.Values
-      If n.Title = "Node Error" Then
-        Assert.Fail("Error in WebInterfaceMainNavigationNodes " + n.Descrip)
-      End If
-    Next
+```csharp
+using Xunit;
 
-    Dim WebInterfaceNavigationNodes As NavigationNodes = _ConfUserSecurity.Profile.WebInterface.NavigationNodes
-    For Each n As NavigationNode In WebInterfaceMainNavigationNodes.Values
-      If n.Title = "Node Error" Then
-        Assert.Fail("Error in WebInterfaceNavigationNodes " + n.Descrip)
-      End If
-    Next
-
-    Dim MobileInterfaceMainNavigationNodes As NavigationNodes = _ConfUserSecurity.Profile.MobileInterface.MainNavigationNodes
-    For Each n As NavigationNode In MobileInterfaceMainNavigationNodes.Values
-      If n.Title = "Node Error" Then
-        Assert.Fail("Error in MobileInterfaceMainNavigationNodes " + n.Descrip)
-      End If
-    Next
-
-    Dim MobileInterfaceNavigationNodes As NavigationNodes = _ConfUserSecurity.Profile.MobileInterface.NavigationNodes
-    For Each n As NavigationNode In MobileInterfaceMainNavigationNodes.Values
-      If n.Title = "Node Error" Then
-        Assert.Fail("Error in MobileInterfaceNavigationNodes " + n.Descrip)
-      End If
-    Next
-
-    Catch ex As Exception
-    Assert.Fail("Error in Test Navigation Nodes " + ex.Message)
-  End Try
-End Sub
+[CollectionDefinition("Product Test Collection")]
+public class ProductTestCollection : ICollectionFixture<flexygo_UnitTest.TestConfToken> { }
 ```
 
-## Exclude tests from flexygo
+In the example, a test checks that no order has been left without a customer:
 
-If there are test in a dll that we do not want **flexygo** to run, we can tag them with a testCategory attribute and inform **flexygo** of which test should not be used by using the exclude attributes. In te following sample if we don't want to execute this test we should set **flexygo** exlude **attributes = ExcludeClient**.
+```csharp
+using System;
+using FLEXYGO.Data;
+using Xunit;
 
-![Exclude dll Tests ](../../docs_assets/images/Custom_DLL/testing1.PNG "Image 2. Exclude dll Tests ")
+[Collection("Product Test Collection")]
+public class OrdersTests
+{
+    /// <summary>
+    /// Every order has a customer.
+    /// </summary>
+    [Fact]
+    public void EveryOrderHasACustomer()
+    {
+        var dm = new DataManager("DataConnectionString");
+        try
+        {
+            int orphans = Convert.ToInt32(dm.GetValue("SELECT COUNT(*) AS n FROM Orders WHERE CustomerId IS NULL", "n"));
+            Assert.Equal(0, orphans);
+        }
+        finally
+        {
+            dm.Close();
+        }
+    }
+}
+```
 
-```vbnet
-''' <summary>
-''' Tests if there are missing translations for active cultures and originId 0
-''' </summary>
-<TestCategory("ExcludeClient")> <TestMethod()>
-Public Sub TestMissingTranslations()
-  Dim dm As New DataManager("ConfConnectionString")
-  Try
-    Dim msg As New System.Text.StringBuilder
-    Dim cu As DataTable
+## Exclude tests
 
-    '' Read enabled cultures
-    cu = dm.DataTable("Select CultureId From Cultures where active=1 and cultureId!='en-gb'")
+A test can make sense in one place and not in another. For example, `TestMissingTranslations` and `TestMissingExportedIcons`, from Flexygo's tests, check the configuration of Flexygo itself, not that of a product. There are two ways to leave them out, depending on where the tests run, and a test should be marked for both.
 
-    For Each r As DataRow In cu.Rows
-      '' View pending translation for selected culture
-      Dim pl As New BaseCollection
-      pl.Add("CultureId", r("CultureId").ToString)
-      pl.Add("Origin", 0)
-      Dim results As New DataTable
-      dm.ExecuteStoredResult("pNet_TestCultureEntries", pl, results)
-      If results.Rows.Count > 0 Then
-        msg.AppendLine(String.Format("{0} Pending Translations for culture: {1}", results.Rows.Count, r("CultureId").ToString))
-      End If
-    Next
+### On the tests screen
 
-    If msg.Length > 0 Then
-      If FormatedExceptions Then
-        Assert.Fail("<ul>" + msg.ToString + "</ul>")
-      Else
-        Assert.Fail(msg.ToString)
-      End If
-    End If
+The screen skips the tests that carry the `TestCategory` attribute with the value of the **Exclude Categories** field of their dll. In Flexygo's dll that value is `ExcludeClient`.
 
-    Catch ex As Exception
-      If FormatedExceptions Then
-        Assert.Fail("<ul>" + ex.Message + "</ul>")
-      Else
-        Assert.Fail(ex.Message)
-      End If
-    Finally
-      dm.Close()
-  End Try
-End Sub
+![Exclude dll Tests ](../../docs_assets/images/Custom_DLL/testing1.PNG "Image 2. Exclude dll Tests")
+
+xUnit has no such attribute: the dll declares a class of its own with that name, and the screen recognizes it by its name and by the text it receives.
+
+```csharp
+using System;
+
+[AttributeUsage(AttributeTargets.Method)]
+internal class TestCategoryAttribute : Attribute
+{
+    public TestCategoryAttribute(string category)
+    {
+        Category = category;
+    }
+
+    public string Category { get; }
+}
+```
+
+### With dotnet test
+
+`dotnet test` does not know that attribute, so it cannot filter by it on the integration machine. For that, the test also carries an xUnit `Trait` with the same category:
+
+```csharp
+[Fact]
+[TestCategory("ExcludeClient")]
+[Trait("Category", "ExcludeClient")]
+public void TestMissingTranslations()
+{
+    // Checks that every text of Flexygo is translated in the active cultures
+}
+```
+
+And the step that runs Flexygo's tests in a product leaves them out with `--filter`:
+
+```powershell
+dotnet test .\<Product>.Backend\Flexygo.UnitTest.dll --filter "Category!=ExcludeClient"
+```
+
+The versions of Flexygo before this change only mark those two tests with `TestCategory`, and the category filter does not leave them out. With them, leave them out by name:
+
+```powershell
+dotnet test .\<Product>.Backend\Flexygo.UnitTest.dll --filter "FullyQualifiedName!~TestMissingTranslations&FullyQualifiedName!~TestMissingExportedIcons"
 ```

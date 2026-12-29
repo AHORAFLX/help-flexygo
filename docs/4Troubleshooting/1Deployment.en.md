@@ -66,6 +66,90 @@ Diagnostic guide for the most common problems when configuring and starting up F
 3. If the problem persists, stop and restart the application pool.
 
 
+### A long operation is cut off after 10 minutes <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>
+
+**Symptom:** a process, a report or an export that takes long is cut off with a timeout error, always after the same time (10 minutes by default).
+
+**Cause:** every call from the Frontend to the Backend has a time limit. It is set by the **BackendCallTimeoutSeconds** setting (*System* group), in seconds: 600 by default.
+
+**Solution:**
+
+1. In the application settings (*Settings*), find **BackendCallTimeoutSeconds** and set the seconds you need. Empty or an invalid value means 600; the maximum is 2000000.
+2. Save. The Frontend picks it up from the Backend within seconds, **without restarting**.
+
+Before raising it, see whether the operation can be made shorter: a call that takes minutes keeps a person waiting. The [application panel](../Help/Administration/HealthPanel.md) tells where the time goes.
+
+### HTTP 500.19 with code 0x80070021, or 405 when editing and deleting
+
+**Symptom:** the application does not open and shows **HTTP 500.19**, code **0x80070021**, "This configuration section cannot be used at this path"; or it opens, but the WebAPI's PUT and DELETE requests return **405**.
+
+**Cause:** IIS has the `modules` or `handlers` sections locked, or WebDAV keeps those requests.
+
+**Solution:** follow [IIS: WebDAV and locked sections](../1Deployment/IisWebDav.md).
+
+When installing or migrating, the installer allows the sections by itself. If it says that IIS could not enable or verify the configuration, run the command from the message in **64-bit Windows PowerShell** as administrator and repeat the operation.
+
+### HTTP 500.24 with inherited ASP.NET impersonation <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>
+
+If the Frontend or Backend fails to start under an IIS site that uses ASP.NET impersonation, check the affected application's `web.config`. The product template already includes this element in both projects.
+
+1. Open the `system.webServer` block inside `<location path="." inheritInChildApplications="false">`.
+2. If a `validation` element exists, update its attribute. Otherwise, add the following line inside the block.
+
+    ```xml
+    <validation validateIntegratedModeConfiguration="false" />
+    ```
+
+3. Save the file and reopen the application. You can keep the parent site's settings.
+
+Check projects created from older templates too. The [updater preserves the existing file](../1Deployment/3Updater/UpdateFlow.md#what-happens-to-webconfig-in-iis).
+
+### After copying the application to another server, it returns error 500.30
+
+**Symptom:** the application worked on its server and, copied to another one, IIS returns **HTTP Error 500.30** (*ASP.NET Core app failed to start*).
+
+**Cause:** the passwords and keys in `appsettings.json` are encrypted and can only be read on the server where they were encrypted. The Event Viewer confirms it, under **Windows Logs → Application**, with the text *Some values of the configuration cannot be decrypted on this machine*. If the text is different, so is the cause.
+
+**Solution:** follow the [steps for the Backend and the Frontend](../1Deployment/2ConfigWizard/EncryptedSettings.md#backend-and-frontend-steps).
+
+### After updating, the application answers error 500.31 <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>
+
+**Symptom:** after updating to 10.1 or later, IIS answers with **HTTP Error 500.31** (*Failed to load ASP.NET Core runtime*).
+
+**Cause:** from 10.1 on, Flexygo runs on .NET 10 and the server does not have the **.NET 10 Hosting Bundle**. The version wizard checks it before updating, but it cannot see it if the update was done some other way or if it was uninstalled afterwards.
+
+**Solution:** install the .NET 10 Hosting Bundle and restart IIS. See [Install .NET 10 before updating to 10.1](../1Deployment/3Updater/Net10Runtime.md).
+
+### The site does not open after updating
+
+**Symptom:** the update has ended, or was about to, and the application does not open or returns a **503** error.
+
+**Cause:** after switching versions, the application takes a little while to start.
+
+**Solution:** wait a couple of minutes and reload with **F5**. If it is still the same after five minutes, see [what to do for each error](../1Deployment/3Updater/VersionManagement.md#not-responding).
+
+### Version Management only offers beta versions
+
+**Symptom:** a stable version is published, but the list only shows a beta.
+
+**Cause:** the **AutoUpdateBeta** setting is on. With it, Flexygo only looks for beta versions.
+
+**Solution:** in **Version Management → More actions → Settings**, turn off **AutoUpdateBeta** and look for versions again. See [the updater settings](../1Deployment/3Updater/VersionManagement.md#settings).
+
+### Updating a 1.4 application stays on "Update in progress"
+
+**Symptom:** the window stays on the same step and does not move, with no error.
+
+**Solution:** reload the page and start the update again. If it happens again, check that the server has the .NET 10 Hosting Bundle. See [the steps](../1Deployment/3Updater/UpgradeNotes.md#update-in-progress).
+
+### The updater cannot check the notices
+
+**Symptom:** the prerequisites show **The notices from… could not be checked**.
+
+**Cause:** the server cannot reach the place where the packages are published.
+
+**Solution:** check the connection and, if you cannot fix it now, read the notices yourself before going on. See [what to check for your version](../1Deployment/3Updater/VersionManagement.md#no-notices).
+
 ### Infinite redirect loop behind a reverse proxy
 
 **Symptom:** The application never loads and the browser keeps redirecting. Inspecting the request shows a **307** response whose `location` header is **identical to the requested URL**. No error appears anywhere: not in the Event Viewer, not in the application logs, not in the IIS logs.
@@ -149,7 +233,7 @@ dotnet --version
 dotnet --list-sdks
 ```
 
-The Flexygo project requires **.NET 9** for the backend/frontend. The MCP server requires **.NET 10**. If either is missing, download it from [https://dotnet.microsoft.com/download](https://dotnet.microsoft.com/download).
+The Flexygo project requires **.NET 10** for the backend/frontend from version 10.1 on (**.NET 9** with 10.0). The MCP server requires **.NET 10**. If either is missing, download it from [https://dotnet.microsoft.com/download](https://dotnet.microsoft.com/download).
 
 **Solution B — Open the correct directory:**
 

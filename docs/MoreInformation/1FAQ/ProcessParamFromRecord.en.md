@@ -28,7 +28,7 @@ In any other case, the value sent is used:
 - the default value has a `{{…}}` that only the page can give, because it is not a field of the record, of the user, or a date;
 - it is a fixed value in a hidden parameter that is not locked.
 
-If the process opens with its **form**, nothing changes: the form already showed and sent the server's value. What changes is running it **directly** with values: processes whose parameters are all hidden and receive the page defaults, `execProcess` with parameters, `flexygo.Process.run`, chained processes, or `JSforParams` and `LoadProcessName` that change the value of a hidden parameter.
+If the process opens with its **form**, nothing changes: the form shows and sends the server's value. What changes is running it **directly** with values: processes whose parameters are all hidden and receive the page defaults, `execProcess` with parameters, `flexygo.Process.run`, chained processes, or `JSforParams` and `LoadProcessName` that change the value of a hidden parameter.
 
 ## Cases and how to adapt them
 
@@ -50,14 +50,14 @@ The error above appears: the default value is a field of the record and there is
 
 ### 2. It runs on the record, but sends another value for the field
 
-The process receives the record's **current** value instead of the one you send, with no warning. This happens with a status change, for example: the `StatusId` parameter is locked with default value `{{StatusId}}`, and the code sends the new status.
+The value you send is not used. **From 10.1** <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> the process is not run and a message says so; in 10.0 it runs with the record's **current** value, with no warning. This happens with a status change, for example: the `StatusId` parameter is locked with default value `{{StatusId}}`, and the code sends the new status.
 
 - If the parameter carries a **new value**, its default value cannot be the record's field. Leave it **without a default value**, or use a name that only the page gives (`{{NewStatusId}}`) and pass it under that name in the defaults.
 - If you need both, the current value and the new one, use **two parameters**: one with `{{StatusId}}` and another for the new one.
 
 ### 3. It acts on behalf of another user or employee
 
-The process receives the signed-in user instead of the one you send. This happens when the parameter's default value is `{{currentReference}}` and the code sends another, for example:
+The user you send is not used. **From 10.1** <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> the process is not run and a message says so; in 10.0 it runs with the **signed-in** user, with no warning. This happens when the parameter's default value is `{{currentReference}}` and the code sends another, for example:
 
 - a clock-in terminal where each employee types their code;
 - a manager doing something on another employee's record.
@@ -65,25 +65,25 @@ The process receives the signed-in user instead of the one you send. This happen
 How to adapt it:
 
 - Remove `{{currentReference}}` from the default value, or use a name that only the page gives (`{{EmployeeId}}`). The value sent is then accepted.
-- **Check inside the process** that the signed-in user may act on that employee, for example by their role. Before, any user could send another employee and the process accepted it; that check now belongs to the process.
+- **Check inside the process** that the signed-in user may act on that employee, for example by their role. That check belongs to the process.
 
 ### 4. A locked fixed value the caller wants to change
 
-A **locked** parameter with a fixed value, for example `2`, always receives that value even if you send another.
+In a **locked** parameter with a fixed value, for example `2`, any other value you send is not used. **From 10.1** <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> the process is not run and a message says so; in 10.0 it runs with the **fixed** value, with no warning.
 
 - If the caller must be able to change it, **unlock it**. A fixed value in a hidden, unlocked parameter accepts the value sent.
 - If it must show in the form without being editable and still come from outside, use a name that only the page gives (`{{InitialStatus}}`) instead of the fixed value.
 
 ### 5. `JSforParams` or `LoadProcessName` change a hidden or locked parameter
 
-If the script changes the value of a parameter whose value the server decides, the change is ignored when the process runs.
+If they change the value of a parameter whose value the server decides, the changed value is not used. **From 10.1** <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> the process is not run and a message says so; in 10.0 it runs with the **server's** value, with no warning.
 
 - The same rule applies: the parameter the script calculates must not have a record field or user data as its default value. Leave it without a default value or with a name that only the page gives.
 - Or do that calculation **inside the process**, where the value cannot be tampered with.
 
-### 6. The record field is empty and the page used to fill it
+### 6. The record field is empty and the page sends a value
 
-If the record's field is empty, the parameter arrives empty even if the page sends a default value with the same name. That value used to be taken.
+If the record's field is empty, the default value the page sends with the same name is not used. **From 10.1** <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> the process is not run and a message says so; in 10.0 it runs with the parameter **empty**, with no warning.
 
 - Use a name for the page value that is not a record field (`{{RequestIdFromPage}}`), or calculate the value inside the process.
 
@@ -102,3 +102,6 @@ The parameter's configuration cannot express "forced except for this role". Ther
 
 !!! note
     Removing `{{Field}}` from the default value makes the value sent accepted, but then the process form no longer fills it from the record. If the form needs it, use a name that only the page gives or a second parameter.
+
+!!! warning
+    Removing the default value does not protect what the user chooses: the process accepts whatever value it is sent. Check it in the stored procedure, or use one process per button with the value locked and fixed and its own permission.

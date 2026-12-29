@@ -76,13 +76,13 @@ dotnet tool list -g
 Look for `flexygo-mcp` in the list. If it doesn't appear, install it manually:
 
 ```bash
-dotnet tool install -g flexygo-mcp --add-source https://nuget.ahorabh.com/v3/index.json
+dotnet tool install -g flexygo-mcp --source https://nuget.ahorabh.com/v3/index.json
 ```
 
 If it's already installed but you want to update to the latest version:
 
 ```bash
-dotnet tool update -g flexygo-mcp --add-source https://nuget.ahorabh.com/v3/index.json
+dotnet tool update -g flexygo-mcp --source https://nuget.ahorabh.com/v3/index.json
 ```
 
 You don't need to keep an eye on it: when a new version is published, the server says so in its first answer of the session, with the exact command to update. After updating, open a new chat: the server that was already running keeps the previous version.

@@ -57,6 +57,12 @@ flexygo-product update -s "RUTA_A_TU_SOLUCION" [-v VERSIÓN] [-n NAMESPACE]
 - ```-v```: Versión a la que quieres actualizar (**opcional**; si no se especifica, actualiza a la última disponible)
 - ```-n```: Namespace del producto cuyos NuGets actualizar, p. ej. ```Flexygo``` o ```flxSAT``` (**opcional**; ver [Productos que no son Flexygo](#productos-que-no-son-flexygo))
 
+!!! warning "¿Tu producto viene de la 1.2 o de una anterior?"
+    Antes de pasar a la 1.3 o a una versión posterior, sigue la [guía de migración a la 1.3](4Migration131.md). Lleva un guion que cambia la estructura del proyecto; si te lo saltas, el producto no compila después de actualizar. Si ya lo hiciste en su día, no tienes que repetirlo.
+
+!!! warning "Para pasar a la 10.1 hace falta el SDK de .NET 10"
+    Instálalo en el equipo donde ejecutas `update` y en el servidor de compilación. Si un `global.json` de la carpeta de la solución, o de una de encima, fija la versión 9, `update` falla: ver [cómo saberlo y cambiarlo](../1Deployment/3Updater/Net10Runtime.md#sdk-10).
+
 Esto realizará automáticamente:
 
 - Búsqueda de los proyectos ```Frontend```, ```Backend```, ```Processes``` y ```Conf.Database``` de la solución.
@@ -76,6 +82,29 @@ Esto realizará automáticamente:
 
 Si tu solución tiene addons, ```update``` también actualiza el paquete ```{Producto}.Library``` que consume el ```Processes``` de cada addon y, si el ```.nuspec``` del addon declara esa dependencia, sincroniza su versión fijada.
 
+#### Al terminar: qué tienes que revisar { #resultado-update }
+
+Al acabar, la herramienta enseña un resumen. Lee **Revisa antes de publicar**: son los [avisos](../1Deployment/3Updater/VersionManagement.md#avisos-heredados) de Flexygo y de cada producto en el que se basa el tuyo, con el enlace a su guía. Puede que tengas que adaptar tu código.
+
+<figure markdown="span">
+  ![Resumen de flexygo-product update con tres avisos de Flexygo y sus guías](../docs_assets/images/CoreProductDevelopment/update-notices-es.png)
+  <figcaption>Avisos al terminar. La captura es de una versión previa de la 10.1.</figcaption>
+</figure>
+
+- **El texto de los avisos no se traduce**: sale como lo escribió quien publica cada producto.
+- **¿Has cerrado la ventana?** Repite la misma orden: vuelve a enseñar los avisos desde la versión de tu último commit.
+- **Si dice que no se han podido consultar**, tu equipo no ha llegado al origen de paquetes. Comprueba la conexión y repite la orden, o mira [qué revisar según tu versión](../1Deployment/3Updater/VersionManagement.md#sin-avisos).
+- **Si no sale ningún resumen**, tu herramienta es antigua. Actualízala con `dotnet tool update --global Flexygo.Tools.Product`.
+
+#### Volver a la versión anterior { #volver-atras }
+
+La herramienta **no baja de versión**: si pides una anterior a la que tienes, se para y no cambia nada, porque la base de datos no vuelve atrás. Prepáralo **antes** de actualizar:
+
+1. Haz un **commit** con todo tu trabajo.
+2. Haz una **copia de seguridad** de las bases de datos.
+
+Para volver, recupera las dos cosas: el commit de antes de actualizar y la copia de las bases de datos.
+
 #### Productos que no son Flexygo
 
 Por defecto la herramienta **detecta sola** el namespace del producto, leyendo la ```PackageReference``` de los ```*.Frontend.csproj``` de tu solución. Solo necesitas ```-n``` si la detección falla porque no encuentra ninguno o encuentra varios distintos. Para ver los namespaces oficiales soportados:
@@ -83,6 +112,42 @@ Por defecto la herramienta **detecta sola** el namespace del producto, leyendo l
 ```bash
 flexygo-product products
 ```
+
+### Avisa a quien usa tu producto { #avisar-dep }
+
+Cuando una versión de tu producto **retira algo o pide adaptar código**, quien lo usa tiene que saberlo antes de actualizar.
+
+**Los avisos se heredan**: quien actualiza tu producto ve los tuyos, los de cada producto en el que se basa y los de Flexygo. Los de Flexygo, como .NET 10 o jQuery 3, no hace falta que los repitas. **Avisa de lo tuyo**, porque eso solo lo puedes decir tú.
+
+!!! note "Escríbelo en el idioma de quien lo va a leer"
+    El texto no se traduce: sale tal como lo publiques.
+
+Hay dos formas, según cómo publiques tu producto:
+
+- **Si tus notas se generan a partir de los commits**, haz el cambio en un commit que empiece por `DEP:`. El asunto dice qué tiene que hacer quien lo usa y el cuerpo lleva el enlace a tu guía:
+
+    ```
+    DEP: Move your visit reports to the new panel before updating
+
+    - The old visit report is removed in this version
+    - Guide: https://example.com/visit-report
+    ```
+
+    No escribas solo «Se retira el informe de visitas»: ese sería el aviso, y no dice qué hacer.
+
+- **Si escribes las notas a mano**, añade un bloque `Deprecated:` en `<releaseNotes>` de los `.nuspec` del Frontend y del Backend. Va separado del resto por una línea en blanco, con un punto por línea:
+
+    ```xml
+    <releaseNotes>
+    New features:
+    - Tu novedad
+
+    Deprecated:
+    - Pasa tus informes de visitas al panel nuevo antes de actualizar. Guía: https://example.com/informe-visitas
+    </releaseNotes>
+    ```
+
+Antes de publicarlo para todos, actualiza un entorno de pruebas y comprueba que el punto sale en los [elementos retirados](../1Deployment/3Updater/VersionManagement.md#elementos-retirados).
 
 ### c) Empaquetar addons
 

@@ -203,7 +203,7 @@ Obtiene un filtro con las claves primarias y valores de una fila.
 
 | Parámetro | Tipo | Descripción |
 | --------- | ----- | ----------- |
-| `object` | [`ObjectConfig`](types.md#objectconfig-1) | Objeto del cual obtener claves primarias |
+| `object` | `ObjectConfig` | Objeto del cual obtener claves primarias |
 | `row` | `any` | Fila desde la cual obtener las claves |
 
 #### Devuelve

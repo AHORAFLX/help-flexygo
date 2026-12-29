@@ -27,6 +27,9 @@ To uninstall it:
 dotnet new uninstall Flexygo.Product.Template
 ```
 
+!!! tip "The template of your own product"
+    If your product is the base others build theirs on, you can generate its own product template in TeamCity: see [Generating a product's template](../3CICD/2TeamCity.md#generating-a-products-template).
+
 ---
 
 ## 2. Creating a new product (CLI)
@@ -115,7 +118,7 @@ The template already sets the namespace to the product name, but the `AutoUpdate
     3. Choose how to configure the project before launching it:
 
         - **With the [Configuration Wizard](../1Deployment/2ConfigWizard/Configuration.md)** *(recommended)*: press the start button. If no configuration is detected, Flexygo will automatically open the Configuration Wizard, which will publish the databases and adjust the `appsettings.json` for you.
-        - **Manually**: publish the `{ProjectName}.Conf.Database` and `{ProjectName}.Data.Database` projects, fill in the connection strings in the Backend's `appsettings.json`, and set `configured: true` in the `MailSettings` section. Pressing start will take you straight to the login screen without going through the wizard.
+        - **Manually**: publish the `{ProjectName}.Conf.Database` and `{ProjectName}.Data.Database` projects, fill in the connection strings in the Backend's `appsettings.json`, and set `configured: true` in the `MailSettings` section. Pressing start will take you straight to the login screen without going through the wizard. [Which user to sign in with](5IDEExtensions.md#first-sign-in).
 
 === "Visual Studio 2022"
 
@@ -131,7 +134,7 @@ The template already sets the namespace to the product name, but the `AutoUpdate
     4. Choose how to configure the project before launching it:
 
         - **With the [Configuration Wizard](../1Deployment/2ConfigWizard/Configuration.md)** *(recommended)*: run the project. If no configuration is detected, Flexygo will automatically open the Configuration Wizard, which will publish the databases and adjust the `appsettings.json` for you.
-        - **Manually**: publish the `{ProjectName}.Conf.Database` and `{ProjectName}.Data.Database` projects, fill in the connection strings in the Backend's `appsettings.json`, and set `configured: true` in the `MailSettings` section. Running the project will take you straight to the login screen without going through the wizard.
+        - **Manually**: publish the `{ProjectName}.Conf.Database` and `{ProjectName}.Data.Database` projects, fill in the connection strings in the Backend's `appsettings.json`, and set `configured: true` in the `MailSettings` section. Running the project will take you straight to the login screen without going through the wizard. [Which user to sign in with](5IDEExtensions.md#first-sign-in).
 
 !!! tip "Next steps"
     See [Product Management](./3ProductManagement.md) to understand the NuGet structure, versioning, and the product's lifecycle.

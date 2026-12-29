@@ -27,6 +27,9 @@ Para desinstalarla:
 dotnet new uninstall Flexygo.Product.Template
 ```
 
+!!! tip "La plantilla de tu propio producto"
+    Si tu producto sirve de base para que otros construyan los suyos, puedes generar su propia plantilla de producto en TeamCity: consulta [Generar la plantilla de un producto](../3CICD/2TeamCity.md#generar-la-plantilla-de-un-producto).
+
 ---
 
 ## 2. Creación de un nuevo producto (CLI)
@@ -115,7 +118,7 @@ La plantilla ya deja el namespace con el nombre del producto, pero la línea de 
     3. Elige cómo configurar el proyecto antes de lanzarlo:
 
         - **Con el [Asistente de configuración](../1Deployment/2ConfigWizard/Configuration.md)** *(recomendado)*: pulsa el botón de inicio. Al no detectar configuración, Flexygo abrirá automáticamente el Asistente de configuración, que publicará las bases de datos y ajustará el `appsettings.json` por ti.
-        - **Manualmente**: publica los proyectos `{NombreDelProyecto}.Conf.Database` y `{NombreDelProyecto}.Data.Database`, completa las cadenas de conexión en el `appsettings.json` del Backend y establece `configured: true` en la sección `MailSettings`. Al pulsar inicio irás directamente al login sin pasar por el asistente.
+        - **Manualmente**: publica los proyectos `{NombreDelProyecto}.Conf.Database` y `{NombreDelProyecto}.Data.Database`, completa las cadenas de conexión en el `appsettings.json` del Backend y establece `configured: true` en la sección `MailSettings`. Al pulsar inicio irás directamente al login sin pasar por el asistente. [Con qué usuario entrar](5IDEExtensions.md#primera-entrada).
 
 === "Visual Studio 2022"
 
@@ -131,7 +134,7 @@ La plantilla ya deja el namespace con el nombre del producto, pero la línea de 
     4. Elige cómo configurar el proyecto antes de lanzarlo:
 
         - **Con el [Asistente de configuración](../1Deployment/2ConfigWizard/Configuration.md)** *(recomendado)*: ejecuta el proyecto. Al no detectar configuración, Flexygo abrirá automáticamente el Asistente de configuración, que publicará las bases de datos y ajustará el `appsettings.json` por ti.
-        - **Manualmente**: publica los proyectos `{NombreDelProyecto}.Conf.Database` y `{NombreDelProyecto}.Data.Database`, completa las cadenas de conexión en el `appsettings.json` del Backend y establece `configured: true` en la sección `MailSettings`. Al ejecutar el proyecto irás directamente al login sin pasar por el asistente.
+        - **Manualmente**: publica los proyectos `{NombreDelProyecto}.Conf.Database` y `{NombreDelProyecto}.Data.Database`, completa las cadenas de conexión en el `appsettings.json` del Backend y establece `configured: true` en la sección `MailSettings`. Al ejecutar el proyecto irás directamente al login sin pasar por el asistente. [Con qué usuario entrar](5IDEExtensions.md#primera-entrada).
 
 !!! tip "Siguientes pasos"
     Consulta [Gestión de producto](./3ProductManagement.md) para entender la estructura de NuGets, versiones y el ciclo de vida del producto.

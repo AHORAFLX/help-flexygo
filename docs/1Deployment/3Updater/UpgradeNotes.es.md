@@ -4,19 +4,114 @@ La versión 10 trae muchas funciones nuevas que no cambian nada de lo que ya ten
 
 Está ordenada por quién lo nota. Si solo tienes un minuto, empieza por la lista de comprobación.
 
+!!! info "¿Vas de la 10.0 a la 10.1?"
+    Empieza por [qué revisar en tu producto al pasar a la 10.1](../../MoreInformation/2Versions/Version10_1.md#que-revisar-en-tu-producto-al-pasar-a-la-101): reúne lo que hay que preparar antes de actualizar, con su guía. El resto de esta página es para quien viene de una versión anterior a la 10.0 y para casos poco habituales.
+
 ## Lista de comprobación
 
 | | Revisa | Si… |
 |---|---|---|
 | ☐ | [SQL Server 2017 o superior](#3-configuracion-y-despliegue) | el servidor SQL es anterior a SQL Server 2017 |
+| ☐ | [Prerrequisitos, permisos y comprobaciones de base de datos](VersionManagement.md#prerrequisitos) | el asistente muestra errores o avisos |
+| ☐ | [Avisos y funciones retiradas](VersionManagement.md#elementos-retirados) | vas a actualizar ahora o a programar la actualización |
+| ☐ | [Pasar a la versión actual reinstalando](#reinstalar-1x) | tu aplicación está en la 1.0, la 1.1 o la 1.2 |
+| ☐ | [Cómo se ven los avisos en una 1.3 o una 1.4](#version-anterior) | tu aplicación está en la 1.3 o la 1.4 |
 | ☐ | [.NET 10 en los servidores](Net10Runtime.md) | actualizas a la 10.1 o posterior |
 | ☐ | [Etiquetas `<i/>` y código jQuery propio](JQuery3.md) | actualizas a la 10.1 o posterior y tu producto tiene JavaScript, plantillas o HTML propios |
 | ☐ | [Llamadas a procesos por la WebAPI](#1-integraciones-por-la-webapi) | tienes integraciones que ejecutan procesos con `/webapi/exec` |
 | ☐ | [Columnas que lee una integración](#solo-se-sirven-las-propiedades-definidas) | una integración lee columnas que no son propiedad del objeto |
+| ☐ | [Campos ocultos o de solo lectura que escribe una integración](../../Help/Programming/WebAPISecurity.md#campos-no-permitidos) | actualizas a la 10.1 o posterior y una integración crea o modifica registros |
 | ☐ | [Proxy inverso y bloqueo de IP](#bloqueo-de-ip-por-intentos-fallidos-de-token) | la aplicación está detrás de un proxy o un balanceador |
 | ☐ | [Páginas propias de administración](#seguridad-de-nodo-y-seguridad-de-pagina) | creaste páginas que solo debe ver un administrador |
 | ☐ | [Hojas, interfaz y logo propios](#4-pasar-un-perfil-de-flexy2022-a-skin2026) | vas a pasar usuarios de flexy2022 a skin2026 |
 | ☐ | [Código propio sobre calendarios, formularios o iconos](#5-para-quien-desarrolla-producto) | tu producto tiene JavaScript o CSS a medida |
+| ☐ | [Procesos integrados con C# 14](#5-para-quien-desarrolla-producto) | actualizas a la 10.1 o posterior y tienes procesos integrados en C# |
+
+---
+
+## Si vienes de una versión anterior { #version-anterior }
+
+Lo que pasa al pulsar **Actualizar** depende de la versión que tienes instalada:
+
+| Versión instalada | Qué pasa al actualizar | Qué hacer |
+|---|---|---|
+| **1.0** | Sale una ventana con el título **Unknown Error**, sin ningún texto dentro | No se puede actualizar desde esta pantalla: [reinstala sobre tu base de datos](#reinstalar-1x) |
+| **1.1 y 1.2** | Sale **Update failed**, con `install.map.json not found` en los detalles. **Retry** (Reintentar) da el mismo error | No se puede actualizar desde esta pantalla: [reinstala sobre tu base de datos](#reinstalar-1x) |
+| **1.3 y 1.4** | El asistente se para **una vez**, con los [avisos](VersionManagement.md#elementos-retirados) en rojo y el título **Some checks have failed** | **No es un error**: léelos y pulsa **Retry** para seguir |
+
+<figure markdown="span">
+  ![Avisos de Flexygo en rojo en una aplicación 1.4, con el texto «Read them and click Retry to go on. It is not an error»](../../docs_assets/images/VersionManagement/notices-1x-retry.png)
+  <figcaption>Una aplicación 1.4. Los avisos piden leerlos y pulsar <b>Retry</b>. La captura es de una versión previa de la 10.1.</figcaption>
+</figure>
+
+En la 1.3 y la 1.4, al pulsar **Retry** los avisos no se repiten. Si después queda algo en rojo, eso sí hay que resolverlo. Si lo dejas y vuelves pasada una hora, los avisos salen otra vez.
+
+### Una 1.4 se queda en «Update in progress» { #update-in-progress }
+
+A veces la ventana se queda en el mismo paso y no avanza, sin decir nada:
+
+1. Si pasan unos minutos sin cambios, **recarga la página** y vuelve a **Version Management**.
+2. Si tu versión sigue siendo la 1.4, lanza la actualización otra vez.
+3. Si vuelve a pasar, comprueba que el servidor tiene el [Hosting Bundle de .NET 10](Net10Runtime.md).
+
+Si un paso sale **en rojo**, púlsalo: ahí está el motivo. Con **Cancel** vuelves a la lista de versiones y la aplicación sigue en la que tenías.
+
+### Si la actualización de una 1.3 falla { #fallo-1-3 }
+
+La aplicación vuelve sola a la versión que tenía, pero la pantalla de la 1.3 no siempre lo explica bien:
+
+| Qué ves | Qué hacer |
+|---|---|
+| La pestaña se queda **en blanco** | **Recarga la página**, inicia sesión y vuelve a **Version Management** |
+| Un aviso rojo que desaparece a los pocos segundos | Ahí está el motivo; por ejemplo, una carpeta que otro programa tenía abierta. Ciérralo y lanza la actualización otra vez |
+| **Object reference not set to an instance of an object** al comprobar los requisitos | Pulsa **Retry** |
+
+### Pasar de la 1.0, la 1.1 o la 1.2 a la versión actual { #reinstalar-1x }
+
+El actualizador de estas versiones busca un fichero que los paquetes actuales ya no llevan. Por eso falla antes de empezar: tu aplicación no cambia y sigue abriendo como antes. Repetirlo no sirve.
+
+<figure markdown="span">
+  ![Ventana «Update failed» en una aplicación 1.2, con «install.map.json not found at expected path» en los detalles y los botones Cancel y Retry](../../docs_assets/images/VersionManagement/update-failed-1x.png)
+  <figcaption>Una aplicación 1.2. Pulsa <b>Cancel</b> para volver a la lista de versiones.</figcaption>
+</figure>
+
+Para pasar a la versión actual, instálala **en una carpeta nueva** con el instalador y dale tu base de datos. El asistente de configuración mira su versión y, si es anterior, te ofrece actualizarla.
+
+!!! danger "No desinstales la aplicación antigua desde el instalador"
+    **Desinstalar** [borra la base de datos de configuración](../1Installer/Uninstall.md#confirmacion) de esa aplicación. Es la misma que vas a usar en la nueva, así que las dejarías a las dos sin ella, también si lo haces cuando ya has terminado.
+
+!!! warning "Ensáyalo primero con una copia"
+    Haz todo el recorrido una vez con las bases de datos restauradas **con otro nombre**, y comprueba ahí tu aplicación. Después repítelo con las de verdad.
+
+#### Antes de empezar
+
+- **Si el producto es tuyo**, necesitas primero una versión hecha con Flexygo 10: el instalador instala los paquetes que tú publicas. Empieza por [actualizar tu producto](../../2ProductDevelopment/3ProductManagement.md); para pasar de la 1.2 tiene su [guía de migración](../../2ProductDevelopment/4Migration131.md).
+- **Comprueba el servidor**: [SQL Server 2017 o posterior](../SystemRequirements.md) y el Hosting Bundle de .NET que pide la versión nueva.
+- **Lee el resto de esta página** y [los cambios de seguridad](SecurityChanges.md). El instalador no enseña los avisos que enseña el actualizador.
+
+#### Paso a paso
+
+1. **Avisa a los usuarios y para la aplicación antigua** en IIS: su sitio, o los grupos de aplicaciones del Frontend y del Backend. No la vuelvas a arrancar sobre la base de datos ya actualizada.
+2. **Haz las copias de seguridad**, y comprueba que se pueden restaurar:
+    - la base de datos de configuración;
+    - **todas** las bases de datos de datos del producto: el asistente puede actualizarlas directamente, sin hacer antes una copia;
+    - las carpetas del Frontend y del Backend enteras, con su carpeta `conf`.
+3. **Instala la versión nueva.** En el instalador, elige tu producto y entra en [Despliegue](../1Installer/Deployment.md). Pon un **directorio físico nuevo** y un sitio o directorio virtual que no use la aplicación antigua. Al terminar, pulsa **Abrir aplicación**.
+4. **Dale tu base de datos de configuración.** En el [paso 2 del asistente](../2ConfigWizard/Configuration.md#2-base-de-datos-de-configuracion), escribe el servidor y el nombre de la base que usaba la aplicación antigua y pulsa **Comprobar**. Tiene que decir **Hay una actualización disponible**. Pulsa **Actualizar y usar**.
+    - Si dice **Se creará**, el servidor o el nombre no son los tuyos: corrígelos y no sigas hasta que la encuentre.
+    - Si la actualización falla, pulsa **Ver detalles**: ahí está el motivo.
+5. **Dale las bases de datos de datos**, [una a una](../2ConfigWizard/Configuration.md#4-bases-de-datos-de-datos), también con su nombre de siempre. Termina con el correo.
+6. **Copia lo que es tuyo** de las carpetas antiguas a las nuevas. Nada de esto está en la base de datos:
+    - la carpeta `custom` del Frontend (dentro de `wwwroot`) y la del Backend;
+    - los ficheros tuyos que tengas fuera de `custom`, como documentos o imágenes;
+    - los cambios que hicieras en `web.config`;
+    - los valores propios de `conf`. Escríbelos en los ficheros nuevos, sin sustituirlos por los antiguos.
+7. **Reinicia la aplicación y entra** con tu usuario de siempre. Revisa la [lista de comprobación](#lista-de-comprobacion), tus pantallas y tus datos.
+8. **Cambia la dirección** cuando todo esté bien: pasa el sitio o el nombre que usan los usuarios y las integraciones a la aplicación nueva. Después corrige `FrontendEndpoint` en el `conf` del Backend y `BackendEndpoint` en el del Frontend, si su dirección ha cambiado ([qué es cada uno](../2ConfigWizard/AppSettingsReference.md)).
+
+**Si algo sale mal**, para la aplicación nueva, restaura las copias de **todas** las bases de datos y arranca la antigua.
+
+**Para retirar la antigua**, quita su sitio y sus grupos de aplicaciones en el Administrador de IIS y guarda sus carpetas hasta que no las necesites. Desde entonces, la aplicación se actualiza desde [Gestión de versiones](VersionManagement.md).
 
 ---
 
@@ -56,6 +151,7 @@ Si una integración lee una columna que no es propiedad, defínela como propieda
 - **Filtros validados.** Un `filter` con comentarios (`--`), `;` o paréntesis o comillas sin cerrar responde `400`. El filtro de colección de un rol se aplica siempre a las filas; si no puede aplicarse, la petición falla en lugar de servirse sin filtro.
 - **Fechas.** Las altas y ediciones por la WebAPI leen y escriben la fecha tal como está en la base, sin conversión de zona horaria. `GET /webapi/context` dice la zona del servidor (`serverTimeZone`, `serverUtcOffset`). Revisa los clientes que compensaban la zona.
 - **Procesos *OnChange*.** En un alta por la WebAPI, el proceso de cambio de una propiedad se ejecuta aunque la propiedad no tenga dependientes.
+- **Campos ocultos o de solo lectura.** <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span> Un alta o una edición que escribe un campo que el rol no puede ver o cambiar responde `403` y no guarda nada. [Cómo se ve y cómo se corrige](../../Help/Programming/WebAPISecurity.md#campos-no-permitidos).
 - **Licencia.** Las operaciones de datos de la WebAPI exigen una licencia válida.
 
 ---
@@ -91,11 +187,11 @@ Las reglas **generales** son nuevas: se ponen por proceso (por rol, usuario o fa
 | Qué | Ahora | Qué hacer |
 |---|---|---|
 | Servidor SQL | El requisito mínimo es **SQL Server 2017** o superior | Actualiza el servidor SQL antes de actualizar la aplicación. Ver [Requisitos del sistema](../SystemRequirements.md) |
-| .NET de los servidores | Desde la 10.1, Flexygo funciona sobre **.NET 10** | Instala el Hosting Bundle de ASP.NET Core 10 antes de actualizar. Ver [Instalar .NET 10 antes de actualizar a la 10.1](Net10Runtime.md) |
+| .NET de los servidores | Desde la 10.1, Flexygo funciona sobre **.NET 10** | Instala el Hosting Bundle de .NET 10 antes de actualizar. Ver [Instalar .NET 10 antes de actualizar a la 10.1](Net10Runtime.md) |
 | Fichero de configuración | Se carga `appsettings.{Environment}.json`; `appsettings.Development.json` no se publica | Comprueba en qué fichero está tu configuración |
 | Paquetes del actualizador | En `C:\ProgramData\Flexygo\Packages` (manda `FLEXYGO_PACKAGES_ROOT` si existe) | Permisos y espacio en la ruta nueva |
 | Modo mantenimiento | Se activa desde el panel de la aplicación y deja fuera a todos salvo al administrador que lo activó. Se retiran los procesos de sistema `EnableMaintenanceMode` y `DisableMaintenanceMode` | Si los llamabas desde un botón o una integración, usa el panel |
-| Tamaño de subida | Hasta 2 GB en Kestrel, IIS y `web.config` | Revisa el límite del proxy, si lo hay |
+| Tamaño de subida | Hasta 2 GB en Kestrel, IIS y `web.config` | Revisa el límite del proxy, si lo hay (en nginx, `client_max_body_size`) |
 | Recursos estáticos | Comprimidos y con caché larga; la dirección cambia con el contenido | Revisa la caché de un CDN o proxy |
 | Novedades en la pantalla de entrada | Se consultan a un servicio externo | Sin salida a internet, pon `DisableNews` a `true` |
 
@@ -106,6 +202,19 @@ Las reglas **generales** son nuevas: se ponen por proceso (por rol, usuario o fa
 - **Vigilancia de salud** (`HealthWatch`, cada 15 minutos): revisa lo mismo que el panel de salud (máquina, SQL Server, bases de datos, copias de seguridad, Frontend…) y, si algo está en alarma o en advertencia, avisa a los administradores en la campana. Las alarmas, además, por correo, si hay una cuenta de correo configurada. Cada aviso se manda una sola vez y no se repite hasta pasada una semana.
 
 Revisa que la cuenta de correo esté configurada si quieres recibir las alarmas.
+
+### La configuración no se cambia por SQL <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span> { #configuracion-por-sql }
+
+**No cambies la configuración escribiendo directamente en su base de datos.** Páginas, módulos, procesos, objetos y ajustes se cambian desde las pantallas de Flexygo.
+
+Desde la 10.1 <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>, Flexygo guarda esa configuración en la memoria del servidor para responder más rápido. Un cambio hecho por SQL, a mano o desde un proceso propio, queda en la base de datos pero **no se ve en la aplicación**, ni siquiera al recargar la página con F5.
+
+Si aun así alguien lo ha hecho, un administrador tiene que recargar la caché del servidor:
+
+- **Skin 2026:** **Quick access** → **Reload cache**.
+- **Flexy 2022:** menú de herramientas → **Reload Cache**.
+
+Revisa si tu producto tiene procesos o tareas que escriban en las tablas de configuración.
 
 ---
 
@@ -136,14 +245,26 @@ Algunas piezas se arreglaron en las dos pieles y ahora traen de serie lo que qui
 
 ## 5. Para quien desarrolla producto
 
+- **Avisa a quien usa tu producto** <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>: los avisos de Flexygo les llegan solos, así que no hace falta repetirlos. Avisa en tus notas de lo que cambia o se retira en **tu** producto. [Cómo hacerlo](../../2ProductDevelopment/3ProductManagement.md#avisar-dep).
 - **Calendarios**: pasan a FullCalendar 6. Qué cambia y cómo migrar el código propio, con ejemplos, en [Calendarios con FullCalendar 6](../../Help/Modules/SchedulerCalendarV10.md#0-al-actualizar-un-producto).
 - **Gráficas:** el módulo con ECharts es el que se recomienda a partir de ahora. Pasa a él tus gráficas siguiendo [Gráficas con ECharts](../../Help/Modules/ECharts.md#0-al-actualizar-un-producto); el módulo antiguo puede retirarse en una versión futura.
+- **C# 14 en procesos y vistas** <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>: los procesos integrados (código C# guardado en la configuración) se compilan con C# 14; antes, con C# 10. Las vistas que se recompilan en tiempo de ejecución también usan C# 14; antes, C# 12. Lo que ya compilaba sigue compilando, con una excepción: en C# 14, `field` dentro del `get` o el `set` de una propiedad es el campo interno de esa propiedad. Si tu proceso lee ahí un miembro propio llamado `field`, ya no compila y el error (CS9258) dice que escribas `this.field` o `@field`. Cámbialo así y vuelve a guardar el proceso.
 
 | Qué | Antes | Ahora | Qué hacer |
 |---|---|---|---|
 | Formularios (solo código propio que toque su rejilla) | gridstack 0.2.5 (`data-gs-*`, `$(…).gridstack()`) | gridstack 12 (`gs-x`, `gs-y`, `gs-w`, `gs-h`, `GridStack.init`). Los formularios configurados se adaptan solos; por debajo de 768 px pasan a una columna | Si tu código toca la rejilla del formulario, busca `data-gs-`, `.gridstack(` y `gridstack-flexygo` |
 | Font Awesome | 4.5 | 7 con compatibilidad v4: `fa fa-*` sigue funcionando | Revisa el CSS que ajusta anchos de icono (ahora tienen ancho fijo) |
 | `flexygo.debug` | Llegaba a todos | Solo a diseñadores | Comprueba que existe antes de usarlo: `if (flexygo.debug && flexygo.debug.isDevelopMode())` |
+
+### Librerías que ya no vienen <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span> { #librerias-retiradas }
+
+Si tu código usa alguna de estas librerías, inclúyela en tu producto, en una versión sin vulnerabilidades conocidas:
+
+| Dónde | Ya no vienen | Qué hacer |
+|---|---|---|
+| Navegador | SheetJS (`XLSX`), pdfmake, jsPDF-AutoTable, lodash, mxGraph y Swagger UI | Añade la librería a tu producto y dala de alta en **Plugins** |
+| Navegador | pdf.js solo se carga al firmar un PDF | Si la usas en otra pantalla, añade tu copia y dala de alta en **Plugins** |
+| Paquetes de .NET | `Ardalis.ApiEndpoints`, `Abp.Web.Common`, `System.ServiceModel.Duplex`, `System.ServiceModel.Federation`, `System.ServiceModel.NetTcp` y `System.ServiceModel.Security` | Añade la referencia al proyecto que lo usa |
 
 ---
 

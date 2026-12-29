@@ -18,6 +18,9 @@ El Token de Acceso es una credencial que puede ser utilizada por una aplicación
 
 Puedes solicitar un token de acceso utilizando dos formas: 
 
+!!! tip "Usuario o email"
+    En `username` vale el nombre de usuario o su **email** <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>: `POST /token` busca primero por nombre y, si no lo encuentra, por email, igual que el login. Si el email está repetido en varios usuarios, responde **401** (credenciales incorrectas).
+
 #### Enviando credenciales implícitas de usuario
 
 #### Solicitud:
@@ -101,6 +104,16 @@ Content-Type: application/json
     "refresh_token":"68b....fc97a1"
 }
 ```
+
+## Crear registros y consultar vistas <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span> { #values-101 }
+
+Al crear un registro mediante la WebAPI, omite la propiedad si quieres que Flexygo use su valor predeterminado. Esto también vale para propiedades que no corresponden a una columna. Se omiten los valores predeterminados que no sean válidos. Un `null` explícito conserva el valor vacío. Al actualizar, las propiedades omitidas no reciben valores predeterminados.
+
+Manda solo propiedades que el rol pueda escribir: con una oculta o de solo lectura, la llamada responde `403` y no guarda nada. Ver [cómo se corrige](WebAPISecurity.md#campos-no-permitidos).
+
+Por ejemplo, si `Priority` tiene como valor inicial `Normal`, enviar `{"Title":"Demo"}` al crear deja que se aplique. Enviar `{"Title":"Demo","Priority":null}` deja `Priority` vacía, si la propiedad admite ese valor.
+
+Los parámetros de vista sin valor llegan a SQL como `NULL`, incluidos números y fechas. Si envías un valor de otro tipo, revisa el tipo indicado en el mensaje. Los recuentos respetan las subconsultas, el orden de la vista y los filtros del módulo. Consulta [Seguridad y registro de llamadas](WebAPISecurity.md#origins-101).
 
 ## Métodos de la API Web
 

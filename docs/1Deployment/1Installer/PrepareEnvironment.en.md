@@ -4,9 +4,14 @@
 
 On the installer's main screen it is the **Prepare machine** card (*Work environment*), after **Deployment**, **Development** and **Migration**. When you open it, it checks the computer; it installs nothing until you ask it to.
 
+<figure markdown="span">
+  ![Prepare machine with the IIS deploy use: the WebSocket protocol is missing and SQL Server Management Studio has a newer version](../../docs_assets/images/CoreDeployment/installer/prepare-deploy-en.png)
+  <figcaption>Prepare machine with <b>IIS deploy</b>: what is missing and what has a newer version</figcaption>
+</figure>
+
 ## When to use it
 
-- **On a new development computer**, before creating your first product with [Development mode](Development.md) and before using the [Flexygo MCP server](../../2ProductDevelopment/MCP/0Guide.md) and its board. It leaves the computer with the .NET SDK, Node.js, VS Code, SqlPackage, the Flexygo tools and the templates.
+- **On a new development computer**, before creating your first product with [Development mode](Development.md) and before using the [Flexygo MCP server](../../2ProductDevelopment/MCP/0Guide.md). It leaves the computer with the .NET SDK, Node.js, VS Code, SqlPackage, the Flexygo tools and the templates.
 - **On a server**, before a [deployment](Deployment.md) on IIS or Docker, to have IIS, the Hosting Bundle, WSL 2 or Docker Desktop ready.
 - **Every now and then**, to bring what you have up to date: the screen flags new versions of each item.
 
@@ -50,7 +55,7 @@ Items are grouped as on the screen. What is installed with **winget** (the Windo
 |------|----------------|-------------------------------|
 | **IIS** | That the Windows IIS features are turned on. | Turns them on with DISM. |
 | **IIS WebSocket Protocol** | That the feature is turned on. Real-time notifications use it. | Turns it on. |
-| **ASP.NET Core Hosting Bundle** | That IIS can run .NET applications. Requires IIS. | If missing, downloads from Microsoft the same version the deployment installs. If there is a newer version, winget (`Microsoft.DotNet.HostingBundle`). |
+| **ASP.NET Core Hosting Bundle** | That the .NET 10 one is there, the one 10.1 needs. If you only have the .NET 9 one, it shows as missing. Requires IIS. | If missing, downloads from Microsoft the same version the deployment installs. If there is a newer version, winget (`Microsoft.DotNet.HostingBundle`). |
 
 ### Database
 
@@ -98,6 +103,11 @@ Each row shows the item's status:
 - **Error**: it could not be installed; the reason is shown below.
 
 At the top, the summary says how many required items are missing, how many can be updated and how many warnings there are, or that **this machine is ready to work with Flexygo**. By default only what needs attention is shown; **Inst.** also shows what is already up to date.
+
+<figure markdown="span">
+  ![Prepare machine with Inst. on: the ASP.NET Core Hosting Bundle is installed, with its versions](../../docs_assets/images/CoreDeployment/installer/prepare-installed-en.png)
+  <figcaption>With <b>Inst.</b> on, what is up to date is shown too. Here, the Hosting Bundle with its versions: 10.1 needs one that starts with 10.</figcaption>
+</figure>
 
 ## Installing and updating
 

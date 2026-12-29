@@ -262,6 +262,7 @@ En la plantilla ya se pasa sola: `tools/build-docker-images.ps1` la toma del `-T
     ```bash
     docker run --rm --entrypoint cat <registro>/<producto>-backend:<versión> /app/conf/appsettings.json
     ```
+
 - **El volumen `conf` del backend tiene que ser persistente**: guarda las cadenas de conexión, las claves y la marca de instalación hecha. Si se pierde, la instalación empieza de cero.
 - **Las contraseñas van en un `.env`** junto al compose, fuera de git, y el compose las usa con `${...}`. Nunca escritas en el compose.
 - **La imagen de base de datos ya es SQL Server Express.** `MSSQL_PID` solo hace falta para cambiar a una edición con licencia.
@@ -424,7 +425,11 @@ El asistente propone `host.docker.internal` como servidor (el equipo donde corre
 ### Sin instalación desatendida: el usuario `admin`
 
 - **Si el asistente crea la base de configuración** (base nueva en tu SQL Server, como en el ejemplo 2), te pide en ese momento el nombre del proyecto y la contraseña del `admin`.
-- **Si la base de configuración ya existe** porque viene en la imagen de base de datos (el compose con BD sin las variables `Setup__…`), el asistente se salta ese paso. Se entra con el usuario **`admin`** y la contraseña **`-aZ123456`**, y la aplicación obliga a cambiarla en el primer inicio de sesión.
+- **Si la base de configuración ya existe** porque viene en la imagen de base de datos (el compose con BD sin las variables `Setup__…`), el asistente se salta ese paso y el `admin` tiene la contraseña con la que se creó esa imagen. Pídesela a quien te la entregó.
+- **Si prefieres ponerla tú**, define `Setup__Unattended`, `Setup__ProjectName` y `Setup__AdminPassword` antes del primer arranque, como en el ejemplo 1.
+
+!!! warning "Cambia la contraseña que venía en la imagen"
+    La aplicación no te obliga a hacerlo. Entra como `admin`, abre el menú de usuario, pulsa **Cambiar contraseña** y pon una tuya antes de dar acceso a nadie más.
 
 !!! note "Productos que consultan un ERP (CRM, SAT, Recognizer)"
     Por el momento, la base de configuración tiene que estar en la misma instancia de SQL Server que el ERP (ver el aviso del ejemplo 1). Con el ejemplo 2, en el paso de **bases de datos de datos** el asistente propone el mismo servidor que pusiste para la configuración: el del ERP, visto desde el contenedor (`host.docker.internal` si está en el mismo equipo que Docker, o su nombre o IP en la red).

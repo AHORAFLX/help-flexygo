@@ -30,6 +30,10 @@ Flexygo uses WebSockets (SignalR) on `/hubs/generic` and `/_blazor`. When they c
 
 ---
 
+### The page opens over HTTPS but loses its connection <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> { #reconnect-101 }
+
+When the browser loses its connection, Flexygo loads the reconnect module from the application path. This preserves public HTTPS even if the internal hop uses HTTP. If the notice fails to appear, open the browser’s Network tab and check that `js/blazor/components/reconnectmodal.js` loads under the same public application path. Then check the WebSocket connection.
+
 ## How to check it
 
 ### Which proxy is in front
@@ -194,6 +198,8 @@ location ~* ^/myapp(?:/(.*))?$ {
     return 301 /myapp/$1$is_args$args;
 }
 ```
+
+If IIS is on `https`, use `proxy_pass https://IIS_ADDRESS;`. nginx does not check the IIS certificate unless you turn on [`proxy_ssl_verify`](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_ssl_verify), so an internal or self-signed one does not stop it.
 
 Check the syntax and reload: `sudo nginx -t && sudo systemctl reload nginx`.
 

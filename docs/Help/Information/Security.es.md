@@ -13,6 +13,12 @@ La seguridad por usuario permite establecer permisos específicos para un usuari
 _Ejemplo:_  
 El usuario John pertenece al rol de ventas. En el rol de ventas se establece que cada comercial solo puede ver clientes de su zona. Puede que haya algunos usuarios que necesiten ver otras zonas. Podemos crear facultades para esas zonas y asignarlas a los usuarios correspondientes.
 
+## Inicio de sesión y avisos de acceso <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>
+
+Si varias cuentas comparten tu correo y Flexygo te pide el **nombre de usuario**, escríbelo en el mismo campo y vuelve a entrar. Si la dirección coincide exactamente con un nombre de usuario, Flexygo usa esa cuenta.
+
+Los avisos de acceso se muestran en tu idioma. Si falta una página o un módulo, revisa el enlace. Si el aviso indica que faltan permisos, pide al administrador que revise tu acceso a esa página o módulo.
+
 ## Role Security
 
 **Flexygo** incluye cinco roles por defecto, dos roles principales: **Admin** y **All Users**.  

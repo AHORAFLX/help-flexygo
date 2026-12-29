@@ -81,6 +81,18 @@ The **Flexygo Developer Tools** extension is available for VS Code and Visual St
     !!! danger "Overwrite deletes all the data"
         With the **Overwrite databases without asking** switch on, the extension no longer asks: it drops and recreates every database it publishes, and all their data is lost. Leave it off except for test databases.
 
+    #### The first time you sign in { #first-sign-in }
+
+    When you publish the configuration database from here nobody asks you for a password, but the user is already there:
+
+    - **User:** `admin`, the administrator.
+    - **Password:** the initial one Flexygo comes with. This help does not publish it: ask whoever runs the project or your AHORA contact. **Change it as soon as you sign in.**
+
+    The user comes with the initial data of the configuration database, in the `AspNetUsers` table. That is why publishing with **Overwrite** creates it again with the initial password.
+
+    !!! tip "If you would rather choose the password yourself"
+        Do not publish the configuration database from here. Start the application and let the [Configuration Wizard](../1Deployment/2ConfigWizard/Configuration.md) create it: in the **Project and administrator** step you type the password for `admin`. If the database already exists, that step is not shown.
+
     ### Deploy actions
 
     **Generate NuGets** creates the product's NuGet packages. It asks for the package version (for example `1.2.3`, `1.2.3.4` or `1.2.3-beta.1`) and builds the packages in Release with `flexygo-product nuget`. The **Flexygo Core** output channel says which folder they were written to.
@@ -95,12 +107,20 @@ The **Flexygo Developer Tools** extension is available for VS Code and Visual St
     !!! tip "Pre-release versions"
         A version with a suffix (`-beta`, `-alpha`) must have three numbers: `1.0.5-beta.1`, not `1.0.5.1-beta`. With four numbers the build fails, and the extension warns about it before starting.
 
-    **Update Flexygo Version** updates the solution to another Flexygo version with `flexygo-product update`. It lists the stable versions in the feed, newest first, and asks for confirmation before starting.
+    **Update Flexygo Version** updates the solution to another Flexygo version with `flexygo-product update`. It lists the stable versions in the feed, newest first, and asks for confirmation before starting. Versions earlier than yours are not listed, because [you cannot go down to an earlier one](3ProductManagement.md#go-back).
 
     <figure markdown="span">
       ![Flexygo version picker](../docs_assets/images/CoreProductDevelopment/vsCode/ext-update-version-en.png)
       <figcaption>Available versions; the first option is always the latest</figcaption>
     </figure>
+
+    When it ends, a screen opens with the result. Read it before publishing:
+
+    - **Changes to review**: the [notices](../1Deployment/3Updater/VersionManagement.md#inherited-notices) from Flexygo and from every product yours is built on, with their guide. The text is not translated.
+    - **Files to change by hand**, if there are any left.
+    - **Files of yours that were replaced** by the ones in the template, and where the copy is.
+
+    If it does not open, update the extension and the [Flexygo Product Tools](3ProductManagement.md#update-result).
 
     **Clear NuGet Cache** deletes every local NuGet cache (`dotnet nuget locals all --clear`), after you confirm it. It helps when a package you just published isn't downloaded or an old version sticks around.
 

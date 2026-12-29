@@ -4,6 +4,12 @@ Un procedimiento almacenado es una colección de sentencias SQL y lógica de com
 
 Mira el video sobre cómo crear un procedimiento almacenado en el entorno de flexygo:
 
+## Parámetros vacíos <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span> { #null-101 }
+
+Si envías un parámetro vacío, Flexygo pasa `NULL` al procedimiento aunque el parámetro no tenga un valor predeterminado. Ocurre tanto por nombre como por posición. Por ejemplo, si la fecha final es opcional, comprueba `@EndDate IS NULL` antes de aplicar el límite. Puedes volver a cargar la definición de los parámetros durante la llamada.
+
+Para altas y cambios mediante JSON, consulta [cómo devolver la clave numérica o GUID](UpdateTypes.md#keys-101).
+
 ## Procedimiento Almacenado de Objeto
 
 ### Agregar proceso de procedimiento almacenado al menú de objeto

@@ -213,7 +213,7 @@ Gets a filter string with the primary keys and values of a row
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `object` | [`ObjectConfig`](types.md#objectconfig-1) | The object of which we will get the primary keys |
+| `object` | `ObjectConfig` | The object of which we will get the primary keys |
 | `row` | `any` | A row to get the primary keys from |
 
 #### Returns

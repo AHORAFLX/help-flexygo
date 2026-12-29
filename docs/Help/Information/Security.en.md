@@ -13,6 +13,12 @@ User security allows us to establish security for a given user. We recommend to 
 _Example:_  
 User John belongs to the sales role. In sales role we establish that each sales man can only see customers from his area. Maybe there are a couple of users that have to see other areas. We can create faculties for those areas and add them to the corresponding users.
 
+## Sign-in and access messages <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>
+
+If several accounts share your email address and Flexygo asks for your **username**, enter it in the same field and sign in again. If the address matches a username exactly, Flexygo uses that account.
+
+Access messages appear in your language. If a page or module is missing, check the link. If the message says you lack permission, ask the administrator to review your access to that page or module.
+
 ## Role Security
 
 **Flexygo** includes five default roles, two main roles: **Admin** and **All Users**. 

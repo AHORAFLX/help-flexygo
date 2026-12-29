@@ -14,6 +14,21 @@ To use the format, we need three parameters. The first we will indicate the prop
 <span> {{ Property | format : values }} </span>
 ```
 
+## Page values in lists and menus <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>
+
+A list row or menu node can use a page default or a value from the enclosing template. If the record and context do not yet supply that value, Flexygo keeps the placeholder for the next step.
+
+For example, when a page receives `EmployeeId` with the value `3`, applying the page defaults turns the node filter `Employees.EmployeeId = {{EmployeeId}}` into `Employees.EmployeeId = 3`.
+
+Date (`date`), number (`decimal`), text (`string`), URL (`url`) and relative time (`fromnow` and `tonow`) formats carry over too. Use `switch` to select an icon or `isnull` to supply fallback text.
+
+```html
+<i class="flx-icon {{Active|switch:[1:icon-check,else:hide]}}"></i>
+<span>{{Note|isnull:No note}}</span>
+```
+
+If `Active` is `1` and `Note` is null, the result shows a check mark and “No note”. For the format to work in that second step, omit spaces around `|` and keep HTML, quotes and other placeholders out of its arguments.
+
 ## Boolean
 
 To add a style, we will first indicate your property, followed by the data type and finally need two parameters to complete the type Boolean (true value, false value).

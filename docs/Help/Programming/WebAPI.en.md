@@ -18,6 +18,9 @@ The Access Token is a credential that can be used by an application to access an
 
 You can request an access token using two ways:
 
+!!! tip "User name or email"
+    `username` takes the user name or the user's **email** <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>: `POST /token` looks the user up by name first and, if it is not found, by email, like the login. If the email is repeated in several users, it answers **401** (wrong credentials).
+
 #### Sending implicit user credentials
 
 #### Request:
@@ -101,6 +104,16 @@ Content-Type: application/json
   	"refresh_token":"68b....fc97a1"
 }
 ```
+
+## Create records and query views <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> { #values-101 }
+
+When creating a record through the WebAPI, omit a property to use its default. This also applies to properties without a corresponding table column. Invalid defaults are skipped. An explicit `null` keeps the value empty. When updating, omitted properties do not receive defaults.
+
+Send only properties the role can write: with a hidden or read-only one, the call answers `403` and saves nothing. See [how to fix it](WebAPISecurity.md#fields-not-allowed).
+
+For example, if `Priority` defaults to `Normal`, sending `{"Title":"Demo"}` on creation lets the default apply. Sending `{"Title":"Demo","Priority":null}` leaves `Priority` empty if the property allows it.
+
+Empty view parameters reach SQL as `NULL`, including numbers and dates. If a value has the wrong type, check the type identified in the message. Counts respect subqueries, the view’s own ordering and module filters. See [Security and call logs](WebAPISecurity.md#origins-101).
 
 ## Web API Methods
 

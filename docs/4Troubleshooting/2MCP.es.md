@@ -54,7 +54,7 @@ The term 'flexygo-mcp' is not recognized as the name of a cmdlet, function...
 
 3. Si no aparece, instálala manualmente:
    ```bash
-   dotnet tool install -g flexygo-mcp --add-source https://nuget.ahorabh.com/v3/index.json
+   dotnet tool install -g flexygo-mcp --source https://nuget.ahorabh.com/v3/index.json
    ```
 
 4. Si el comando sigue sin reconocerse, añade el directorio de tools de .NET al PATH:
@@ -144,7 +144,7 @@ flexygo-mcp --sync-skills .
 
 ## Después de actualizar, el agente no ve lo nuevo
 
-**Síntoma:** Has actualizado el servidor con `dotnet tool update -g flexygo-mcp`, pero el agente no usa las herramientas o los parámetros nuevos.
+**Síntoma:** Has actualizado el servidor con `dotnet tool update -g flexygo-mcp --source https://nuget.ahorabh.com/v3/index.json`, pero el agente no usa las herramientas o los parámetros nuevos.
 
 **Causa:** Un chat ya empezado sigue con el servidor y la lista de herramientas que recibió al arrancar. La línea de estado lo dice: `server X runs, Y installed → new chat`.
 
@@ -153,7 +153,7 @@ flexygo-mcp --sync-skills .
 
 ## La actualización de `flexygo-mcp` falla porque el fichero está en uso
 
-**Síntoma:** `dotnet tool update -g flexygo-mcp` falla con `Access to the path ... is denied` o dice que el fichero está en uso.
+**Síntoma:** `dotnet tool update -g flexygo-mcp --source https://nuget.ahorabh.com/v3/index.json` falla con `Access to the path ... is denied` o dice que el fichero está en uso.
 
 **Causa:** El servidor está en marcha: Claude Code, VS Code u otro cliente lo tiene abierto.
 

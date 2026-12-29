@@ -65,7 +65,7 @@ We can execute any process in the **flexygo** repository by using the **flexygo.
 * @param {boolean} showprogress - false to hide progress indicator
  */
 
-execProcess(processname: string, objectname: string, objectwhere: string, defaults: string | flexygo.nav.PageDefaults, processparams: any, targetid: string, excludeHist: boolean, triggerElement: JQuery, callBack?: any, showProgress?: boolean):void
+execProcess(processname: string, objectname: string, objectwhere: string, defaults: any, processparams: any, targetid: string, excludeHist: boolean, triggerElement: JQuery | null, callBack?: any, showProgress?: boolean, originalProcess?: flexygo.Process | null, errorCallback?: any, eventData?: any, quiet?: boolean): Promise<any>
 ```
 
 ##### Sample of executing a process with parameters
@@ -80,6 +80,30 @@ if(qs!=null){
 	flexygo.nav.execProcess('TranslateTextTo','sysProcess','',null,[{"key":'Text',"value":qs},{"key":'Lang',"value":'es'}],'current',false,$(this),function (ret){TextBox.setValue(ret.JSCode)})
 }
 ```
+
+### Wait for a result and format values <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> { #await-101 }
+
+In 10.1, `execProcess` and `execProcessObj` return a promise. Use `await` inside an asynchronous function. This example for a fictional `Order` object leaves messages to the caller.
+
+```javascript
+async function runOrderProcess(processName, orderFilter) {
+    const response = await flexygo.nav.execProcessObj({
+        processname: processName,
+        objectname: "Order",
+        objectwhere: orderFilter,
+        targetid: "current",
+        excludeHist: true,
+        quiet: true
+    });
+    return response;
+}
+```
+
+With `quiet: true`, the process suppresses success, warning and error messages. Handle a rejected promise in the calling code. If a parameter form opens or the user declines confirmation, the result is `null`. Existing callbacks still work.
+
+- `flexygo.ui.getModule("OrderList", element)` looks up the named module in the element’s context, including its dialog or side panel, and returns `null` if it cannot find it.
+- `flexygo.utils.parser.formatDate(value)` and `flexygo.utils.parser.formatNumber(value, 2)` use the user’s culture. The table editor also applies it to dates and numbers.
+- You can reopen pages with `let` and `const` declarations even if another page uses the same names. Also test a module refresh when the script is in a template.
 
 ## Object actions
 

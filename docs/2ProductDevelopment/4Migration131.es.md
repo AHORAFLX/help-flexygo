@@ -30,7 +30,7 @@ migration-script.zip
 
 ## 2. Ubicación del script en tu proyecto
 
-Extrae el contenido del `.zip` directamente en la **raíz del repositorio**, al mismo nivel que el archivo `.sln`.
+Crea una carpeta `script/` en la **raíz del repositorio**, al mismo nivel que el archivo `.sln`, y extrae dentro el contenido del `.zip`.
 
 La estructura resultante debe ser la siguiente:
 
@@ -46,7 +46,7 @@ La estructura resultante debe ser la siguiente:
 ```
 
 !!! warning "El script debe estar al mismo nivel que el `.sln`"
-    Extrae la carpeta `script/` en la raíz del repositorio, junto al archivo `.sln`. El script detectará el proyecto automáticamente desde el directorio actual.
+    El `.zip` no trae la carpeta `script/`: créala tú en la raíz del repositorio, junto al archivo `.sln`. El script detectará el proyecto automáticamente desde el directorio actual.
 
 ---
 
@@ -67,9 +67,14 @@ El script comprueba los paquetes `Flexygo.*` en los siguientes archivos de proye
 
 **Si tu producto está en una versión anterior a `1.2.0.21`:**
 
-1. Abre VS Code en tu proyecto.
-2. Usa la extensión **Flexygo Developer Tools** y ejecuta la acción **"Update Product"** especificando la versión `1.2.0.21`.
-3. Una vez actualizado a `1.2.0.21`, vuelve a ejecutar el script de migración.
+1. Abre un terminal y actualiza el producto a la `1.2.0.21`. La extensión de VS Code solo enseña las últimas versiones, y esta puede no salir en su lista:
+
+    ```powershell
+    flexygo-product update -s "RUTA_A_TU_SOLUCION" -v 1.2.0.21
+    ```
+
+2. Revisa los cambios y haz un **commit**: el script no sigue si hay cambios sin guardar.
+3. Vuelve a ejecutar el script de migración.
 
 ### PowerShell
 
@@ -88,21 +93,18 @@ La carpeta indicada en `-ProjectPath` debe contener un archivo `.sln`.
 
 !!! danger "Si hay cambios locales sin commitear, el script se detendrá"
 
+La carpeta `script/` que acabas de crear también cuenta: inclúyela en el commit antes de ejecutar el script.
+
 Esta es una medida de seguridad: el script no puede revertirse automáticamente si ya hay trabajo en progreso sin registrar en el historial.
 
-**Opciones antes de ejecutar la migración:**
+**Antes de ejecutar la migración, guarda todo en un commit:**
 
 ```powershell
-# Opción 1 — Guardar cambios temporalmente (recomendado)
-git stash
-
-# Opción 2 — Commitear el estado actual
 git add .
 git commit -m "wip: estado antes de la migración"
-
-# Opción 3 — Descartar todos los cambios (¡irreversible!)
-git checkout -- .
 ```
+
+No uses `git stash`: quitaría también el paso a la `1.2.0.21` y no guarda la carpeta `script/`.
 
 Una vez que el árbol de trabajo esté limpio, vuelve a ejecutar el script.
 
@@ -140,6 +142,9 @@ Ejecuta primero en modo **dry-run** para ver exactamente qué se va a cambiar si
 ```powershell
 .\script\migration-script.ps1 -DryRun
 ```
+
+!!! warning "Antes del paso 2, borra el registro de la previsualización"
+    La previsualización deja en la raíz del repositorio un fichero `migration-log-AAAAMMDD-HHMMSS.txt`. Git lo ve como un cambio sin guardar y el script se detendría. Bórralo cuando hayas revisado el plan.
 
 ### Paso 2 — Aplicar la migración
 
@@ -324,7 +329,7 @@ El script aplica modificaciones quirúrgicas sobre los archivos `.csproj`, `.sql
 
 ### Actualizar a la última versión con flexygo-product
 
-Una vez que el script ha preparado la estructura del proyecto, el siguiente paso es actualizar los paquetes NuGet de Flexygo a la última versión disponible usando la herramienta **Flexygo Product Tools**:
+Al terminar, el script actualiza él mismo el producto a la última versión disponible con la herramienta **Flexygo Product Tools**. Si esa parte falló o quieres comprobarlo, ejecuta la misma orden; si ya está al día, te lo dice y no cambia nada:
 
 ```bash
 flexygo-product update -s "RUTA_A_TU_SOLUCION"
@@ -344,7 +349,8 @@ Una vez completada la migración y la actualización, comprueba que todo funcion
 !!! success "Checklist de verificación"
 
     - [ ] **Compilar la solución** — abre la solución en Visual Studio o ejecuta `dotnet build` y verifica que no hay errores de compilación.
-    - [ ] **Publicar las bases de datos** — publica `*.Conf.Database` y `*.Data.Database` en tu entorno local con los perfiles `local.publish.xml` generados por el script.
+    - [ ] **Rellenar las conexiones** — escribe las dos cadenas de conexión en `*.Backend/conf/appsettings.Development.json`; tras la migración quedan vacías.
+    - [ ] **Publicar las bases de datos** — publica `*.Conf.Database` y `*.Data.Database` en tu entorno local desde el panel de la extensión de Flexygo para VS Code, que usa los perfiles `local.publish.xml` generados por el script, las conexiones del paso anterior y las variables que necesita la base de configuración. **Cuidado: esos perfiles llevan `CreateNewDatabase` a `True`, que borra la base de destino y la crea vacía.** No los uses directamente (por ejemplo con `sqlpackage`) sobre una base con datos, deja apagada en el panel la opción **Sobrescribir bases de datos sin preguntar** y haz antes una copia de seguridad.
     - [ ] **Levantar la aplicación** — ejecuta el proyecto y verifica que la aplicación arranca correctamente y todas las funcionalidades del producto siguen operativas.
 
 !!! note "Log de migración"

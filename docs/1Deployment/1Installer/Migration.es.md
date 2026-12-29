@@ -3,7 +3,7 @@
 El modo **Migración** del instalador permite trasladar proyectos y aplicaciones de .NET Framework a .NET Core (Flexygo). Ofrece dos variantes según el punto de partida.
 
 <figure markdown="span">
-  ![Pantalla principal — sección Migración](../../docs_assets/images/CoreDeployment/installer/Migracion/Inicio.png)
+  ![Pantalla principal — sección Migración](../../docs_assets/images/CoreDeployment/installer/migrate-es.png)
   <figcaption>El modo Migración ofrece 2 opciones</figcaption>
 </figure>
 
@@ -34,37 +34,22 @@ El modo **Migración** del instalador permite trasladar proyectos y aplicaciones
 
     Indica la **carpeta de trabajo** donde se encuentran los proyectos y pulsa **Escanear proyectos**. El instalador analizará el workspace en busca de soluciones .NET Framework de Flexygo.
 
-    <figure markdown="span">
-      ![Configuración del workspace a escanear](../../docs_assets/images/CoreDeployment/installer/Migracion/migrarProducto.png)
-      <figcaption>Especifica la carpeta de trabajo y pulsa Escanear proyectos</figcaption>
-    </figure>
-
     ### Lista de productos
 
     Los proyectos encontrados se muestran con su versión actual. Se puede alternar entre vista de lista y cuadrícula, y filtrar por nombre.
 
     <figure markdown="span">
-      ![Lista de proyectos migrables](../../docs_assets/images/CoreDeployment/installer/Migracion/migrarProductoLista.png)
+      ![Lista de proyectos migrables](../../docs_assets/images/CoreDeployment/installer/migrate-products-list-es.png)
       <figcaption>Vista de lista con los proyectos disponibles para migrar</figcaption>
-    </figure>
-
-    <figure markdown="span">
-      ![Vista de cuadrícula con filtro](../../docs_assets/images/CoreDeployment/installer/Migracion/migrarProductoFiltro.png)
-      <figcaption>Vista de cuadrícula con filtro activo</figcaption>
     </figure>
 
     ### Migrar
 
-    Pulsa **Migrar** en el proyecto deseado. El instalador genera la nueva estructura de Flexygo a partir del proyecto existente.
+    Pulsa **Migrar** en el proyecto deseado. El instalador crea el proyecto nuevo en una carpeta `core` y copia tu contenido personalizado y tus procesos de C#. **El proyecto original no se modifica.** Si no sabe cuál es la base de datos de configuración, te lo pregunta.
 
     ### Migración completada
 
-    Al finalizar, el instalador ofrece abrir el proyecto migrado directamente en Visual Studio o VS Code.
-
-    <figure markdown="span">
-      ![Migración completada — abrir en IDE](../../docs_assets/images/CoreDeployment/installer/Migracion/migrarProductoCompleto.png)
-      <figcaption>El proyecto migrado puede abrirse directamente en Visual Studio o VS Code</figcaption>
-    </figure>
+    Al finalizar, el instalador ofrece abrir el proyecto migrado directamente en VS Code.
 
     !!! warning "Revisiones necesarias tras migrar el proyecto"
         Antes de compilar y probar el proyecto migrado, revisa los siguientes puntos:
@@ -100,6 +85,12 @@ El modo **Migración** del instalador permite trasladar proyectos y aplicaciones
 
     Esta opción detecta las aplicaciones Flexygo de .NET Framework desplegadas en IIS y las migra a .NET Core en su lugar.
 
+    ### Versión de la aplicación de origen <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>
+
+    El instalador comprueba la versión de archivo de `bin\Flexygo.dll` en la aplicación de IIS. Todos los productos, incluidos los personalizados, necesitan **Flexygo 9.2.0.1 o posterior**. El producto puede tener además su propio mínimo.
+
+    Si el instalador no detecta la versión, comprueba que la DLL esté en esa ruta. Si es anterior al mínimo, actualiza primero la aplicación con el paquete NuGet de tu producto para la última versión de Flexygo en .NET Framework y vuelve a iniciar la migración.
+
     En este vídeo tienes la migración de una aplicación paso a paso:
 
     <div class="video-wrapper">
@@ -110,28 +101,13 @@ El modo **Migración** del instalador permite trasladar proyectos y aplicaciones
 
     El instalador lista las aplicaciones IIS de Flexygo Framework detectadas en el sistema.
 
-    <figure markdown="span">
-      ![Lista de aplicaciones IIS migrables](../../docs_assets/images/CoreDeployment/installer/Migracion/migrarAplicacion.png)
-      <figcaption>Aplicaciones Flexygo Framework encontradas en IIS</figcaption>
-    </figure>
-
     ### Origen de paquetes NuGet
 
     Antes de iniciar, el instalador solicita el namespace del producto y la URL del feed NuGet desde donde descargará los paquetes correspondientes a la aplicación que se pretenda migrar.
 
-    <figure markdown="span">
-      ![Diálogo de origen de paquetes NuGet](../../docs_assets/images/CoreDeployment/installer/Migracion/migrarAplicacionNugets.png)
-      <figcaption>Indica el namespace del producto y el feed NuGet origen</figcaption>
-    </figure>
-
     ### Confirmación — Leer antes de continuar
 
     El instalador muestra un diálogo de confirmación con advertencias importantes:
-
-    <figure markdown="span">
-      ![Diálogo de confirmación con advertencias](../../docs_assets/images/CoreDeployment/installer/Migracion/migrarAplicacionConfirmacion.png)
-      <figcaption>Advertencias importantes antes de iniciar la migración</figcaption>
-    </figure>
 
     !!! warning "Antes de confirmar, ten en cuenta:"
         - El proceso **puede tardar varios minutos**
@@ -140,32 +116,33 @@ El modo **Migración** del instalador permite trasladar proyectos y aplicaciones
         - Si tienes **diferencias entre versiones pendientes** de revisar, hazlo **antes** de continuar — una vez migrada la aplicación ya no estarán disponibles
         - El **Application Pool antiguo NO se para ni elimina** automáticamente — si otras aplicaciones lo comparten, deberás gestionarlo manualmente tras la migración
 
-    El proceso incluirá: validación de versión, backup y restauración de base de datos, descarga de paquetes Flexygo .NET Core y actualización de la aplicación IIS.
+    ### Qué se copia y qué se actualiza <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>
+
+    El instalador trabaja sobre una copia de la base de configuración. Para la base de datos de la aplicación, comprueba la fila `DataConnectionString` de `DbConnectionStrings` antes de confirmar.
+
+    | Ajuste | Efecto en la migración |
+    |---|---|
+    | `UpdateDataModel` | Con `0` se omite la base de datos de la aplicación. Con `1` se aplica el DACPAC de datos según los dos ajustes siguientes. |
+    | `BackupDataModel` | Con `1` se actualiza una copia y luego se intercambian las bases. Con `0` se actualiza directamente la base original. |
+    | `IncludeCompositeObjects` | Con `0` se excluyen los objetos de los proyectos referenciados, por ejemplo los del ERP. Con `1` se incluyen. Si falta la columna, se usa `1`. |
+
+    El instalador genera una clave JWT nueva y la escribe en el Backend y el Frontend antes de registrar el Backend en IIS. No tienes que copiarla a mano.
+
+    !!! note "Una aplicación cada vez"
+        El instalador migra una sola aplicación a la vez. Si avisa de que **hay carpetas de una migración anterior**, elimínalas, o renómbralas si son de otra instalación, y vuelve a migrar. No se ha modificado nada.
 
     ### Progreso
 
-    <figure markdown="span">
-      ![Progreso de la migración](../../docs_assets/images/CoreDeployment/installer/Migracion/migrarAplicacionProgreso.png)
-      <figcaption>El instalador muestra el progreso paso a paso, incluyendo la copia de seguridad</figcaption>
-    </figure>
+    Verás el progreso general, el paso actual y los mensajes de estado.
 
-    !!! info "Rollback automático en caso de error"
-        Si se produce un error en cualquier punto del proceso, el instalador realiza un **rollback automático** y deja el sistema exactamente en el estado original. En ningún momento se elimina ni modifica nada de lo existente:
+    !!! warning "Qué se puede recuperar si falla la migración"
+        Al sustituir la aplicación, el instalador conserva la carpeta original y la base de configuración con el sufijo `_OLD_<fecha y hora>`. Si algo falla, intenta recuperar los originales. Solo puede recuperar así la base de datos de la aplicación si trabajó sobre una copia.
 
-        - Las **carpetas de la aplicación** se renombran como `OLD_<timestamp>` — las originales permanecen intactas.
-        - La **base de datos de configuración** se renombra igualmente como `OLD_<timestamp>`.
-        - Si existe **base de datos de datos**, también se renombra.
-
-        Siempre es posible retornar al estado anterior manualmente restaurando las carpetas y bases de datos renombradas.
+        Si ves el aviso de que la base se actualiza **sin copia** (`BackupDataModel = 0`), los cambios ya aplicados a esa base **se mantienen aunque se revierta la migración**.
 
     ### Migración completada
 
     Al finalizar, el instalador muestra un resumen con los sitios IIS creados (Frontend y Backend) y sus rutas físicas, confirma que la base de datos ha sido actualizada al esquema .NET Core, y ofrece abrir la aplicación directamente.
-
-    <figure markdown="span">
-      ![Migración de aplicación completada](../../docs_assets/images/CoreDeployment/installer/Migracion/migrarAplicacionCompletada.png)
-      <figcaption>Resumen de la migración: sitios IIS creados, BD actualizada, acceso directo a la aplicación</figcaption>
-    </figure>
 
     !!! warning "Acciones necesarias tras la migración"
         - **Licencia regenerada** — la licencia se regenera automáticamente para mantener la misma licencia ya existente bajo la nueva tecnología. No es necesaria ninguna acción adicional.

@@ -262,6 +262,7 @@ The template already passes it: `tools/build-docker-images.ps1` takes it from `-
     ```bash
     docker run --rm --entrypoint cat <registry>/<product>-backend:<version> /app/conf/appsettings.json
     ```
+
 - **The backend's `conf` volume must be persistent**: it keeps the connection strings, the keys and the installation-done mark. If it is lost, the installation starts from scratch.
 - **Passwords go in a `.env`** next to the compose, out of git, and the compose uses them with `${...}`. Never written in the compose.
 - **The database image already runs SQL Server Express.** `MSSQL_PID` is only needed to switch to a licensed edition.
@@ -424,7 +425,11 @@ The wizard suggests `host.docker.internal` as the server (the machine running Do
 ### Without the unattended installation: the `admin` user
 
 - **If the wizard creates the configuration database** (a new database on your SQL Server, as in example 2), it asks for the project name and the `admin` password at that point.
-- **If the configuration database already exists** because it comes in the database image (the compose with a database and without the `Setup__…` variables), the wizard skips that step. You sign in with user **`admin`** and password **`-aZ123456`**, and the application forces a change at the first sign-in.
+- **If the configuration database already exists** because it comes in the database image (the compose with a database and without the `Setup__…` variables), the wizard skips that step and `admin` has the password that image was created with. Ask whoever gave you the image for it.
+- **If you would rather set it yourself**, define `Setup__Unattended`, `Setup__ProjectName` and `Setup__AdminPassword` before the first start, as in example 1.
+
+!!! warning "Change the password that came with the image"
+    The application does not force you to. Sign in as `admin`, open the user menu, click **Change password** and set your own before giving anyone else access.
 
 !!! note "Products that query an ERP (CRM, SAT, Recognizer)"
     For now, the configuration database must be on the same SQL Server instance as the ERP (see the example 1 warning). With example 2, in the **data databases** step the wizard suggests the same server you gave for the configuration: the ERP's, as seen from the container (`host.docker.internal` if it is on the same machine as Docker, or its name or IP on the network).

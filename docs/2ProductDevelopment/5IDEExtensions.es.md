@@ -81,6 +81,18 @@ La extensión **Flexygo Developer Tools** está disponible para VS Code y Visual
     !!! danger "Sobrescribir borra todos los datos"
         Con el interruptor **Sobrescribir bases de datos sin preguntar** activado, la extensión ya no pregunta: borra y vuelve a crear cada base que publica, y se pierden todos sus datos. Déjalo desactivado salvo en bases de pruebas.
 
+    #### La primera vez que entras { #primera-entrada }
+
+    Al publicar la base de datos de configuración desde aquí nadie te pide una contraseña, pero el usuario ya está creado:
+
+    - **Usuario:** `admin`, el administrador.
+    - **Contraseña:** la inicial que trae Flexygo. Esta ayuda no la publica: pídela a quien lleva el proyecto o a tu contacto de AHORA. **Cámbiala en cuanto entres.**
+
+    El usuario viene en los datos iniciales de la base de datos de configuración, en la tabla `AspNetUsers`. Por eso, si publicas con **Sobrescribir**, se vuelve a crear con la contraseña inicial.
+
+    !!! tip "Si prefieres elegir tú la contraseña"
+        No publiques la base de datos de configuración desde aquí. Arranca la aplicación y deja que la cree el [Asistente de configuración](../1Deployment/2ConfigWizard/Configuration.md): en el paso **Proyecto y administrador** escribes la contraseña de `admin`. Si la base de datos ya existe, ese paso no sale.
+
     ### Acciones de despliegue
 
     **Generar NuGets** crea los paquetes NuGet del producto. Pide la versión del paquete (por ejemplo `1.2.3`, `1.2.3.4` o `1.2.3-beta.1`) y genera los paquetes en Release con `flexygo-product nuget`. El canal de salida **Flexygo Core** indica la carpeta donde se han dejado.
@@ -95,12 +107,20 @@ La extensión **Flexygo Developer Tools** está disponible para VS Code y Visual
     !!! tip "Versiones de preversión"
         Una versión con sufijo (`-beta`, `-alpha`) debe tener tres números: `1.0.5-beta.1`, no `1.0.5.1-beta`. Con cuatro números la compilación falla, y la extensión lo avisa antes de empezar.
 
-    **Actualizar versión de Flexygo** actualiza la solución a otra versión de Flexygo con `flexygo-product update`. Muestra las versiones estables del feed, con la más reciente arriba, y pide confirmación antes de empezar.
+    **Actualizar versión de Flexygo** actualiza la solución a otra versión de Flexygo con `flexygo-product update`. Muestra las versiones estables del feed, con la más reciente arriba, y pide confirmación antes de empezar. Las anteriores a la tuya no salen, porque [no se puede bajar de versión](3ProductManagement.md#volver-atras).
 
     <figure markdown="span">
       ![Selector de versión de Flexygo](../docs_assets/images/CoreProductDevelopment/vsCode/ext-update-version.png)
       <figcaption>Versiones disponibles; la primera opción es siempre la última</figcaption>
     </figure>
+
+    Al terminar se abre una pantalla con el resultado. Léela antes de publicar:
+
+    - **Cambios que revisar**: los [avisos](../1Deployment/3Updater/VersionManagement.md#avisos-heredados) de Flexygo y de cada producto en el que se basa el tuyo, con su guía. El texto no se traduce.
+    - **Archivos que cambiar a mano**, si queda alguno.
+    - **Archivos tuyos sustituidos** por los de la plantilla, y dónde está la copia.
+
+    Si no se abre, actualiza la extensión y las [Flexygo Product Tools](3ProductManagement.md#resultado-update).
 
     **Vaciar caché de NuGet** borra todas las cachés locales de NuGet (`dotnet nuget locals all --clear`), después de confirmarlo. Sirve cuando un paquete recién publicado no se descarga o se queda una versión antigua.
 

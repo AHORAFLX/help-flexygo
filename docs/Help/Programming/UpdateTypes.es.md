@@ -52,6 +52,10 @@ Utiliza procedimientos almacenados optimizados para actualizar solo los campos q
 
 ## Procedimiento Almacenado JSON
 
+### Claves numéricas y GUID <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span> { #keys-101 }
+
+Al insertar o modificar un registro mediante JSON, devuelve cada clave en `@Values` con el nombre de la propiedad. Flexygo convierte el valor al tipo de la columna. Por ejemplo, para un entero puedes devolver `{"TestId":29}`. Para una clave `uniqueidentifier`, devuelve el GUID como cadena de texto. En el ejemplo de inserción, busca la línea que actualiza `$.TestId` con `JSON_MODIFY`.
+
 <fh-modal class="button" modal_id="fhmodal_insert_json" modal_title="Insertar objeto con proceso almacenado JSON">Insert objeto</fh-modal>
 <fh-modal class="button" modal_id="fhmodal_update_json" modal_title="Actualizar objeto con proceso almacenado JSON">Actualizar objeto</fh-modal>
 <fh-modal class="button" modal_id="fhmodal_delete_json" modal_title="Borrar objeto con proceso almacenado JSON">Borrar objeto</fh-modal>

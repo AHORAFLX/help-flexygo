@@ -101,7 +101,7 @@ operations you're going to perform and wait for my confirmation.
 - If the agent doesn't use the Flexygo tools when it should, remind it explicitly: `"Use the Flexygo MCP tools for this"`.
 - When the agent proposes several approaches, pick one before continuing. Sustained ambiguity uses up context without progress.
 - If an answer was wrong, correct it in the next message before continuing with the task — don't ignore it or the agent will build on the error.
-- When you update the server (`dotnet tool update -g flexygo-mcp`), open a **new chat**: a chat already under way keeps the tools it started with. The server tells you when a new version is published, and the status line says `server X runs, Y installed → new chat` while the chat is still on the previous version.
+- When you update the server (`dotnet tool update -g flexygo-mcp --source https://nuget.ahorabh.com/v3/index.json`), open a **new chat**: a chat already under way keeps the tools it started with. The server tells you when a new version is published, and the status line says `server X runs, Y installed → new chat` while the chat is still on the previous version.
 
 ---
 

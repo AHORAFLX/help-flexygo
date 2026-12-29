@@ -9,13 +9,19 @@ El modo **Despliegue** del instalador de Flexygo permite configurar el entorno p
 
 ## 1. Selección de producto
 
-El primer paso es elegir qué producto quieres instalar. El instalador muestra las soluciones disponibles (Flexygo, SAT, CRM…) y la opción **Personalizado**, que permite especificar manualmente el paquete NuGet a instalar y su origen.
+Al abrir el instalador se elige el producto: Flexygo, CRM, SAT… Los que llevan la etiqueta **Próximamente** todavía no se pueden instalar. Con **Personalizado** instalas tu propio producto.
 
-![Selección del producto a instalar](../../docs_assets/images/CoreDeployment/installer/Despliegue/Inicio.png)
+<figure markdown="span">
+  ![Primera ventana del instalador, con los productos disponibles](../../docs_assets/images/CoreDeployment/installer/product-selection-es.png)
+  <figcaption>La primera ventana: el producto con el que vas a trabajar</figcaption>
+</figure>
 
-Si seleccionas **Personalizado**, deberás indicar el nombre del paquete NuGet y dónde buscarlo: una URL de feed remoto o una ruta física local. El nombre del paquete debe seguir la [convención de nombres de Flexygo](../../2ProductDevelopment/2Template.md#convencion-de-nombres-nuget) para que el instalador lo detecte correctamente.
+En **Personalizado**, indica el **Namespace del paquete** y dónde están los paquetes: la dirección de un repositorio NuGet o una carpeta. Si el repositorio pide usuario y contraseña, marca la casilla. Los nombres deben seguir la [convención de nombres de Flexygo](../../2ProductDevelopment/2Template.md#convencion-de-nombres-nuget). Pulsa **Buscar versiones** para continuar.
 
-![Configuración del paquete NuGet personalizado](../../docs_assets/images/CoreDeployment/installer/Despliegue/instalacionPersonalizada.png)
+<figure markdown="span">
+  ![Namespace del paquete, repositorio NuGet y Buscar versiones](../../docs_assets/images/CoreDeployment/installer/product-custom-es.png)
+  <figcaption>Los datos de un producto personalizado</figcaption>
+</figure>
 
 En este vídeo tienes el modo **Personalizado** paso a paso:
 
@@ -27,73 +33,72 @@ En este vídeo tienes el modo **Personalizado** paso a paso:
 
 ## 2. Modo de instalación
 
-Una vez seleccionado el producto, elige el modo de instalación según tu entorno:
+En **Despliegue**, elige la **versión** en la lista de arriba a la derecha (sale la última) y después cómo instalarla:
 
-![Selección del modo de instalación](../../docs_assets/images/CoreDeployment/installer/Despliegue/tipoDespliegue.png)
+<figure markdown="span">
+  ![Despliegue con la versión y las tres formas de instalar](../../docs_assets/images/CoreDeployment/installer/deploy-es.png)
+  <figcaption>La versión, arriba a la derecha, y las tres formas de instalar</figcaption>
+</figure>
 
-=== "IIS Básico"
+!!! info "Antes de instalar en IIS"
+    IIS, el ASP.NET Core Hosting Bundle y SQL Server se instalan desde [Preparar equipo](PrepareEnvironment.md), con el uso **Desp. IIS**.
+
+=== "Básica"
 
     ## Instalación básica
 
-    Instala Frontend y Backend en el **mismo servidor y sitio IIS**. Ideal para pruebas, demos o entornos pequeños.
+    Instala Frontend y Backend en el **mismo servidor y sitio de IIS**. Es la opción para casi todos los casos.
 
-    ### Configuración del sitio
-    Elige el nombre del proyecto, selecciona un sitio web existente o crea uno nuevo, establece el *path* virtual (si lo deseas) y el directorio físico donde se instalará la aplicación.
+    Escribe el **Nombre del proyecto**, elige un **Sitio web** (o crea uno con **+**), el **Directorio virtual** si lo quieres, y el **Directorio físico** donde se copiará la aplicación. Pulsa **Instalar**.
 
-    ![Configuración del sitio IIS básico](../../docs_assets/images/CoreDeployment/installer/Despliegue/instalacionBasica.png)
+    <figure markdown="span">
+      ![Nombre del proyecto, sitio web, directorio virtual y directorio físico](../../docs_assets/images/CoreDeployment/installer/deploy-basic-es.png)
+      <figcaption>Los datos de la instalación básica</figcaption>
+    </figure>
 
-=== "IIS Avanzado"
+=== "Avanzada"
 
     ## Instalación avanzada
 
-    Permite instalar **Frontend y Backend en servidores distintos**, o instalar solo uno de los dos componentes. Adecuada para instalaciones personalizadas en producción.
+    Instala **Frontend y Backend en servidores o sitios distintos**, o solo uno de los dos.
 
-    ### Selección de componentes
-    Elige si instalar solo **Frontend**, solo **Backend**, o ambos. También puedes instalar IIS y/o SQL Server si tu entorno aún no los tiene, y optar por instalar una versión específica del producto.
+    1. Marca **Frontend**, **Backend** o los dos y pulsa **Configurar**.
 
-    ![Selección de componentes: Frontend, Backend e IIS/SQL](../../docs_assets/images/CoreDeployment/installer/Despliegue/instalacionAvanzadaComponentes.png)
+        <figure markdown="span">
+          ![Frontend y Backend marcados](../../docs_assets/images/CoreDeployment/installer/deploy-advanced-components-es.png)
+          <figcaption>Qué se instala en este servidor</figcaption>
+        </figure>
 
-    ### Versión específica
-    Si seleccionaste instalar una versión específica, indica el nombre del paquete y su origen (URL de feed remoto o ruta física). El asistente buscará las versiones disponibles para que elijas la que necesitas.
+    2. Rellena los mismos datos que en la instalación básica para cada uno. La etiqueta junto al título dice cuál estás configurando.
 
-    ![Selector de versión específica del producto](../../docs_assets/images/CoreDeployment/installer/Despliegue/instalacionAvanzadaVersionEspecifica.png)
+        <figure markdown="span">
+          ![Instalación avanzada con la etiqueta Frontend](../../docs_assets/images/CoreDeployment/installer/deploy-advanced-frontend-es.png)
+          <figcaption>Los datos del Frontend; los del Backend son iguales</figcaption>
+        </figure>
 
-    ### Configuración de Frontend
-    Elige el nombre del proyecto, sitio IIS, *path* virtual y directorio físico donde se instalará el Frontend.
+=== "Docker"
 
-    ![Configuración del sitio Frontend](../../docs_assets/images/CoreDeployment/installer/Despliegue/instalacionAvanzadaFront.png)
+    ## Instalación con Docker
 
-    ### Configuración de Backend
-    Elige el nombre del proyecto, sitio IIS, *path* virtual y directorio físico donde se instalará el Backend.
+    Elige **¿Dónde se va a desplegar?**:
 
-    ![Configuración del sitio Backend](../../docs_assets/images/CoreDeployment/installer/Despliegue/instalacionAvanzadaBack.png)
+    - **Este equipo (Docker Desktop)**: el instalador levanta los contenedores aquí. Si Docker Desktop no está instalado o está parado, te ofrece instalarlo o iniciarlo.
+    - **Otro servidor (Linux o Windows)**: el instalador prepara el `docker-compose.yml` y el `.env`, y te da los comandos para copiarlos y arrancar en el servidor. En este equipo no hace falta Docker.
 
-=== "Docker (vía Installer)"
+    En **Base de datos**, elige **En contenedor** o **Externa** (un SQL Server que ya tienes). Con un contenedor, Flexygo se configura solo en el primer arranque: el instalador te pide la contraseña que tendrá el usuario `admin`. Con una externa, la indicas en el asistente al abrir la aplicación.
 
-    ## Instalación Docker
+    <figure markdown="span">
+      ![Despliegue con Docker en otro servidor, con el nombre del proyecto, la base de datos y el puerto](../../docs_assets/images/CoreDeployment/installer/docker-remote-es.png)
+      <figcaption>Docker en otro servidor. El nombre del servidor es de ejemplo.</figcaption>
+    </figure>
 
-    Despliega Flexygo directamente sobre **Docker Desktop**. Orientado a entornos de demo, pruebas o desarrollo local con contenedores.
-
-    !!! info "Requisito previo"
-        Asegúrate de tener **Docker Desktop** instalado y en ejecución antes de continuar.
-        Puedes descargarlo desde [docker.com/products/docker-desktop](https://www.docker.com/products/docker-desktop/).
-
-    ### Configuración del despliegue Docker
-    Configura los parámetros del contenedor: puertos, volúmenes y opciones de despliegue para Frontend y Backend.
-
-    ![Configuración del despliegue Docker](../../docs_assets/images/CoreDeployment/installer/Despliegue/instalacionDocker.png)
-
-    !!! tip "Resultado"
-        Una vez confirmada la configuración, el instalador levanta los contenedores directamente en Docker Desktop. Puedes acceder a la aplicación desde el propio Docker Desktop o mediante el puerto configurado.
+    !!! warning "El fichero .env tiene contraseñas"
+        No lo compartas ni lo subas a git.
 
 ---
 
 ## 3. Progreso y finalización
 
-*(Solo modos IIS Básico e IIS Avanzado)*
+En IIS verás los pasos: configurar el entorno, descargar los archivos, instalar la aplicación y terminar. Al acabar, **Abrir aplicación** te lleva al [asistente de configuración](../2ConfigWizard/Configuration.md).
 
-Verás el progreso de la instalación paso a paso. Una vez finalizada, el asistente muestra un resumen y ofrece abrir la aplicación directamente en el navegador.
-
-![Progreso de instalación](../../docs_assets/images/CoreDeployment/installer/Despliegue/progresoInstalacion.png)
-
-![Instalación completada](../../docs_assets/images/CoreDeployment/installer/Despliegue/instalacionCompletada.png)
+El instalador deja que la aplicación lea y escriba las secciones de IIS que necesita. Si IIS no se lo permite, te dice qué comando tiene que ejecutar el administrador; también lo tienes en [WebDAV y permisos de IIS](../IisWebDav.md).

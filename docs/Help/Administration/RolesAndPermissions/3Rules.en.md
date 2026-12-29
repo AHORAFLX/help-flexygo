@@ -81,6 +81,8 @@ If you would rather write it, **SQL** mode takes the condition as it is, with th
 
 **How to check it:** as a user of the role, the list shows only their records, and the footer gives the total they see. The web API's list (and an AI assistant's) comes filtered too.
 
+**On any read of a record** <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>. The condition on **View** applies whenever a record is read by its key, from any screen or call, not only on its record page: the edit form, a process or the web API. A record the user cannot see does not open in edit mode by typing its address either. The object's own fixed filter accepts the same variables in braces and does not let other keys through either.
+
 !!! note "A condition on View decides on its own"
     On **View**, if you write a condition, it is the condition that decides whether the record is seen. On **Insert**, **Edit** and **Delete**, the condition is added to the permission: with the permission denied, no condition helps.
 

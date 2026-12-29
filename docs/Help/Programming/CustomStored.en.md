@@ -4,6 +4,12 @@ Stored procedure is a collection SQL statements and sql command logic, which is 
 
 Whatch video about creating stored procedure in **flexygo** environment:
 
+## Empty parameters <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> { #null-101 }
+
+When you supply an empty parameter, Flexygo passes `NULL` to the procedure even if there is no default. This applies to named and positional parameters. For example, if the end date is optional, check `@EndDate IS NULL` before applying the limit. Parameter definitions can be reloaded during the call.
+
+For JSON inserts and updates, see [how to return a numeric key or GUID](UpdateTypes.md#keys-101).
+
 ## Object Stored Procedure
 
 ### Add stored procedure process into object menu

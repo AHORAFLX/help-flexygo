@@ -76,13 +76,13 @@ dotnet tool list -g
 Busca `flexygo-mcp` en la lista. Si no aparece, instálala manualmente:
 
 ```bash
-dotnet tool install -g flexygo-mcp --add-source https://nuget.ahorabh.com/v3/index.json
+dotnet tool install -g flexygo-mcp --source https://nuget.ahorabh.com/v3/index.json
 ```
 
 Si ya está instalada pero quieres actualizar a la última versión:
 
 ```bash
-dotnet tool update -g flexygo-mcp --add-source https://nuget.ahorabh.com/v3/index.json
+dotnet tool update -g flexygo-mcp --source https://nuget.ahorabh.com/v3/index.json
 ```
 
 No hace falta estar pendiente: cuando hay una versión nueva publicada, el servidor lo dice en su primera respuesta de la sesión, con el comando exacto para actualizar. Después de actualizar, abre un chat nuevo: el servidor que ya estaba en marcha sigue con la versión anterior.

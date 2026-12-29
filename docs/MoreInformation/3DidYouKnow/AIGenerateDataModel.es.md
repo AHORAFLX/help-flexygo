@@ -1,6 +1,6 @@
 # ¿Sabías que con la IA de Flexygo puedes generar tu modelo de datos?
 
-Desde el asistente de creación de un nuevo objeto, es posible seleccionar el botón **Crear modelo de datos**. Mediante esta opción, el asistente IA llamado Aitor "Lowdy" puede ayudarte a generar los scripts necesarios para tu modelo de datos según tus requisitos específicos.
+Desde el asistente de creación de un nuevo objeto, es posible seleccionar el botón **Crear modelo de datos**. Mediante esta opción, el asistente de IA puede ayudarte a generar los scripts necesarios para tu modelo de datos según tus requisitos específicos.
 
 ## Funcionalidades
 
