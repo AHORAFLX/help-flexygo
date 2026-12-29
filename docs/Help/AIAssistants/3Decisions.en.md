@@ -11,6 +11,8 @@ The rules are the application's: only the decisions that person can take show up
 | **Claude Code and other clients without widgets** | A numbered list in text: "approve 1", "reject 3 because…". The answer says until when it can be undone. |
 | **Copilot** (Microsoft 365 chat) | Pending: it needs its own agent pointing at the application's MCP. |
 
+The widget only appears with the [screens inside the chat](2Reference.md#1-what-an-assistant-can-do) turned on, and they are off by default. Without them, every assistant shows the list as text.
+
 ---
 
 ## Before you start

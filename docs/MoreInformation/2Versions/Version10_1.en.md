@@ -111,7 +111,6 @@ Schedule, change or cancel updates to run in the background at a time you choose
 - **Skin 2026 navigation:** better preserves your context when refreshing or returning to a page. [More information](../../Help/Administration/Skin2026.md)
 - **List search:** distinguishes between filtering the current page and searching all results.
 - **Maps:** choose Google, open maps or automatic selection without depending on a Google key. [More information](../../Help/Modules/Maps.md)
-- **Screens with MCP:** connected assistants can work with Flexygo screens when you approve. [More information](../../Help/AIAssistants/2Reference.md)
 - **Processes with MCP:** assistants can follow long-running processes until they finish. [More information](../../Help/Administration/RolesAndPermissions/4WebAPIMCP.md)
 
 ## Fixes

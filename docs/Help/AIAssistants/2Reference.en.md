@@ -41,6 +41,9 @@ Everything goes through the security of the user who connected: their roles, the
 | "Mark invoice 3 as paid" | Runs the object's process with its parameters; if any is missing, it asks for it. | `flexygo_exec` |
 | "Change customer 5's phone number" / "Create a delivery for order 10" | Modifies or creates records, only in the objects the web API exposes for editing or creating. | `flexygo_update`, `flexygo_create` |
 
+!!! note "Screens inside the chat are off by default"
+    Since 10.1 <span class="fh-version-tag" title="Available from version 10.1">10.1+</span>, an assistant that supports **MCP Apps** can show Flexygo lists, records and dashboards inside the chat. It is off by default: the assistant answers with the same data, as text. To turn it on, an administrator sets **`MCP_Apps_Enabled`** to `true` in the control panel → **Environment** area → *Settings*, group *WebAPI*. No restart is needed.
+
 In addition, the assistant receives:
 
 - **Resources**: the application description (`flexygo://application`), each object's schema (`flexygo://{objeto}/schema`) and any record (`flexygo://{objeto}/{id}`).
