@@ -1,4 +1,7 @@
-# Move documents and images out of the custom folder
+# Move documents out of the custom folder
+
+!!! tip "This is a recommendation"
+    It applies to any version. Every update copies the whole **custom** folder, file by file: the more documents you keep there, the longer it takes. Move them out once and every later update will be faster.
 
 The application's **custom** folder is for customization: logos, avatars, interface images, your own JavaScript and CSS, and the DLLs of your processes. It is not a good place for the files of the **document manager** or the **image manager**, which grow every day. This page explains why, and how to move them out without changing a single record in the database.
 

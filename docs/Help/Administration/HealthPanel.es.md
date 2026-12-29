@@ -1,4 +1,4 @@
-# Panel de la aplicación <span class="fh-version-tag" title="Disponible desde la versión 10">10.0+</span>
+# Salud y recursos: el panel de la aplicación <span class="fh-version-tag" title="Disponible desde la versión 10">10.0+</span>
 
 !!! info "Novedad en la versión 10.1"
 

@@ -63,42 +63,9 @@ If you had changed configuration values that the new version also changes, the u
 
 Only administrators see and resolve the differences. Since 10.1 <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> they can also be resolved in Docker and Kestrel installations, where the other maintenance actions stay as they were.
 
-## Refreshing the users' screens <span class="fh-version-tag" title="Available since version 10">10.0+</span>
-
-In **Version management**, the actions menu has **Refresh screens**, which makes the connected sessions **reload their screen**; for example, after changing a configuration they must see now. You choose **All users** (every other connected session) or **Specific users**, searching them in the list of connected users. It asks for confirmation before sending it, because anyone with unsaved changes may lose them.
-
 ## Scheduling an update <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>
 
-Once the application is on 10.1 (the move from 10.0 to 10.1 is started by hand), instead of updating right away you can leave the update **scheduled** for a time when nobody is working, for example at night. In **Version management**, on the version you want to go to, the **Update** button group has **Schedule update**:
-
-1. Choose **Starts at**, the start date and time, in the time zone shown below it. It must be at least one minute from now.
-2. **Prepare the version beforehand (minutes)**: how many minutes before the start the version is downloaded and prepared, so the update takes less. Between 0 and 1440 (one day).
-3. If [removed items](VersionManagement.md#removed-items) appear, review them and tick the checkbox. Select **Schedule** and confirm the date and version.
-
-Scheduling is for **IIS** installations. In Kestrel the button is disabled and says why when you hover it; Docker is updated with its images.
-
-**At the scheduled time** the updater can still download packages if early preparation failed. It checks the version status, [prerequisites](VersionManagement.md#prerequisites) and locked files.
-
-- A blocking error or unresolved differences that prevent the update stop the operation before deployment. Check the history for the reason.
-- If only warnings remain or files are still locked after retries, the administrator who scheduled the update has **10 minutes** to open it in Version management and take over. If nobody intervenes, that attempt is cancelled.
-- Once the checks pass, the update runs in the background. Administrators can follow its progress, including the current phase and table during the database update.
-
-Meanwhile:
-
-- A **banner** on the versions page says when it starts (*Update to 10.1.0.4 starts in 36 minutes*) or that the version is being prepared (*Preparing 10.1.0.4: the update starts in 5 minutes*). Its **Manage** button opens the state of the scheduled update, with **Reschedule** to change the time and **Cancel schedule** to call it off; cancelling also turns off its maintenance mode.
-- There can only be **one** scheduled update. To update or switch version by hand, cancel it first from its banner.
-- When it ends, the result is kept in the operations history and administrators get a notice in the **bell** and by **mail**.
-
-!!! note "The maintenance mode follows the update"
-    Maintenance mode comes on during the update. The administrator who started it can stay signed in. Other users see a single notice. Maintenance ends when the operation finishes, even if it fails. The change can take a few seconds to appear.
-
-In a development environment, **Playground → Version info → Scheduled update** previews the banner and management dialog with sample data.
-
-<figure markdown="span">
-  ![Schedule update dialog with the date and the preparation minutes](../../docs_assets/images/VersionManagement/schedule-en.png){ width="520" }
-  ![Band Update to the version starts in 13 hours, with Manage](../../docs_assets/images/VersionManagement/schedule-banner-en.png)
-  <figcaption>Scheduling the update and the band that recalls it. See also <a href="../VersionManagement/">Version management</a></figcaption>
-</figure>
+From 10.1, on IIS, the updater can run the update at a time you choose and have the version downloaded beforehand. How to schedule it, what happens at that time and who is told: [Scheduling an update](VersionManagement.md#schedule).
 
 ## The updater updates itself <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>
 

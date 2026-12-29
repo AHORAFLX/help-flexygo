@@ -196,7 +196,7 @@ Si no puedes arreglar la conexión ahora, revisa esto antes de pasar a la 10.1:
 |---|---|
 | Todas | El [Hosting Bundle de .NET 10](Net10Runtime.md) en cada servidor. Si tienes JavaScript o plantillas propias, [jQuery 3](JQuery3.md) |
 | Anterior a la 10.0.0.32, también las 1.x | Además, que la base de datos de configuración esté en SQL Server 2017 o posterior ([requisitos](../SystemRequirements.md)) |
-| Cualquiera anterior a la 10.0 | Además, el resto de [Qué tener en cuenta al actualizar](UpgradeNotes.md) |
+| Cualquiera anterior a la 10.0 | Además, el resto de [qué revisar en cada versión](UpgradeNotes.md) |
 
 ---
 
@@ -248,7 +248,7 @@ En la versión **Nueva**, **Programar actualización** (el botón del calendario
   <figcaption>Programar la actualización a una versión</figcaption>
 </figure>
 
-Desde ese momento, una banda dice cuándo empieza. **Gestionar** abre su estado, con **Reprogramar** para cambiar la hora y **Cancelar programación** para anularla. Mientras hay una actualización programada no se puede actualizar ni cambiar de versión a mano.
+Desde ese momento, una banda dice cuándo empieza. **Gestionar** abre su estado, con **Reprogramar** para cambiar la hora y **Cancelar programación** para anularla.
 
 <figure markdown="span">
   ![Banda La actualización a la versión empieza en 13 horas](../../docs_assets/images/VersionManagement/schedule-banner-es.png)
@@ -256,7 +256,21 @@ Desde ese momento, una banda dice cuándo empieza. **Gestionar** abre su estado,
   <figcaption>La banda de la actualización programada y su estado</figcaption>
 </figure>
 
-Qué ocurre a esa hora, qué pasa si algo la impide y cómo se avisa a los administradores: ver [Programar una actualización](UpdateFlow.md#programar-una-actualizacion-101).
+### Qué pasa al llegar la hora { #al-llegar-la-hora }
+
+Si la descarga anticipada ha fallado, el actualizador puede descargar los paquetes al empezar. Comprueba el estado de la versión, los [prerrequisitos](#prerrequisitos) y los ficheros bloqueados.
+
+- Un error bloqueante o diferencias pendientes que impidan actualizar detienen la operación antes del despliegue. Consulta el motivo en el historial.
+- Si solo hay avisos o aún quedan ficheros bloqueados después de los reintentos, quien programó la actualización dispone de **10 minutos** para abrirla en Gestión de versiones y hacerse cargo. Si nadie interviene, se cancela ese intento.
+- Superadas las comprobaciones, la actualización sigue en segundo plano. Los administradores pueden ver el progreso. En la fase de base de datos se indica qué fase y qué tabla se están procesando.
+- Al anular la programación se apaga también su modo mantenimiento.
+- Solo puede haber **una** actualización programada. Para actualizar o cambiar de versión a mano, cancélala antes desde su banda.
+- Al terminar, el resultado queda en el historial de operaciones y los administradores reciben un aviso en la **campana** y por **correo**.
+
+!!! note "El modo mantenimiento sigue a la actualización"
+    El mantenimiento se activa durante la actualización. Quien la inició puede seguir dentro. Los demás usuarios ven un único aviso. Al terminar, incluso si falla, la aplicación sale de ese modo. El cambio puede tardar unos segundos en verse.
+
+En el entorno de desarrollo, **Playground → Version info → Scheduled update** permite previsualizar la banda y el diálogo de gestión con datos de ejemplo.
 
 ---
 

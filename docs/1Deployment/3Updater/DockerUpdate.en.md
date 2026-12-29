@@ -1,4 +1,4 @@
-# Container Update Guide (Maintenance Mode)
+# Updating on Docker (maintenance mode)
 
 ## 1) Prerequisites
 

@@ -1,4 +1,4 @@
-# Application panel <span class="fh-version-tag" title="Available since version 10">10.0+</span>
+# Health and resources: the application panel <span class="fh-version-tag" title="Available since version 10">10.0+</span>
 
 !!! info "New in version 10.1"
 

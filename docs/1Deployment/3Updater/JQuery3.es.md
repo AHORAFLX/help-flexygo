@@ -1,5 +1,8 @@
 # Adaptar el código a jQuery 3 antes de actualizar a la 10.1 <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>
 
+!!! danger "Obligatorio si tienes código propio"
+    Revísalo antes de actualizar si tu producto o proyecto tiene JavaScript, plantillas o HTML propios. Si no los tiene, no tienes que hacer nada.
+
 !!! danger "Antes de actualizar a la 10.1: esto se rompe desde el primer día y Migrate NO lo arregla"
     Las etiquetas HTML **no vacías** escritas como autocerradas — `<i class="x"/>`, `<span/>`, `<div class="col"/>`… — **seguidas de más contenido** en HTML que pinta jQuery (código, plantillas, módulos o ayuda guardados en la base) **se ven mal en cuanto actualizas a la 10.1**: lo que va detrás queda metido dentro (textos dentro de iconos, botones que desaparecen, filas descolocadas).
 

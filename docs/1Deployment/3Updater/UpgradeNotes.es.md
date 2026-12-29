@@ -1,31 +1,46 @@
-# Qué tener en cuenta al actualizar <span class="fh-version-tag" title="Disponible desde la versión 10">10.0+</span>
+# Qué revisar en cada versión
 
-La versión 10 trae muchas funciones nuevas que no cambian nada de lo que ya tenías: están en las notas de versión. Esta página recoge lo contrario: **lo que ya existía y ahora funciona de otra manera**, y lo que conviene revisar antes o justo después de actualizar una aplicación.
+Aquí está todo lo que hay que revisar antes de actualizar, **ordenado por versión**. Solo tienes que mirar esta página, aunque saltes varias versiones de una vez.
 
-Está ordenada por quién lo nota. Si solo tienes un minuto, empieza por la lista de comprobación.
+!!! info "Cómo usarla"
+    Revisa las versiones **posteriores a la que tienes instalada**, hasta la que vas a instalar, incluida. Por ejemplo, de la 10.0 a la 10.1, solo **Versión 10.1**; de la 1.4 a la 10.1, **Versión 10.0** y **Versión 10.1**.
 
-!!! info "¿Vas de la 10.0 a la 10.1?"
-    Empieza por [qué revisar en tu producto al pasar a la 10.1](../../MoreInformation/2Versions/Version10_1.md#que-revisar-en-tu-producto-al-pasar-a-la-101): reúne lo que hay que preparar antes de actualizar, con su guía. El resto de esta página es para quien viene de una versión anterior a la 10.0 y para casos poco habituales.
+Además, dos **recomendaciones** que valen para cualquier versión y hacen que la actualización tarde menos: [sacar los documentos de la carpeta custom](DocumentsOutsideCustom.md) y [mantener al día las tablas de registros](LogTables.md).
 
-## Lista de comprobación
+## En cualquier actualización { #siempre }
 
-| | Revisa | Si… |
-|---|---|---|
-| ☐ | [SQL Server 2017 o superior](#3-configuracion-y-despliegue) | el servidor SQL es anterior a SQL Server 2017 |
-| ☐ | [Prerrequisitos, permisos y comprobaciones de base de datos](VersionManagement.md#prerrequisitos) | el asistente muestra errores o avisos |
-| ☐ | [Avisos y funciones retiradas](VersionManagement.md#elementos-retirados) | vas a actualizar ahora o a programar la actualización |
-| ☐ | [Pasar a la versión actual reinstalando](#reinstalar-1x) | tu aplicación está en la 1.0, la 1.1 o la 1.2 |
-| ☐ | [Cómo se ven los avisos en una 1.3 o una 1.4](#version-anterior) | tu aplicación está en la 1.3 o la 1.4 |
-| ☐ | [.NET 10 en los servidores](Net10Runtime.md) | actualizas a la 10.1 o posterior |
-| ☐ | [Etiquetas `<i/>` y código jQuery propio](JQuery3.md) | actualizas a la 10.1 o posterior y tu producto tiene JavaScript, plantillas o HTML propios |
-| ☐ | [Llamadas a procesos por la WebAPI](#1-integraciones-por-la-webapi) | tienes integraciones que ejecutan procesos con `/webapi/exec` |
-| ☐ | [Columnas que lee una integración](#solo-se-sirven-las-propiedades-definidas) | una integración lee columnas que no son propiedad del objeto |
-| ☐ | [Campos ocultos o de solo lectura que escribe una integración](../../Help/Programming/WebAPISecurity.md#campos-no-permitidos) | actualizas a la 10.1 o posterior y una integración crea o modifica registros |
-| ☐ | [Proxy inverso y bloqueo de IP](#bloqueo-de-ip-por-intentos-fallidos-de-token) | la aplicación está detrás de un proxy o un balanceador |
-| ☐ | [Páginas propias de administración](#seguridad-de-nodo-y-seguridad-de-pagina) | creaste páginas que solo debe ver un administrador |
-| ☐ | [Hojas, interfaz y logo propios](#4-pasar-un-perfil-de-flexy2022-a-skin2026) | vas a pasar usuarios de flexy2022 a skin2026 |
-| ☐ | [Código propio sobre calendarios, formularios o iconos](#5-para-quien-desarrolla-producto) | tu producto tiene JavaScript o CSS a medida |
-| ☐ | [Procesos integrados con C# 14](#5-para-quien-desarrolla-producto) | actualizas a la 10.1 o posterior y tienes procesos integrados en C# |
+| Qué revisar | Cuándo te afecta |
+|---|---|
+| [Prerrequisitos, permisos y comprobaciones de base de datos](VersionManagement.md#prerrequisitos) | Si el asistente muestra errores o avisos |
+| [Avisos y funciones retiradas](VersionManagement.md#elementos-retirados) | Si vas a actualizar ahora o a programar la actualización |
+
+## Versión 10.1 { #version-10-1 }
+
+El detalle de cada punto está más abajo o en su guía.
+
+| Qué revisar | Cuándo te afecta |
+|---|---|
+| **Obligatorio.** [.NET 10 en los servidores](Net10Runtime.md) | Siempre en servidores IIS, y si compilas un producto. En Docker no hace falta |
+| **Obligatorio.** [Etiquetas `<i/>` y código jQuery propio](JQuery3.md) | Si tu producto tiene JavaScript, plantillas o HTML propios |
+| **Obligatorio.** [Mejoras de seguridad que pueden pedir cambios](SecurityChanges.md) | Si tu producto tiene procesos, permisos, pantallas o integraciones propias |
+| **Obligatorio.** [SQL Server 2017 o superior](#3-configuracion-y-despliegue) | Si el servidor SQL es anterior a SQL Server 2017 |
+| [Librerías que ya no vienen](#librerias-retiradas) | Si tu código usa SheetJS, pdfmake, lodash u otra de la lista |
+| [Configuración cambiada por SQL](#configuracion-por-sql) | Si algo tuyo escribe directamente en la base de configuración |
+| [Campos ocultos o de solo lectura que escribe una integración](../../Help/Programming/WebAPISecurity.md#campos-no-permitidos) | Si una integración crea o modifica registros |
+| [Procesos integrados con C# 14](#5-para-quien-desarrolla-producto) | Si tienes procesos integrados en C# |
+
+## Versión 10.0 { #version-10-0 }
+
+| Qué revisar | Cuándo te afecta |
+|---|---|
+| [Pasar a la versión actual reinstalando](#reinstalar-1x) | Si tu aplicación está en la 1.0, la 1.1 o la 1.2 |
+| [Cómo se ven los avisos en una 1.3 o una 1.4](#version-anterior) | Si tu aplicación está en la 1.3 o la 1.4 |
+| [Llamadas a procesos por la WebAPI](#1-integraciones-por-la-webapi) | Si tienes integraciones que ejecutan procesos con `/webapi/exec` |
+| [Columnas que lee una integración](#solo-se-sirven-las-propiedades-definidas) | Si una integración lee columnas que no son propiedad del objeto |
+| [Proxy inverso y bloqueo de IP](#bloqueo-de-ip-por-intentos-fallidos-de-token) | Si la aplicación está detrás de un proxy o un balanceador |
+| [Páginas propias de administración](#seguridad-de-nodo-y-seguridad-de-pagina) | Si creaste páginas que solo debe ver un administrador |
+| [Hojas, interfaz y logo propios](#4-pasar-un-perfil-de-flexy2022-a-skin2026) | Si vas a pasar usuarios de flexy2022 a skin2026 |
+| [Código propio sobre calendarios, formularios o iconos](#5-para-quien-desarrolla-producto) | Si tu producto tiene JavaScript o CSS a medida |
 
 ---
 
@@ -106,7 +121,7 @@ Para pasar a la versión actual, instálala **en una carpeta nueva** con el inst
     - los ficheros tuyos que tengas fuera de `custom`, como documentos o imágenes;
     - los cambios que hicieras en `web.config`;
     - los valores propios de `conf`. Escríbelos en los ficheros nuevos, sin sustituirlos por los antiguos.
-7. **Reinicia la aplicación y entra** con tu usuario de siempre. Revisa la [lista de comprobación](#lista-de-comprobacion), tus pantallas y tus datos.
+7. **Reinicia la aplicación y entra** con tu usuario de siempre. Revisa la [lista de comprobación](#version-10-0), tus pantallas y tus datos.
 8. **Cambia la dirección** cuando todo esté bien: pasa el sitio o el nombre que usan los usuarios y las integraciones a la aplicación nueva. Después corrige `FrontendEndpoint` en el `conf` del Backend y `BackendEndpoint` en el del Frontend, si su dirección ha cambiado ([qué es cada uno](../2ConfigWizard/AppSettingsReference.md)).
 
 **Si algo sale mal**, para la aplicación nueva, restaura las copias de **todas** las bases de datos y arranca la antigua.

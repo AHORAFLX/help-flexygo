@@ -84,9 +84,9 @@ cmd.Parameters.AddWithValue("@Id", id);
 
 Before deploying to production, make sure you meet these points:
 
-* [ ] Least privilege is applied to all objects
-* [ ] Flexygo is integrated into CI/CD
-* [ ] Tests run successfully in the pipeline
-* [ ] No passwords or secrets are exposed
-* [ ] Auditing is enabled where appropriate
-* [ ] DLLs use parameterized SQL or stored procedures
+* Least privilege is applied to all objects
+* Flexygo is integrated into CI/CD
+* Tests run successfully in the pipeline
+* No passwords or secrets are exposed
+* Auditing is enabled where appropriate
+* DLLs use parameterized SQL or stored procedures

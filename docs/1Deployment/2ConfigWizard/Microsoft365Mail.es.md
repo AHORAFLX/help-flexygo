@@ -1,4 +1,4 @@
-# OAuth con Microsoft para el correo del sistema <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>
+# Correo con Microsoft 365 (OAuth) <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>
 
 El **correo del sistema** es el que envía la propia aplicación: recuperar la contraseña, los avisos a los administradores, la cola de correo y las plantillas que no usan la cuenta de un usuario. Se configura una sola vez, en la sección `MailSettings` del `appsettings` del Backend.
 

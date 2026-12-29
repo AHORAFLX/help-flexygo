@@ -1,4 +1,4 @@
-# OAuth with Microsoft for system mail <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>
+# Email with Microsoft 365 (OAuth) <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>
 
 **System mail** is the mail the application itself sends: password recovery, administrator notices, the mail queue and the templates that do not use a user's account. You set it up once, in the `MailSettings` section of the Backend `appsettings`.
 

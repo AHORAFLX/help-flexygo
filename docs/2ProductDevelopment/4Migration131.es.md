@@ -348,10 +348,10 @@ Una vez completada la migración y la actualización, comprueba que todo funcion
 
 !!! success "Checklist de verificación"
 
-    - [ ] **Compilar la solución** — abre la solución en Visual Studio o ejecuta `dotnet build` y verifica que no hay errores de compilación.
-    - [ ] **Rellenar las conexiones** — escribe las dos cadenas de conexión en `*.Backend/conf/appsettings.Development.json`; tras la migración quedan vacías.
-    - [ ] **Publicar las bases de datos** — publica `*.Conf.Database` y `*.Data.Database` en tu entorno local desde el panel de la extensión de Flexygo para VS Code, que usa los perfiles `local.publish.xml` generados por el script, las conexiones del paso anterior y las variables que necesita la base de configuración. **Cuidado: esos perfiles llevan `CreateNewDatabase` a `True`, que borra la base de destino y la crea vacía.** No los uses directamente (por ejemplo con `sqlpackage`) sobre una base con datos, deja apagada en el panel la opción **Sobrescribir bases de datos sin preguntar** y haz antes una copia de seguridad.
-    - [ ] **Levantar la aplicación** — ejecuta el proyecto y verifica que la aplicación arranca correctamente y todas las funcionalidades del producto siguen operativas.
+    - **Compilar la solución** — abre la solución en Visual Studio o ejecuta `dotnet build` y verifica que no hay errores de compilación.
+    - **Rellenar las conexiones** — escribe las dos cadenas de conexión en `*.Backend/conf/appsettings.Development.json`; tras la migración quedan vacías.
+    - **Publicar las bases de datos** — publica `*.Conf.Database` y `*.Data.Database` en tu entorno local desde el panel de la extensión de Flexygo para VS Code, que usa los perfiles `local.publish.xml` generados por el script, las conexiones del paso anterior y las variables que necesita la base de configuración. **Cuidado: esos perfiles llevan `CreateNewDatabase` a `True`, que borra la base de destino y la crea vacía.** No los uses directamente (por ejemplo con `sqlpackage`) sobre una base con datos, deja apagada en el panel la opción **Sobrescribir bases de datos sin preguntar** y haz antes una copia de seguridad.
+    - **Levantar la aplicación** — ejecuta el proyecto y verifica que la aplicación arranca correctamente y todas las funcionalidades del producto siguen operativas.
 
 !!! note "Log de migración"
     El script genera un archivo `migration-log-YYYYMMDD-HHMMSS.txt` en la raíz del proyecto con el detalle completo de todos los cambios aplicados. Consúltalo si encuentras algún problema.

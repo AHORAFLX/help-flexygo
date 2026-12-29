@@ -1,4 +1,7 @@
-# Sacar los documentos y las imágenes de la carpeta custom
+# Sacar los documentos de la carpeta custom
+
+!!! tip "Es una recomendación"
+    Vale para cualquier versión. Cada actualización copia la carpeta **custom** entera, fichero a fichero: cuantos más documentos guardes ahí, más tarda. Sácalos una vez y todas las siguientes irán más rápidas.
 
 La carpeta **custom** de la aplicación es para la personalización: logotipos, avatares, imágenes de la interfaz, JavaScript y CSS propios y las DLL de los procesos. No es un buen sitio para los ficheros del **gestor documental** ni del **gestor de imágenes**, que crecen cada día. Esta página explica por qué y cómo sacarlos de ahí sin tocar ningún registro de la base de datos.
 

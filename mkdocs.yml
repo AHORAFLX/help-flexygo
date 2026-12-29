@@ -110,6 +110,7 @@ markdown_extensions:
 # One search index per language
 hooks:
   - hooks/search_by_language.py
+  - hooks/update_menu.py
 
 plugins:
   - search
