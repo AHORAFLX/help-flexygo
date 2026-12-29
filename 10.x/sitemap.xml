@@ -120,6 +120,13 @@
         <xhtml:link rel="alternate" hreflang="en" href="Noneen/1Deployment/3Updater/JQuery3/"/>
     </url>
     <url>
+        <loc>None1Deployment/3Updater/LogTables/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="None1Deployment/3Updater/LogTables/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/1Deployment/3Updater/LogTables/"/>
+    </url>
+    <url>
         <loc>None1Deployment/3Updater/Net10Runtime/</loc>
         <lastmod>2026-12-29</lastmod>
         <changefreq>daily</changefreq>
@@ -2393,6 +2400,13 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="Noneen/1Deployment/3Updater/JQuery3/"/>
         <xhtml:link rel="alternate" hreflang="es" href="None1Deployment/3Updater/JQuery3/"/>
+    </url>
+    <url>
+        <loc>Noneen/1Deployment/3Updater/LogTables/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/1Deployment/3Updater/LogTables/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="None1Deployment/3Updater/LogTables/"/>
     </url>
     <url>
         <loc>Noneen/1Deployment/3Updater/Net10Runtime/</loc>

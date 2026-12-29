@@ -6,10 +6,10 @@
       
       
       
-        <link rel="prev" href="../UpdateFlow/">
+        <link rel="prev" href="../../2ConfigWizard/Microsoft365Mail/">
       
       
-        <link rel="next" href="../VersionManagement/">
+        <link rel="next" href="../DocumentsOutsideCustom/">
       
       
       <link rel="icon" href="../../../docs_assets/images/logos/fl-favicon.ico">
@@ -17,7 +17,7 @@
     
     
       
-        <title>Qué tener en cuenta al actualizar 10.0+ - Flexygo Docs</title>
+        <title>Qué revisar en cada versión - Flexygo Docs</title>
       
     
     
@@ -109,7 +109,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#que-tener-en-cuenta-al-actualizar-100" class="md-skip">
+        <a href="#que-revisar-en-cada-version" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -313,6 +313,8 @@
   
     
     
+      
+        
       
         
       
@@ -768,7 +770,7 @@
   
   
   <span class="md-ellipsis">
-    OAuth con Microsoft para el correo del sistema 10.1+
+    Correo con Microsoft 365 (OAuth) 10.1+
     
   </span>
   
@@ -804,16 +806,6 @@
       
         
       
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
     
     
     
@@ -832,7 +824,7 @@
   
   
   <span class="md-ellipsis">
-    Actualizador
+    Antes de actualizar
     
   </span>
   
@@ -843,147 +835,9 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_2_6">
             <span class="md-nav__icon md-icon"></span>
-            Actualizador
+            Antes de actualizar
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../DockerUpdate/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Guía de actualización en contenedores (modo mantenimiento)
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../DocumentsOutsideCustom/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Sacar los documentos y las imágenes de la carpeta custom
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../JQuery3/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Adaptar el código a jQuery 3 antes de actualizar a la 10.1 10.1+
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Net10Runtime/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Instalar .NET 10 antes de actualizar a la 10.1 10.1+
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../SecurityChanges/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Mejoras de seguridad: qué adaptar al pasar a la 10.1 10.1+
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../UpdateFlow/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Actualizador de Flexygo
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
             
               
                 
@@ -1006,7 +860,7 @@
   
   
   <span class="md-ellipsis">
-    Qué tener en cuenta al actualizar 10.0+
+    Qué revisar en cada versión
     
   </span>
   
@@ -1019,7 +873,7 @@
   
   
   <span class="md-ellipsis">
-    Qué tener en cuenta al actualizar 10.0+
+    Qué revisar en cada versión
     
   </span>
   
@@ -1042,9 +896,27 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#lista-de-comprobacion" class="md-nav__link">
+  <a href="#siempre" class="md-nav__link">
     <span class="md-ellipsis">
-      Lista de comprobación
+      En cualquier actualización
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#version-10-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Versión 10.1
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#version-10-0" class="md-nav__link">
+    <span class="md-ellipsis">
+      Versión 10.0
     </span>
   </a>
   
@@ -1290,6 +1162,287 @@
   
   
   
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2_6_2" id="__nav_2_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Recomendaciones
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            Recomendaciones
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DocumentsOutsideCustom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Sacar los documentos de la carpeta custom
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../LogTables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mantener al día las tablas de registros
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6_3">
+        
+          
+          <label class="md-nav__link" for="__nav_2_6_3" id="__nav_2_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Guías paso a paso
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            Guías paso a paso
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Net10Runtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Instalar .NET 10 antes de actualizar a la 10.1 10.1+
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../JQuery3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Adaptar el código a jQuery 3 antes de actualizar a la 10.1 10.1+
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SecurityChanges/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mejoras de seguridad: qué adaptar al pasar a la 10.1 10.1+
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_7">
+        
+          
+          <label class="md-nav__link" for="__nav_2_7" id="__nav_2_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Actualizador
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_7">
+            <span class="md-nav__icon md-icon"></span>
+            Actualizador
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../VersionManagement/" class="md-nav__link">
         
@@ -1297,6 +1450,52 @@
   
   <span class="md-ellipsis">
     Gestión de versiones 10.0+
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UpdateFlow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Actualizador de Flexygo
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DockerUpdate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Actualizar en Docker (modo mantenimiento)
     
   </span>
   
@@ -1338,7 +1537,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_7">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_8">
         
           
           <div class="md-nav__link md-nav__container">
@@ -1356,8 +1555,8 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_8">
             <span class="md-nav__icon md-icon"></span>
             Docker
           </label>
@@ -1396,7 +1595,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -1414,8 +1613,8 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_9">
             <span class="md-nav__icon md-icon"></span>
             Kestrel
           </label>
@@ -1456,7 +1655,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_9">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_10">
         
           
           <div class="md-nav__link md-nav__container">
@@ -1473,14 +1672,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_2_9" id="__nav_2_9_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_2_10" id="__nav_2_10_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_9">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_10">
             <span class="md-nav__icon md-icon"></span>
             Proxy inverso
           </label>
@@ -2892,7 +3091,7 @@
   
   
   <span class="md-ellipsis">
-    Panel de la aplicación 10.0+
+    Salud y recursos: el panel de la aplicación 10.0+
     
   </span>
   
@@ -10305,97 +10504,116 @@
 
 
 
-<h1 id="que-tener-en-cuenta-al-actualizar-100">Qué tener en cuenta al actualizar <span class="fh-version-tag" title="Disponible desde la versión 10">10.0+</span><a class="headerlink" href="#que-tener-en-cuenta-al-actualizar-100" title="Permanent link">¶</a></h1>
-<p>La versión 10 trae muchas funciones nuevas que no cambian nada de lo que ya tenías: están en las notas de versión. Esta página recoge lo contrario: <strong>lo que ya existía y ahora funciona de otra manera</strong>, y lo que conviene revisar antes o justo después de actualizar una aplicación.</p>
-<p>Está ordenada por quién lo nota. Si solo tienes un minuto, empieza por la lista de comprobación.</p>
+<h1 id="que-revisar-en-cada-version">Qué revisar en cada versión<a class="headerlink" href="#que-revisar-en-cada-version" title="Permanent link">¶</a></h1>
+<p>Aquí está todo lo que hay que revisar antes de actualizar, <strong>ordenado por versión</strong>. Solo tienes que mirar esta página, aunque saltes varias versiones de una vez.</p>
 <div class="admonition info">
-<p class="admonition-title">¿Vas de la 10.0 a la 10.1?</p>
-<p>Empieza por <a href="../../../MoreInformation/2Versions/Version10_1/#que-revisar-en-tu-producto-al-pasar-a-la-101">qué revisar en tu producto al pasar a la 10.1</a>: reúne lo que hay que preparar antes de actualizar, con su guía. El resto de esta página es para quien viene de una versión anterior a la 10.0 y para casos poco habituales.</p>
+<p class="admonition-title">Cómo usarla</p>
+<p>Revisa las versiones <strong>posteriores a la que tienes instalada</strong>, hasta la que vas a instalar, incluida. Por ejemplo, de la 10.0 a la 10.1, solo <strong>Versión 10.1</strong>; de la 1.4 a la 10.1, <strong>Versión 10.0</strong> y <strong>Versión 10.1</strong>.</p>
 </div>
-<h2 id="lista-de-comprobacion">Lista de comprobación<a class="headerlink" href="#lista-de-comprobacion" title="Permanent link">¶</a></h2>
+<p>Además, dos <strong>recomendaciones</strong> que valen para cualquier versión y hacen que la actualización tarde menos: <a href="../DocumentsOutsideCustom/">sacar los documentos de la carpeta custom</a> y <a href="../LogTables/">mantener al día las tablas de registros</a>.</p>
+<h2 id="siempre">En cualquier actualización<a class="headerlink" href="#siempre" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
-<th></th>
-<th>Revisa</th>
-<th>Si…</th>
+<th>Qué revisar</th>
+<th>Cuándo te afecta</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>☐</td>
-<td><a href="#3-configuracion-y-despliegue">SQL Server 2017 o superior</a></td>
-<td>el servidor SQL es anterior a SQL Server 2017</td>
-</tr>
-<tr>
-<td>☐</td>
 <td><a href="../VersionManagement/#prerrequisitos">Prerrequisitos, permisos y comprobaciones de base de datos</a></td>
-<td>el asistente muestra errores o avisos</td>
+<td>Si el asistente muestra errores o avisos</td>
 </tr>
 <tr>
-<td>☐</td>
 <td><a href="../VersionManagement/#elementos-retirados">Avisos y funciones retiradas</a></td>
-<td>vas a actualizar ahora o a programar la actualización</td>
+<td>Si vas a actualizar ahora o a programar la actualización</td>
+</tr>
+</tbody>
+</table>
+<h2 id="version-10-1">Versión 10.1<a class="headerlink" href="#version-10-1" title="Permanent link">¶</a></h2>
+<p>El detalle de cada punto está más abajo o en su guía.</p>
+<table>
+<thead>
+<tr>
+<th>Qué revisar</th>
+<th>Cuándo te afecta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Obligatorio.</strong> <a href="../Net10Runtime/">.NET 10 en los servidores</a></td>
+<td>Siempre en servidores IIS, y si compilas un producto. En Docker no hace falta</td>
 </tr>
 <tr>
-<td>☐</td>
-<td><a href="#reinstalar-1x">Pasar a la versión actual reinstalando</a></td>
-<td>tu aplicación está en la 1.0, la 1.1 o la 1.2</td>
+<td><strong>Obligatorio.</strong> <a href="../JQuery3/">Etiquetas <code>&lt;i/&gt;</code> y código jQuery propio</a></td>
+<td>Si tu producto tiene JavaScript, plantillas o HTML propios</td>
 </tr>
 <tr>
-<td>☐</td>
-<td><a href="#version-anterior">Cómo se ven los avisos en una 1.3 o una 1.4</a></td>
-<td>tu aplicación está en la 1.3 o la 1.4</td>
+<td><strong>Obligatorio.</strong> <a href="../SecurityChanges/">Mejoras de seguridad que pueden pedir cambios</a></td>
+<td>Si tu producto tiene procesos, permisos, pantallas o integraciones propias</td>
 </tr>
 <tr>
-<td>☐</td>
-<td><a href="../Net10Runtime/">.NET 10 en los servidores</a></td>
-<td>actualizas a la 10.1 o posterior</td>
+<td><strong>Obligatorio.</strong> <a href="#3-configuracion-y-despliegue">SQL Server 2017 o superior</a></td>
+<td>Si el servidor SQL es anterior a SQL Server 2017</td>
 </tr>
 <tr>
-<td>☐</td>
-<td><a href="../JQuery3/">Etiquetas <code>&lt;i/&gt;</code> y código jQuery propio</a></td>
-<td>actualizas a la 10.1 o posterior y tu producto tiene JavaScript, plantillas o HTML propios</td>
+<td><a href="#librerias-retiradas">Librerías que ya no vienen</a></td>
+<td>Si tu código usa SheetJS, pdfmake, lodash u otra de la lista</td>
 </tr>
 <tr>
-<td>☐</td>
-<td><a href="#1-integraciones-por-la-webapi">Llamadas a procesos por la WebAPI</a></td>
-<td>tienes integraciones que ejecutan procesos con <code>/webapi/exec</code></td>
+<td><a href="#configuracion-por-sql">Configuración cambiada por SQL</a></td>
+<td>Si algo tuyo escribe directamente en la base de configuración</td>
 </tr>
 <tr>
-<td>☐</td>
-<td><a href="#solo-se-sirven-las-propiedades-definidas">Columnas que lee una integración</a></td>
-<td>una integración lee columnas que no son propiedad del objeto</td>
-</tr>
-<tr>
-<td>☐</td>
 <td><a href="../../../Help/Programming/WebAPISecurity/#campos-no-permitidos">Campos ocultos o de solo lectura que escribe una integración</a></td>
-<td>actualizas a la 10.1 o posterior y una integración crea o modifica registros</td>
+<td>Si una integración crea o modifica registros</td>
 </tr>
 <tr>
-<td>☐</td>
-<td><a href="#bloqueo-de-ip-por-intentos-fallidos-de-token">Proxy inverso y bloqueo de IP</a></td>
-<td>la aplicación está detrás de un proxy o un balanceador</td>
-</tr>
-<tr>
-<td>☐</td>
-<td><a href="#seguridad-de-nodo-y-seguridad-de-pagina">Páginas propias de administración</a></td>
-<td>creaste páginas que solo debe ver un administrador</td>
-</tr>
-<tr>
-<td>☐</td>
-<td><a href="#4-pasar-un-perfil-de-flexy2022-a-skin2026">Hojas, interfaz y logo propios</a></td>
-<td>vas a pasar usuarios de flexy2022 a skin2026</td>
-</tr>
-<tr>
-<td>☐</td>
-<td><a href="#5-para-quien-desarrolla-producto">Código propio sobre calendarios, formularios o iconos</a></td>
-<td>tu producto tiene JavaScript o CSS a medida</td>
-</tr>
-<tr>
-<td>☐</td>
 <td><a href="#5-para-quien-desarrolla-producto">Procesos integrados con C# 14</a></td>
-<td>actualizas a la 10.1 o posterior y tienes procesos integrados en C#</td>
+<td>Si tienes procesos integrados en C#</td>
+</tr>
+</tbody>
+</table>
+<h2 id="version-10-0">Versión 10.0<a class="headerlink" href="#version-10-0" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Qué revisar</th>
+<th>Cuándo te afecta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#reinstalar-1x">Pasar a la versión actual reinstalando</a></td>
+<td>Si tu aplicación está en la 1.0, la 1.1 o la 1.2</td>
+</tr>
+<tr>
+<td><a href="#version-anterior">Cómo se ven los avisos en una 1.3 o una 1.4</a></td>
+<td>Si tu aplicación está en la 1.3 o la 1.4</td>
+</tr>
+<tr>
+<td><a href="#1-integraciones-por-la-webapi">Llamadas a procesos por la WebAPI</a></td>
+<td>Si tienes integraciones que ejecutan procesos con <code>/webapi/exec</code></td>
+</tr>
+<tr>
+<td><a href="#solo-se-sirven-las-propiedades-definidas">Columnas que lee una integración</a></td>
+<td>Si una integración lee columnas que no son propiedad del objeto</td>
+</tr>
+<tr>
+<td><a href="#bloqueo-de-ip-por-intentos-fallidos-de-token">Proxy inverso y bloqueo de IP</a></td>
+<td>Si la aplicación está detrás de un proxy o un balanceador</td>
+</tr>
+<tr>
+<td><a href="#seguridad-de-nodo-y-seguridad-de-pagina">Páginas propias de administración</a></td>
+<td>Si creaste páginas que solo debe ver un administrador</td>
+</tr>
+<tr>
+<td><a href="#4-pasar-un-perfil-de-flexy2022-a-skin2026">Hojas, interfaz y logo propios</a></td>
+<td>Si vas a pasar usuarios de flexy2022 a skin2026</td>
+</tr>
+<tr>
+<td><a href="#5-para-quien-desarrolla-producto">Código propio sobre calendarios, formularios o iconos</a></td>
+<td>Si tu producto tiene JavaScript o CSS a medida</td>
 </tr>
 </tbody>
 </table>
@@ -10511,7 +10729,7 @@
 <li>los valores propios de <code>conf</code>. Escríbelos en los ficheros nuevos, sin sustituirlos por los antiguos.</li>
 </ul>
 </li>
-<li><strong>Reinicia la aplicación y entra</strong> con tu usuario de siempre. Revisa la <a href="#lista-de-comprobacion">lista de comprobación</a>, tus pantallas y tus datos.</li>
+<li><strong>Reinicia la aplicación y entra</strong> con tu usuario de siempre. Revisa la <a href="#version-10-0">lista de comprobación</a>, tus pantallas y tus datos.</li>
 <li><strong>Cambia la dirección</strong> cuando todo esté bien: pasa el sitio o el nombre que usan los usuarios y las integraciones a la aplicación nueva. Después corrige <code>FrontendEndpoint</code> en el <code>conf</code> del Backend y <code>BackendEndpoint</code> en el del Frontend, si su dirección ha cambiado (<a href="../../2ConfigWizard/AppSettingsReference/">qué es cada uno</a>).</li>
 </ol>
 <p><strong>Si algo sale mal</strong>, para la aplicación nueva, restaura las copias de <strong>todas</strong> las bases de datos y arranca la antigua.</p>
@@ -10802,9 +11020,27 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#lista-de-comprobacion" class="md-nav__link">
+  <a href="#siempre" class="md-nav__link">
     <span class="md-ellipsis">
-      Lista de comprobación
+      En cualquier actualización
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#version-10-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Versión 10.1
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#version-10-0" class="md-nav__link">
+    <span class="md-ellipsis">
+      Versión 10.0
     </span>
   </a>
   
