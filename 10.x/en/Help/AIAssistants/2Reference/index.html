@@ -10416,6 +10416,10 @@
 </tr>
 </tbody>
 </table>
+<div class="admonition note">
+<p class="admonition-title">Screens inside the chat are off by default</p>
+<p>Since 10.1 <span class="fh-version-tag" title="Available from version 10.1">10.1+</span>, an assistant that supports <strong>MCP Apps</strong> can show Flexygo lists, records and dashboards inside the chat. It is off by default: the assistant answers with the same data, as text. To turn it on, an administrator sets <strong><code>MCP_Apps_Enabled</code></strong> to <code>true</code> in the control panel → <strong>Environment</strong> area → <em>Settings</em>, group <em>WebAPI</em>. No restart is needed.</p>
+</div>
 <p>In addition, the assistant receives:</p>
 <ul>
 <li><strong>Resources</strong>: the application description (<code>flexygo://application</code>), each object's schema (<code>flexygo://{objeto}/schema</code>) and any record (<code>flexygo://{objeto}/{id}</code>).</li>
