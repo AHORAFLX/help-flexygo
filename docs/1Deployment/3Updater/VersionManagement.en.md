@@ -186,7 +186,7 @@ If you cannot fix the connection now, check this before moving to 10.1:
 |---|---|
 | All | The [.NET 10 Hosting Bundle](Net10Runtime.md) on every server. If you have your own JavaScript or templates, [jQuery 3](JQuery3.md) |
 | Earlier than 10.0.0.32, including 1.x | Also, that the configuration database is on SQL Server 2017 or later ([requirements](../SystemRequirements.md)) |
-| Any earlier than 10.0 | Also, the rest of [What to check when updating](UpgradeNotes.md) |
+| Any earlier than 10.0 | Also, the rest of [what to check in each version](UpgradeNotes.md) |
 
 ---
 
@@ -238,7 +238,7 @@ On the **New** version, **Schedule update** (the calendar button next to **Updat
   <figcaption>Scheduling the update to a version</figcaption>
 </figure>
 
-From then on, a band says when it starts. **Manage** opens its state, with **Reschedule** to change the time and **Cancel schedule** to call it off. While an update is scheduled you cannot update or switch versions by hand.
+From then on, a band says when it starts. **Manage** opens its state, with **Reschedule** to change the time and **Cancel schedule** to call it off.
 
 <figure markdown="span">
   ![Band Update to the version starts in 13 hours](../../docs_assets/images/VersionManagement/schedule-banner-en.png)
@@ -246,7 +246,21 @@ From then on, a band says when it starts. **Manage** opens its state, with **Res
   <figcaption>The band of the scheduled update and its state</figcaption>
 </figure>
 
-What happens at that time, what happens if something prevents it and how administrators are told: see [Scheduling an update](UpdateFlow.md#scheduling-an-update-101).
+### What happens at the scheduled time { #at-the-scheduled-time }
+
+At the scheduled time the updater can still download packages if early preparation failed. It checks the version status, [prerequisites](#prerequisites) and locked files.
+
+- A blocking error or unresolved differences that prevent the update stop the operation before deployment. Check the history for the reason.
+- If only warnings remain or files are still locked after retries, the administrator who scheduled the update has **10 minutes** to open it in Version management and take over. If nobody intervenes, that attempt is cancelled.
+- Once the checks pass, the update runs in the background. Administrators can follow its progress, including the current phase and table during the database update.
+- Cancelling the schedule also turns off its maintenance mode.
+- There can only be **one** scheduled update. To update or switch version by hand, cancel it first from its banner.
+- When it ends, the result is kept in the operations history and administrators get a notice in the **bell** and by **mail**.
+
+!!! note "The maintenance mode follows the update"
+    Maintenance mode comes on during the update. The administrator who started it can stay signed in. Other users see a single notice. Maintenance ends when the operation finishes, even if it fails. The change can take a few seconds to appear.
+
+In a development environment, **Playground → Version info → Scheduled update** previews the banner and management dialog with sample data.
 
 ---
 

@@ -1,5 +1,8 @@
 # Adapting your code to jQuery 3 before updating to 10.1 <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>
 
+!!! danger "Required if you have your own code"
+    Check it before updating if your product or project has its own JavaScript, templates or HTML. If it has none, there is nothing to do.
+
 !!! danger "Before updating to 10.1: this breaks from day one and Migrate does NOT fix it"
     **Non-void** HTML tags written as self-closed — `<i class="x"/>`, `<span/>`, `<div class="col"/>`… — **followed by more content** in HTML that jQuery renders (code, templates, modules or help stored in the database) **look wrong as soon as you update to 10.1**: whatever comes after them ends up inside them (text inside icons, buttons that disappear, misplaced rows).
 

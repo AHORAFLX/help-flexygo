@@ -63,42 +63,9 @@ Si habías cambiado valores de la configuración que la versión nueva también 
 
 Solo los administradores ven y resuelven las diferencias. Desde la 10.1 <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span> también se resuelven en instalaciones Docker y Kestrel, donde el resto de acciones de mantenimiento siguen como estaban.
 
-## Refrescar las pantallas de los usuarios <span class="fh-version-tag" title="Disponible desde la versión 10">10.0+</span>
-
-En **Gestión de versiones**, el menú de acciones tiene **Refrescar pantallas**, que obliga a las sesiones conectadas a **recargar su pantalla**; por ejemplo, después de cambiar una configuración que deben ver ya. Eliges **Todos los usuarios** (todas las demás sesiones conectadas) o **Usuarios específicos**, buscándolos en la lista de usuarios conectados. Antes de enviarlo pide confirmación, porque quien tenga cambios sin guardar puede perderlos.
-
 ## Programar una actualización <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>
 
-Cuando la aplicación ya está en la 10.1 (el paso de la 10.0 a la 10.1 se inicia a mano), en lugar de actualizar al momento puedes dejar la actualización **programada** para una hora sin gente, por ejemplo de madrugada. En **Gestión de versiones**, en la versión a la que quieres ir, el grupo de botones de **Actualizar** tiene **Programar actualización**:
-
-1. Elige **Empieza el**, la fecha y hora de inicio, en la zona horaria que indica debajo. Tiene que ser al menos un minuto después de ahora.
-2. **Preparar la versión antes (minutos)**: cuántos minutos antes se descarga y se prepara la versión, para que la actualización tarde menos. Entre 0 y 1440 (un día).
-3. Revisa los [elementos retirados](VersionManagement.md#elementos-retirados) si aparecen, marca la casilla y pulsa **Programar**. Confirma la fecha y la versión.
-
-Se programa en instalaciones **IIS**. En Kestrel el botón está desactivado y lo explica al pasar el ratón; Docker se actualiza con sus imágenes.
-
-**Qué pasa al llegar la hora**. Si la descarga anticipada ha fallado, el actualizador puede descargar los paquetes al empezar. Comprueba el estado de la versión, los [prerrequisitos](VersionManagement.md#prerrequisitos) y los ficheros bloqueados.
-
-- Un error bloqueante o diferencias pendientes que impidan actualizar detienen la operación antes del despliegue. Consulta el motivo en el historial.
-- Si solo hay avisos o aún quedan ficheros bloqueados después de los reintentos, quien programó la actualización dispone de **10 minutos** para abrirla en Gestión de versiones y hacerse cargo. Si nadie interviene, se cancela ese intento.
-- Superadas las comprobaciones, la actualización sigue en segundo plano. Los administradores pueden ver el progreso. En la fase de base de datos se indica qué fase y qué tabla se están procesando.
-
-Mientras tanto:
-
-- Una **banda** en la página de versiones dice cuándo empieza (*La actualización a 10.1.0.4 empieza en 36 minutos*) o que se está preparando (*Preparando 10.1.0.4: la actualización empieza en 5 minutos*). Su botón **Gestionar** abre el estado de la actualización programada, con **Reprogramar** para cambiar la hora y **Cancelar programación** para anularla; al anularla se apaga también su modo mantenimiento.
-- Solo puede haber **una** actualización programada. Para actualizar o cambiar de versión a mano, cancélala antes desde su banda.
-- Al terminar, el resultado queda en el historial de operaciones y los administradores reciben un aviso en la **campana** y por **correo**.
-
-!!! note "El modo mantenimiento sigue a la actualización"
-    El mantenimiento se activa durante la actualización. Quien la inició puede seguir dentro. Los demás usuarios ven un único aviso. Al terminar, incluso si falla, la aplicación sale de ese modo. El cambio puede tardar unos segundos en verse.
-
-En el entorno de desarrollo, **Playground → Version info → Scheduled update** permite previsualizar la banda y el diálogo de gestión con datos de ejemplo.
-
-<figure markdown="span">
-  ![Diálogo Programar actualización con la fecha y los minutos de preparación](../../docs_assets/images/VersionManagement/schedule-es.png){ width="520" }
-  ![Banda La actualización a la versión empieza en 13 horas, con Gestionar](../../docs_assets/images/VersionManagement/schedule-banner-es.png)
-  <figcaption>Programar la actualización y la banda que lo recuerda. Ver también <a href="../VersionManagement/">Gestión de versiones</a></figcaption>
-</figure>
+Desde la 10.1, en IIS, el actualizador puede ejecutar la actualización a una hora elegida y dejar la versión descargada antes. Cómo se programa, qué pasa al llegar la hora y cómo se avisa: [Programar una actualización](VersionManagement.md#programar).
 
 ## El actualizador se actualiza solo <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>
 

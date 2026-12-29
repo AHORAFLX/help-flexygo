@@ -6,6 +6,9 @@
 
     Also update products built with Flexygo by running `flexygo-product update` to move the whole solution to .NET 10. Builds stop if they detect packages with critical or high vulnerabilities.
 
+!!! danger "Required"
+    Without .NET 10 on the IIS server, the application does not start after updating to 10.1.
+
 From version **10.1** on, Flexygo runs on **.NET 10**. Version 10.0 ran on .NET 9. Before you update an application from 10.0 to 10.1 or later, install the **.NET 10 Hosting Bundle** on every IIS server that runs its frontend or backend. Without it the new version does not start: IIS answers with **HTTP Error 500.31** (*Failed to load ASP.NET Core runtime*).
 
 ## If you develop a product { #sdk-10 }

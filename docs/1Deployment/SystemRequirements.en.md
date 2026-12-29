@@ -36,6 +36,9 @@ Go to **Control Panel → Programs → Turn Windows features on or off** and mak
 !!! warning "With a reverse proxy in front"
     If there is a reverse proxy in front of IIS (Apache, nginx, another IIS with ARR, a FortiWeb or another WAF), it **must let WebSockets through and must not be case-sensitive on the application path**. Otherwise WebSockets fail from outside even though they work inside the server, and the path written with different letter case returns 404. See [WebSockets and path case behind a reverse proxy](6ReverseProxy/WebSocketsAndPathCase.md).
 
+!!! warning "With a reverse proxy in front"
+    If there is a reverse proxy in front of IIS (Apache, nginx, another IIS with ARR, a FortiWeb or another WAF), it **must let WebSockets through and must not be case-sensitive on the application path**. Otherwise WebSockets fail from outside even though they work inside the server, and the path written with different letter case returns 404. See [WebSockets and path case behind a reverse proxy](6ReverseProxy/WebSocketsAndPathCase.md).
+
 ---
 
 ## :material-database: SQL Server

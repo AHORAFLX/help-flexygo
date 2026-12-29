@@ -1,4 +1,4 @@
-# OAuth with Microsoft for system mail <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>
+# Email with Microsoft 365 (OAuth) <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>
 
 !!! info "New in version 10.1"
 

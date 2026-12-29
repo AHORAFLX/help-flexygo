@@ -1,4 +1,4 @@
-# Guía de actualización en contenedores (modo mantenimiento)
+# Actualizar en Docker (modo mantenimiento)
 
 ## 1) Prerrequisitos
 

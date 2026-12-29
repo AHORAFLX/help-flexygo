@@ -1,6 +1,9 @@
 # Security improvements: what to adapt when moving to 10.1 <span class="fh-version-tag" title="Available from version 10.1">10.1+</span>
 
-These security changes may require you to adapt your product or project. Only what you use affects you: look in each table for what you will notice and what to do.
+!!! warning "You must check it"
+    These changes may require you to adapt your product or project. Only what you use affects you.
+
+Look in each table for what you will notice and what to do.
 
 The **Since** column says which version each change arrived in. If your application is already on that version or a later one, you already have it. If you come from a version earlier than 10.0, see also [what to keep in mind when updating](UpgradeNotes.md).
 

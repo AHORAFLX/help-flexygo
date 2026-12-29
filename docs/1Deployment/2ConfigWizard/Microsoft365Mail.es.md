@@ -1,4 +1,4 @@
-# OAuth con Microsoft para el correo del sistema <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>
+# Correo con Microsoft 365 (OAuth) <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>
 
 !!! info "Novedad en la versión 10.1"
 

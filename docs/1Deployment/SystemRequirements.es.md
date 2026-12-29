@@ -36,6 +36,9 @@ Ve a **Panel de control → Programas → Activar o desactivar las característi
 !!! warning "Con un proxy inverso delante"
     Si hay un proxy inverso delante del IIS (Apache, nginx, otro IIS con ARR, un FortiWeb u otro WAF), **debe dejar pasar WebSockets y no distinguir mayúsculas en la ruta** de la aplicación. Si no, los WebSockets fallan desde fuera aunque funcionen dentro del servidor, y la ruta escrita con otras mayúsculas da 404. Ver [WebSockets y mayúsculas en la ruta tras un proxy inverso](6ReverseProxy/WebSocketsAndPathCase.md).
 
+!!! warning "Con un proxy inverso delante"
+    Si hay un proxy inverso delante del IIS (Apache, nginx, otro IIS con ARR, un FortiWeb u otro WAF), **debe dejar pasar WebSockets y no distinguir mayúsculas en la ruta** de la aplicación. Si no, los WebSockets fallan desde fuera aunque funcionen dentro del servidor, y la ruta escrita con otras mayúsculas da 404. Ver [WebSockets y mayúsculas en la ruta tras un proxy inverso](6ReverseProxy/WebSocketsAndPathCase.md).
+
 ---
 
 ## :material-database: SQL Server

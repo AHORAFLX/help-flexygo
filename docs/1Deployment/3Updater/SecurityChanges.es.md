@@ -1,8 +1,11 @@
 # Mejoras de seguridad: qué adaptar al pasar a la 10.1 <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>
 
-Estos cambios de seguridad pueden obligarte a adaptar tu producto o tu proyecto. Solo te afecta lo que uses: busca en cada tabla lo que notarás y qué hacer.
+!!! warning "Obligatorio revisarlo"
+    Estos cambios pueden obligarte a adaptar tu producto o tu proyecto. Solo te afecta lo que uses.
 
-La columna **Desde** dice en qué versión entró cada cambio. Si tu aplicación ya está en esa versión o en una posterior, ya lo tienes. Si vienes de una versión anterior a la 10.0, mira también [qué tener en cuenta al actualizar](UpgradeNotes.md).
+Busca en cada tabla lo que notarás y qué hacer.
+
+La columna **Desde** dice en qué versión entró cada cambio. Si tu aplicación ya está en esa versión o en una posterior, ya lo tienes. Si vienes de una versión anterior a la 10.0, mira también [qué revisar en cada versión](UpgradeNotes.md).
 
 Pruébalo antes en un entorno de pruebas y **con un usuario normal**: a un administrador casi nunca se le aplican los permisos y ve más detalle en los errores.
 
