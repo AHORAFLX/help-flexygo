@@ -49,14 +49,6 @@ Un nuevo panel reúne el estado, las métricas y los ajustes de la aplicación p
 
 [Más información: salud y recursos](../../Help/Administration/HealthPanel.md)
 
-### Actualizaciones programadas
-
-Programa, modifica o cancela actualizaciones para que se ejecuten en segundo plano a la hora que elijas. Flexygo prepara la versión con antelación y activa el modo de mantenimiento al empezar; al terminar, lo desactiva. Recibirás avisos cuando finalice o si algún problema impide completar la actualización.
-
-![Actualizaciones programadas](../../docs_assets/images/Versions/Version10_1/scheduled-updates.png)
-
-[Más información: gestión de versiones](../../1Deployment/3Updater/VersionManagement.md)
-
 ### Autenticación en dos pasos
 
 Protege el inicio de sesión con una app de autenticación y un segundo código. Actívala desde el menú de tu perfil con un código QR y guarda los diez códigos de recuperación; si alguien los necesita, los administradores pueden restablecer la configuración desde la ficha del usuario.
@@ -80,6 +72,14 @@ Pulsa Ctrl+K para abrir favoritos y páginas recientes, y usa las flechas y Ente
 ![Atajos de teclado](../../docs_assets/images/Versions/Version10_1/search-shortcuts.png)
 
 [Más información: atajos de teclado](../../Help/Information/KeyboardShortcuts.md)
+
+### Actualizaciones programadas
+
+Programa, modifica o cancela actualizaciones para que se ejecuten en segundo plano a la hora que elijas. Flexygo prepara la versión con antelación y activa el modo de mantenimiento al empezar; al terminar, lo desactiva. Recibirás avisos cuando finalice o si algún problema impide completar la actualización.
+
+![Actualizaciones programadas](../../docs_assets/images/Versions/Version10_1/scheduled-updates.png)
+
+[Más información: gestión de versiones](../../1Deployment/3Updater/VersionManagement.md)
 
 ## Otras novedades
 

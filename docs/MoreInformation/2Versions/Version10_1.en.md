@@ -49,14 +49,6 @@ A new panel brings together the application's status, metrics and settings to he
 
 [More information: health and resources](../../Help/Administration/HealthPanel.md)
 
-### Scheduled updates
-
-Schedule, change or cancel updates to run in the background at a time you choose. Flexygo prepares the version in advance and enables maintenance mode when the update starts; it turns it off when the update finishes. You’ll be notified when it’s done or if a problem prevents completion.
-
-![Scheduled updates](../../docs_assets/images/Versions/Version10_1/scheduled-updates.png)
-
-[More information: version management](../../1Deployment/3Updater/VersionManagement.md)
-
 ### Two-factor authentication
 
 Protect sign-in with an authenticator app and a second code. Enable it from your profile menu using a QR code and save the ten recovery codes; administrators can reset the settings from the user record if needed.
@@ -80,6 +72,14 @@ Press Ctrl+K to open favourites and recent pages, then use the arrow keys and En
 ![Keyboard shortcuts](../../docs_assets/images/Versions/Version10_1/search-shortcuts.png)
 
 [More information: keyboard shortcuts](../../Help/Information/KeyboardShortcuts.md)
+
+### Scheduled updates
+
+Schedule, change or cancel updates to run in the background at a time you choose. Flexygo prepares the version in advance and enables maintenance mode when the update starts; it turns it off when the update finishes. You’ll be notified when it’s done or if a problem prevents completion.
+
+![Scheduled updates](../../docs_assets/images/Versions/Version10_1/scheduled-updates.png)
+
+[More information: version management](../../1Deployment/3Updater/VersionManagement.md)
 
 ## Other new features
 
