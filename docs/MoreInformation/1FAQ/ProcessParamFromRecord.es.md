@@ -50,14 +50,14 @@ Aparece el error de arriba: el valor por defecto es un campo del registro y no h
 
 ### 2. Se lanza sobre el registro, pero se manda otro valor del campo
 
-El valor que mandas no se usa. **Desde la 10.1** el proceso no se ejecuta y un mensaje lo dice; en la 10.0 se ejecuta con el valor **actual** del registro, sin ningún aviso. Pasa, por ejemplo, con un cambio de estado: el parámetro `StatusId` está bloqueado con valor por defecto `{{StatusId}}`, y el código manda el estado nuevo.
+El valor que mandas no se usa. **Desde la 10.1** <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span> el proceso no se ejecuta y un mensaje lo dice; en la 10.0 se ejecuta con el valor **actual** del registro, sin ningún aviso. Pasa, por ejemplo, con un cambio de estado: el parámetro `StatusId` está bloqueado con valor por defecto `{{StatusId}}`, y el código manda el estado nuevo.
 
 - Si el parámetro trae un **valor nuevo**, su valor por defecto no puede ser el campo del registro. Déjalo **sin valor por defecto**, o usa un nombre que solo dé la página (`{{NewStatusId}}`) y pásalo con ese nombre en los valores por defecto.
 - Si necesitas las dos cosas, el valor actual y el nuevo, usa **dos parámetros**: uno con `{{StatusId}}` y otro para el nuevo.
 
 ### 3. Se actúa en nombre de otro usuario o empleado
 
-El usuario que mandas no se usa. **Desde la 10.1** el proceso no se ejecuta y un mensaje lo dice; en la 10.0 se ejecuta con el usuario **conectado**, sin ningún aviso. Pasa cuando el parámetro tiene `{{currentReference}}` como valor por defecto y el código manda otro, por ejemplo:
+El usuario que mandas no se usa. **Desde la 10.1** <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span> el proceso no se ejecuta y un mensaje lo dice; en la 10.0 se ejecuta con el usuario **conectado**, sin ningún aviso. Pasa cuando el parámetro tiene `{{currentReference}}` como valor por defecto y el código manda otro, por ejemplo:
 
 - un terminal de fichaje donde cada empleado teclea su código;
 - un responsable que hace algo sobre la ficha de otro empleado.
@@ -69,21 +69,21 @@ Cómo adaptarlo:
 
 ### 4. Un valor fijo bloqueado que el llamador quiere cambiar
 
-En un parámetro **bloqueado** con un valor fijo, por ejemplo `2`, no se usa otro valor que mandes. **Desde la 10.1** el proceso no se ejecuta y un mensaje lo dice; en la 10.0 se ejecuta con el valor **fijo**, sin ningún aviso.
+En un parámetro **bloqueado** con un valor fijo, por ejemplo `2`, no se usa otro valor que mandes. **Desde la 10.1** <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span> el proceso no se ejecuta y un mensaje lo dice; en la 10.0 se ejecuta con el valor **fijo**, sin ningún aviso.
 
 - Si el llamador tiene que poder cambiarlo, **quita el bloqueo**. Un valor fijo en un parámetro oculto y no bloqueado acepta el que llega.
 - Si tiene que verse en el formulario sin poder editarlo y aun así venir de fuera, usa un nombre que solo dé la página (`{{EstadoInicial}}`) en lugar del valor fijo.
 
 ### 5. `JSforParams` o `LoadProcessName` cambian un parámetro oculto o bloqueado
 
-Si cambian el valor de un parámetro cuyo valor decide el servidor, el valor cambiado no se usa. **Desde la 10.1** el proceso no se ejecuta y un mensaje lo dice; en la 10.0 se ejecuta con el valor del **servidor**, sin ningún aviso.
+Si cambian el valor de un parámetro cuyo valor decide el servidor, el valor cambiado no se usa. **Desde la 10.1** <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span> el proceso no se ejecuta y un mensaje lo dice; en la 10.0 se ejecuta con el valor del **servidor**, sin ningún aviso.
 
 - Aplica la misma regla: el parámetro que calcula el script no debe llevar de valor por defecto un campo del registro ni un dato del usuario. Déjalo sin valor por defecto o con un nombre que solo dé la página.
 - O haz ese cálculo **dentro del proceso**, que es donde el valor no se puede manipular.
 
 ### 6. El campo del registro está vacío y la página manda un valor
 
-Si el campo del registro está vacío, el valor por defecto que manda la página con el mismo nombre no se usa. **Desde la 10.1** el proceso no se ejecuta y un mensaje lo dice; en la 10.0 se ejecuta con el parámetro **vacío**, sin ningún aviso.
+Si el campo del registro está vacío, el valor por defecto que manda la página con el mismo nombre no se usa. **Desde la 10.1** <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span> el proceso no se ejecuta y un mensaje lo dice; en la 10.0 se ejecuta con el parámetro **vacío**, sin ningún aviso.
 
 - Usa para el valor de la página un nombre que no sea campo del registro (`{{RequestIdFromPage}}`), o calcula el valor dentro del proceso.
 

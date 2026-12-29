@@ -4,7 +4,7 @@ Desde **Configuración de la aplicación**, los administradores pueden consultar
 
 **Conexiones de base de datos** <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>
 
-La pantalla solo ofrece los ajustes admitidos. Desde la 10.1, ni esta pantalla ni su servicio muestran o aceptan conexiones de base de datos. Para comprobar si una base responde, abre [Salud y recursos](HealthPanel.md). Las contraseñas de correo se muestran únicamente como configuradas o sin configurar.
+La pantalla solo ofrece los ajustes admitidos. Desde la 10.1 <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>, ni esta pantalla ni su servicio muestran o aceptan conexiones de base de datos. Para comprobar si una base responde, abre [Salud y recursos](HealthPanel.md). Las contraseñas de correo se muestran únicamente como configuradas o sin configurar.
 
 <figure markdown="span">
   ![Pestaña Backend con Red, Trazas, Correo y Tareas programadas](../../docs_assets/images/AppSettings/backend-es.png)
@@ -16,7 +16,7 @@ La pantalla solo ofrece los ajustes admitidos. Desde la 10.1, ni esta pantalla n
 ## 1. Dónde está y quién la ve
 
 - En el **panel de control**, área **Entorno** → **Configuración de la aplicación**. En la skin flexy2022: *Admin Work Area > Environment > Application configuration*.
-- Desde la versión 10.1, también en el [panel de la aplicación](HealthPanel.md) (**Salud y recursos**), pestaña **Configuración**. Es la misma pantalla.
+- Desde la versión 10.1 <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>, también en el [panel de la aplicación](HealthPanel.md) (**Salud y recursos**), pestaña **Configuración**. Es la misma pantalla.
 
 <figure markdown="span">
   ![El área Entorno del panel de control, con la herramienta Configuración de la aplicación](../../docs_assets/images/AppSettings/environment-es.png)

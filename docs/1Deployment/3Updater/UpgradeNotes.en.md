@@ -207,7 +207,7 @@ Check that the email account is configured if you want to receive the alarms.
 
 **Do not change the configuration by writing directly to its database.** Pages, modules, processes, objects and settings are changed from the Flexygo screens.
 
-From 10.1 on, Flexygo keeps that configuration in the server's memory to answer faster. A change made with SQL, by hand or from a process of your own, stays in the database but **is not seen in the application**, not even when the page is reloaded with F5.
+From 10.1 <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> on, Flexygo keeps that configuration in the server's memory to answer faster. A change made with SQL, by hand or from a process of your own, stays in the database but **is not seen in the application**, not even when the page is reloaded with F5.
 
 If somebody has done it anyway, an administrator has to reload the server's cache:
 

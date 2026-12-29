@@ -4,7 +4,7 @@ Administrators can use **Application configuration** to view and change network,
 
 **Database connections** <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>
 
-Only supported settings appear here. As of 10.1, neither this screen nor its service displays or accepts database connections. To see whether a database responds, open [Health and resources](HealthPanel.md). Mail passwords appear only as configured or unconfigured.
+Only supported settings appear here. As of 10.1 <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>, neither this screen nor its service displays or accepts database connections. To see whether a database responds, open [Health and resources](HealthPanel.md). Mail passwords appear only as configured or unconfigured.
 
 The other examples on this page show the application in Spanish.
 
@@ -18,7 +18,7 @@ The other examples on this page show the application in Spanish.
 ## 1. Where it is and who sees it
 
 - In the **control panel**, area **Environment** → **Application configuration**. In the flexy2022 skin: *Admin Work Area > Environment > Application configuration*.
-- Since version 10.1, also in the [application panel](HealthPanel.md) (**Health and resources**), tab **Configuration**. It is the same screen.
+- Since version 10.1 <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>, also in the [application panel](HealthPanel.md) (**Health and resources**), tab **Configuration**. It is the same screen.
 
 <figure markdown="span">
   ![The Environment area of the control panel, with the Application configuration tool](../../docs_assets/images/AppSettings/environment-en.png)

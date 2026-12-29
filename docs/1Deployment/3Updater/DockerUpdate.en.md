@@ -146,7 +146,7 @@ With `ASPNETCORE_ENVIRONMENT=Production` the containers keep the passwords and k
 
 If a step fails, **everything is rolled back**: the databases are as they were and Flexygo is still on the previous version. The screen says which step failed, and the detail is in **Show log**, in **View error details** and in the server log. Once it is fixed, start the update again from the maintenance page.
 
-### The versions page in Docker
+### The versions page in Docker <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>
 
 In Docker, the versions page **explains how to update with the images** and no longer offers update, switch or delete, which make no sense in a container. The release notes of each version and the resolution of the customized differences keep working.
 

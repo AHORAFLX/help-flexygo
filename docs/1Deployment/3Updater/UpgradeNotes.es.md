@@ -207,7 +207,7 @@ Revisa que la cuenta de correo esté configurada si quieres recibir las alarmas.
 
 **No cambies la configuración escribiendo directamente en su base de datos.** Páginas, módulos, procesos, objetos y ajustes se cambian desde las pantallas de Flexygo.
 
-Desde la 10.1, Flexygo guarda esa configuración en la memoria del servidor para responder más rápido. Un cambio hecho por SQL, a mano o desde un proceso propio, queda en la base de datos pero **no se ve en la aplicación**, ni siquiera al recargar la página con F5.
+Desde la 10.1 <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>, Flexygo guarda esa configuración en la memoria del servidor para responder más rápido. Un cambio hecho por SQL, a mano o desde un proceso propio, queda en la base de datos pero **no se ve en la aplicación**, ni siquiera al recargar la página con F5.
 
 Si aun así alguien lo ha hecho, un administrador tiene que recargar la caché del servidor:
 

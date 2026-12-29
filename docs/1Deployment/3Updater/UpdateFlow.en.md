@@ -61,7 +61,7 @@ If you had changed configuration values that the new version also changes, the u
 - You choose **Keep custom** (your value), **Use new version** (the new version's) or a **Manual value**, which you can start from the previous value, yours or the new one. **All: custom** and **All: new version** decide for all of them at once.
 - **Apply resolutions** saves what you decided; **Discard changes** leaves it as it was.
 
-Only administrators see and resolve the differences. Since 10.1 they can also be resolved in Docker and Kestrel installations, where the other maintenance actions stay as they were.
+Only administrators see and resolve the differences. Since 10.1 <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> they can also be resolved in Docker and Kestrel installations, where the other maintenance actions stay as they were.
 
 ## Refreshing the users' screens <span class="fh-version-tag" title="Available since version 10">10.0+</span>
 

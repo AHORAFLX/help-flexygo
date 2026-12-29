@@ -23,7 +23,7 @@ Or you can add directly the flx-map web component.
 
 ## Open map without a Google key <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>
 
-Since 10.1 map modules also work **without a Google key**: they use an open map (MapLibre with OpenFreeMap tiles), with no cost and no key. The **`MapProvider`** setting decides which map is used:
+Since 10.1 <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> map modules also work **without a Google key**: they use an open map (MapLibre with OpenFreeMap tiles), with no cost and no key. The **`MapProvider`** setting decides which map is used:
 
 | Value | What it does |
 |---|---|

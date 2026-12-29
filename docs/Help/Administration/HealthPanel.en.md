@@ -35,7 +35,7 @@ The **How the panel works** button, on the **Overview** tab, opens the panel's h
 3. In **Investigate**, review blocking and slow queries for the same period. If you create a suggested index, compare performance before and after. You can undo it from the list of indexes created by the panel.
 4. For sizing, open **Resource calculator** and enter the concurrent user count and SQL Server location. Copy the result to share with the server administrator.
 
-## 2. The tabs
+## 2. The tabs <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>
 
 | Tab | What it holds |
 |---|---|
@@ -90,7 +90,7 @@ In **skin2026** the panel only flags what needs looking at —alarms and warning
 
 ---
 
-## 4. Recommendations: what they do before you run them { #recommendations }
+## 4. Recommendations: what they do before you run them <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> { #recommendations }
 
 In skin2026, **Health** recommends what the installation is missing: backups, Query Store, SQL Server memory and index and statistics maintenance. Each recommendation first checks that what it proposes does not exist yet (SQL Server Agent jobs, maintenance plans, the server's backup history) and says what it is based on.
 
@@ -109,7 +109,7 @@ On the **Express** edition, which has no SQL Server Agent, the job recommendatio
 
 ---
 
-## 5. Metrics { #metrics }
+## 5. Metrics <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> { #metrics }
 
 What the Backend spends its time on, measured by itself: requests, median and 95th percentile of the response time, time in SQL, process runs, where the time goes and what is slower than the week before. You choose the period: the last hour, 24 hours, 7 days or 30 days.
 
@@ -122,7 +122,7 @@ One row per minute is kept for 2 days and one per hour for 35 days. Only the Bac
 
 ---
 
-## 6. Investigate { #investigate }
+## 6. Investigate <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> { #investigate }
 
 To find out why something is slow or keeps waiting. You choose the period: the last hour, 24 hours or 7 days.
 
@@ -148,7 +148,7 @@ Every index created here appears under **Created from this panel** with how its 
 
 ---
 
-## 7. Live users { #live-users }
+## 7. Live users <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> { #live-users }
 
 The people online now, **one row per person** and not per tab: their role, the page they have open, since when, the last page they opened and from which device. Click a person to see the pages they opened today.
 
@@ -161,9 +161,9 @@ A person is **idle** when they have not opened any page in 15 minutes. Only page
 
 ---
 
-## 8. Configuration { #configuration }
+## 8. Configuration <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> { #configuration }
 
-Select **Backend** or **Frontend**, then **Edit** on the card you want to change. Network, logging, mail and job settings depend on the selected process. From 10.1, configuration excludes database connections. You can check their availability in **Health**.
+Select **Backend** or **Frontend**, then **Edit** on the card you want to change. Network, logging, mail and job settings depend on the selected process. From 10.1 <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>, configuration excludes database connections. You can check their availability in **Health**.
 
 On the backend, **Check now** repeats the tests. If **Check** appears when editing, test the value before saving. Changes awaiting a restart are marked. Use **Restart now** on IIS. For Docker or a service, restart the process from its environment.
 
@@ -176,7 +176,7 @@ It is the same screen the control panel opens; what each block shows and how to 
 
 ---
 
-## 9. Resource calculator { #calculator }
+## 9. Resource calculator <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> { #calculator }
 
 At the top, **Servers for a deployment** says which servers the deployment you describe needs, which may not be the current one. Answer three questions; everything else has a sensible default:
 

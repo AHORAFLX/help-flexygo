@@ -23,7 +23,7 @@ O puedes agregar directamente el componente web flx-map.
 
 ## Mapa abierto sin clave de Google <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>
 
-Desde la 10.1 los módulos de mapa funcionan también **sin clave de Google**: usan un mapa abierto (MapLibre con los mapas de OpenFreeMap), sin coste y sin clave. Qué mapa se usa lo decide el ajuste **`MapProvider`**:
+Desde la 10.1 <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span> los módulos de mapa funcionan también **sin clave de Google**: usan un mapa abierto (MapLibre con los mapas de OpenFreeMap), sin coste y sin clave. Qué mapa se usa lo decide el ajuste **`MapProvider`**:
 
 | Valor | Qué hace |
 |---|---|

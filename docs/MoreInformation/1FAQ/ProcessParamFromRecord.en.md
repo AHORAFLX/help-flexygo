@@ -50,14 +50,14 @@ The error above appears: the default value is a field of the record and there is
 
 ### 2. It runs on the record, but sends another value for the field
 
-The value you send is not used. **From 10.1** the process is not run and a message says so; in 10.0 it runs with the record's **current** value, with no warning. This happens with a status change, for example: the `StatusId` parameter is locked with default value `{{StatusId}}`, and the code sends the new status.
+The value you send is not used. **From 10.1** <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> the process is not run and a message says so; in 10.0 it runs with the record's **current** value, with no warning. This happens with a status change, for example: the `StatusId` parameter is locked with default value `{{StatusId}}`, and the code sends the new status.
 
 - If the parameter carries a **new value**, its default value cannot be the record's field. Leave it **without a default value**, or use a name that only the page gives (`{{NewStatusId}}`) and pass it under that name in the defaults.
 - If you need both, the current value and the new one, use **two parameters**: one with `{{StatusId}}` and another for the new one.
 
 ### 3. It acts on behalf of another user or employee
 
-The user you send is not used. **From 10.1** the process is not run and a message says so; in 10.0 it runs with the **signed-in** user, with no warning. This happens when the parameter's default value is `{{currentReference}}` and the code sends another, for example:
+The user you send is not used. **From 10.1** <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> the process is not run and a message says so; in 10.0 it runs with the **signed-in** user, with no warning. This happens when the parameter's default value is `{{currentReference}}` and the code sends another, for example:
 
 - a clock-in terminal where each employee types their code;
 - a manager doing something on another employee's record.
@@ -69,21 +69,21 @@ How to adapt it:
 
 ### 4. A locked fixed value the caller wants to change
 
-In a **locked** parameter with a fixed value, for example `2`, any other value you send is not used. **From 10.1** the process is not run and a message says so; in 10.0 it runs with the **fixed** value, with no warning.
+In a **locked** parameter with a fixed value, for example `2`, any other value you send is not used. **From 10.1** <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> the process is not run and a message says so; in 10.0 it runs with the **fixed** value, with no warning.
 
 - If the caller must be able to change it, **unlock it**. A fixed value in a hidden, unlocked parameter accepts the value sent.
 - If it must show in the form without being editable and still come from outside, use a name that only the page gives (`{{InitialStatus}}`) instead of the fixed value.
 
 ### 5. `JSforParams` or `LoadProcessName` change a hidden or locked parameter
 
-If they change the value of a parameter whose value the server decides, the changed value is not used. **From 10.1** the process is not run and a message says so; in 10.0 it runs with the **server's** value, with no warning.
+If they change the value of a parameter whose value the server decides, the changed value is not used. **From 10.1** <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> the process is not run and a message says so; in 10.0 it runs with the **server's** value, with no warning.
 
 - The same rule applies: the parameter the script calculates must not have a record field or user data as its default value. Leave it without a default value or with a name that only the page gives.
 - Or do that calculation **inside the process**, where the value cannot be tampered with.
 
 ### 6. The record field is empty and the page sends a value
 
-If the record's field is empty, the default value the page sends with the same name is not used. **From 10.1** the process is not run and a message says so; in 10.0 it runs with the parameter **empty**, with no warning.
+If the record's field is empty, the default value the page sends with the same name is not used. **From 10.1** <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> the process is not run and a message says so; in 10.0 it runs with the parameter **empty**, with no warning.
 
 - Use a name for the page value that is not a record field (`{{RequestIdFromPage}}`), or calculate the value inside the process.
 

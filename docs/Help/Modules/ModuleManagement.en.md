@@ -8,7 +8,7 @@ In skin 2026, with **development mode** on, modules are arranged directly on the
 
 1. Open the page and press **Ctrl Shift M**, or open **Quick access** (the pill at the bottom right, **Ctrl Space**) and, under **Page**, choose **Place modules**.
 2. The **Placing modules** bar appears at the top, with the page name, its zones and how many changes you have made. The zones are visible all the time, with a quiet outline. A module **is taken from any point**, whole, and while you drag it a **line** shows where it will land; the picked module is marked as in the tour builder and named by its **module id**. The **Modules** panel lets you search the existing modules, add them or **Create a new module**.
-3. A **right click** on a module opens its actions: **Configure module**, **Security**, **Events**, **Relation filter** and **Remove from this page**. Since 10.1 there are no three dots on each module.
+3. A **right click** on a module opens its actions: **Configure module**, **Security**, **Events**, **Relation filter** and **Remove from this page**. Since 10.1 <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> there are no three dots on each module.
 4. The bar shows the **layout in use**; clicking it opens the others to choose another one. **Free layout** is a switch: on, each module gets its own place and size on a 12-column grid; off, the page goes back to the layout it had before, with its zones.
 5. **Save** writes the changes; **Discard** undoes them. The bar warns about what is worth knowing before saving: modules without a zone in the new layout move to the first one, a system page (origin 0) cannot be saved while working with another origin, and saving a generic page creates a new page.
 

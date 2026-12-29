@@ -146,7 +146,7 @@ Con `ASPNETCORE_ENVIRONMENT=Production` los contenedores guardan cifradas las co
 
 Si un paso falla, **se deshace todo**: las bases quedan como estaban y Flexygo sigue en la versión anterior. La pantalla dice qué paso falló, y el detalle está en **Mostrar log**, en los detalles del error y en el log del servidor. Cuando lo corrijas, vuelve a lanzar la actualización desde la página de mantenimiento.
 
-### La página de versiones en Docker
+### La página de versiones en Docker <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>
 
 En Docker, la página de versiones **explica cómo actualizar con las imágenes** y ya no ofrece actualizar, cambiar de versión ni borrar, que en un contenedor no tienen sentido. Las notas de cada versión y la resolución de las diferencias personalizadas siguen funcionando.
 

@@ -35,7 +35,7 @@ El botón **Cómo funciona el panel**, en la pestaña **Resumen**, abre la ayuda
 3. En **Investigar**, revisa bloqueos y consultas lentas del mismo periodo. Si creas un índice sugerido, compara el antes y el después. Desde la lista de índices creados por el panel puedes deshacerlo.
 4. Si necesitas dimensionar el servidor, abre la **calculadora de recursos** e indica los usuarios simultáneos y la ubicación de SQL Server. Copia el resultado para compartirlo con quien administra el servidor.
 
-## 2. Las pestañas
+## 2. Las pestañas <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>
 
 | Pestaña | Qué tiene |
 |---|---|
@@ -90,7 +90,7 @@ En **skin2026** el panel solo marca lo que hay que mirar —alarmas y avisos—:
 
 ---
 
-## 4. Recomendaciones: qué hacen antes de ejecutarlas { #recomendaciones }
+## 4. Recomendaciones: qué hacen antes de ejecutarlas <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span> { #recomendaciones }
 
 En skin2026, **Salud** recomienda lo que le falta a la instalación: copias de seguridad, Query Store, la memoria de SQL Server y el mantenimiento de índices y estadísticas. Cada recomendación comprueba antes que lo que propone no existe ya (tareas de SQL Server Agent, planes de mantenimiento, el historial de copias del servidor) y dice en qué se basa.
 
@@ -109,7 +109,7 @@ Si la edición es **Express**, que no tiene SQL Server Agent, las recomendacione
 
 ---
 
-## 5. Métricas { #metricas }
+## 5. Métricas <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span> { #metricas }
 
 En qué gasta el tiempo el Backend, medido por él mismo: peticiones, mediana y percentil 95 del tiempo de respuesta, tiempo en SQL, ejecuciones de procesos, en qué se va el tiempo y qué va más lento que la semana anterior. Se elige el periodo: la última hora, 24 horas, 7 días o 30 días.
 
@@ -122,7 +122,7 @@ Se guarda una fila por minuto durante 2 días y una por hora durante 35 días. S
 
 ---
 
-## 6. Investigar { #investigar }
+## 6. Investigar <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span> { #investigar }
 
 Para buscar por qué algo va lento o se queda esperando. Se elige el periodo: la última hora, 24 horas o 7 días.
 
@@ -148,7 +148,7 @@ Cada índice creado desde aquí sale en **Creados desde este panel** con cómo i
 
 ---
 
-## 7. Usuarios en directo { #usuarios }
+## 7. Usuarios en directo <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span> { #usuarios }
 
 Las personas conectadas ahora, **una fila por persona** y no por pestaña: su rol, la página que tienen abierta, desde cuándo, la última página que abrieron y desde qué dispositivo. Al pulsar una persona salen las páginas que ha abierto hoy.
 
@@ -161,9 +161,9 @@ Una persona está **inactiva** cuando no ha abierto ninguna página en 15 minuto
 
 ---
 
-## 8. Configuración { #configuracion }
+## 8. Configuración <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span> { #configuracion }
 
-Elige **Backend** o **Frontend**. Pulsa **Editar** en la tarjeta que quieras cambiar. Los ajustes de red, registro, correo y tareas dependen del proceso elegido. Desde la 10.1, la configuración excluye las conexiones de base de datos. Puedes comprobar su disponibilidad en **Salud**.
+Elige **Backend** o **Frontend**. Pulsa **Editar** en la tarjeta que quieras cambiar. Los ajustes de red, registro, correo y tareas dependen del proceso elegido. Desde la 10.1 <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>, la configuración excluye las conexiones de base de datos. Puedes comprobar su disponibilidad en **Salud**.
 
 En el backend, **Comprobar ahora** repite las pruebas. Si aparece **Comprobar** al editar, prueba el valor antes de guardarlo. Los cambios que esperan al siguiente inicio quedan marcados. En IIS puedes usar **Reiniciar ahora**. En Docker o en un servicio, reinicia el proceso desde su entorno.
 
@@ -176,7 +176,7 @@ Es la misma pantalla que se abre desde el panel de control; qué enseña cada bl
 
 ---
 
-## 9. Calculadora de recursos { #calculadora }
+## 9. Calculadora de recursos <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span> { #calculadora }
 
 Arriba, **Servidores para un despliegue** dice qué servidores hacen falta para el despliegue que describas, que puede no ser el de ahora. Responde tres preguntas; todo lo demás tiene un valor razonable:
 

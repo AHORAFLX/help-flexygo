@@ -61,7 +61,7 @@ Si habías cambiado valores de la configuración que la versión nueva también 
 - Eliges **Mantener personalizado** (tu valor), **Usar nueva versión** (el de la versión nueva) o un **Valor manual**, que puedes empezar desde el valor anterior, el tuyo o el nuevo. **Todo: personalizado** y **Todo: nueva versión** lo deciden para todas a la vez.
 - **Aplicar resoluciones** guarda lo decidido; **Descartar cambios** lo deja como estaba.
 
-Solo los administradores ven y resuelven las diferencias. Desde la 10.1 también se resuelven en instalaciones Docker y Kestrel, donde el resto de acciones de mantenimiento siguen como estaban.
+Solo los administradores ven y resuelven las diferencias. Desde la 10.1 <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span> también se resuelven en instalaciones Docker y Kestrel, donde el resto de acciones de mantenimiento siguen como estaban.
 
 ## Refrescar las pantallas de los usuarios <span class="fh-version-tag" title="Disponible desde la versión 10">10.0+</span>
 
