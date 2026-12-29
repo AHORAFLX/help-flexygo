@@ -41,6 +41,9 @@ Todo pasa por la seguridad del usuario que se conectó: sus roles, los objetos y
 | «Marca la factura 3 como pagada» | Ejecuta el proceso del objeto con sus parámetros; si falta alguno, lo pide. | `flexygo_exec` |
 | «Cambia el teléfono del cliente 5» / «Crea una entrega para el pedido 10» | Modifica o crea registros, solo en los objetos que la web API expone para editar o crear. | `flexygo_update`, `flexygo_create` |
 
+!!! note "Las pantallas dentro del chat vienen apagadas"
+    Desde la 10.1 <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>, un asistente que admita **MCP Apps** puede enseñar listas, fichas y tableros de Flexygo dentro del chat. Viene apagado: el asistente responde con los mismos datos, en texto. Para activarlo, un administrador pone **`MCP_Apps_Enabled`** a `true` en el panel de control → área **Entorno** → *Parámetros*, grupo *WebAPI*. No hace falta reiniciar.
+
 Además, el asistente recibe:
 
 - **Recursos**: la descripción de la aplicación (`flexygo://application`), el esquema de cada objeto (`flexygo://{objeto}/schema`) y cualquier registro (`flexygo://{objeto}/{id}`).

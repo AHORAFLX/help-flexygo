@@ -11,6 +11,8 @@ Las reglas son las de la aplicación: solo salen las decisiones que esa persona 
 | **Claude Code y otros clientes sin widgets** | Una lista numerada en texto: «aprueba la 1», «rechaza la 3 porque…». La respuesta dice hasta cuándo se puede deshacer. |
 | **Copilot** (chat de Microsoft 365) | Pendiente: necesita su propio agente apuntando al MCP de la aplicación. |
 
+El widget solo sale con las [pantallas dentro del chat](2Reference.md#1-que-puede-hacer-un-asistente) activadas, y vienen apagadas. Sin ellas, todos los asistentes enseñan la lista en texto.
+
 ---
 
 ## Antes de empezar

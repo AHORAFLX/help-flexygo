@@ -111,7 +111,6 @@ Programa, modifica o cancela actualizaciones para que se ejecuten en segundo pla
 - **Navegación de la skin 2026:** conserva mejor el contexto al actualizar o volver a una página. [Más información](../../Help/Administration/Skin2026.md)
 - **Búsqueda en listas:** distingue entre filtrar la página actual y buscar en todos los resultados.
 - **Mapas:** elige Google, mapas abiertos o selección automática, sin depender de una clave de Google. [Más información](../../Help/Modules/Maps.md)
-- **Pantallas con MCP:** los asistentes conectados pueden trabajar con las pantallas de Flexygo si das tu aprobación. [Más información](../../Help/AIAssistants/2Reference.md)
 - **Procesos con MCP:** los asistentes pueden seguir los procesos largos hasta que terminan. [Más información](../../Help/Administration/RolesAndPermissions/4WebAPIMCP.md)
 
 ## Correcciones
