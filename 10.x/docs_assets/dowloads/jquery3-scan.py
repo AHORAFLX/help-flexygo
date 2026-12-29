@@ -28,7 +28,8 @@ Exit code: 0 when nothing of category A is found, 1 otherwise, 2 on a usage or c
 """
 import argparse, base64, collections, json, os, re, shutil, subprocess, sys
 
-VERSION = '1.0'
+VERSION = '1.1'
+PAGE_DECLARATION = 'top-level let/const/class in Pages.Script'
 
 # key, regex, category, what Migrate does, how to fix
 PATTERNS = [
@@ -44,6 +45,9 @@ PATTERNS = [
     ('<tag/> followed by HTML', None, 'A', 'Flexygo warns (Migrate alone is silent)', '<tag></tag>'),
     ('$(fn) / .ready() now asynchronous', r'(?:\$|jQuery)\(\s*(?:function\b|\(\s*\)\s*=>)|\(\s*document\s*\)\.ready\(', 'A2', 'nothing', 'check code that relied on running at once'),
     ('$.Deferred / $.when (then is asynchronous)', r'(?:\$|jQuery)\.(?:Deferred|when)\(', 'A2', 'nothing', 'check the order of .then callbacks'),
+    (PAGE_DECLARATION, None, 'A2', 'nothing',
+     'jQuery 3 keeps these names in the document and a second declaration stops the script on reopen. '
+     'No edits are needed from the core release that scopes each page script to its own block.'),
     (':visible / :hidden', None, 'A2', 'nothing', 'elements without layout box count as hidden'),
     ('removeAttr(other boolean)', r'''\.removeAttr\(\s*['"](?:disabled|readonly|required|multiple|hidden|autofocus|open)['"]''', 'B', 'warns; same result', ".prop(name, false) on native inputs"),
     ('bind/unbind/delegate/undelegate', r'''\.(?:bind|unbind)\(\s*(?:['"]|\))|\.(?:delegate|undelegate)\(''', 'B', 'warns', '.on() / .off()'),
@@ -179,9 +183,64 @@ def in_comment(text, pos):
     return text[ls:pos].lstrip().startswith(COMMENT_START)
 
 
-def scan_text(text):
+# Only the lexical declarations of a whole page script used to survive a jQuery 3
+# insertion. Track delimiters so loops, functions, IIFEs and explicit blocks are safe.
+JS_TOKEN = re.compile(r"""(?P<skip>\s+|//[^\r\n]*|/\*[\s\S]*?\*/)
+    | "(?:\\[\s\S]|[^"\\])*" | '(?:\\[\s\S]|[^'\\])*'
+    | [\w$]+ | => | \+\+ | -- | .""", re.X)
+JS_REGEXP = re.compile(r'/(?:\\.|[^\[/\\\r\n]|\[(?:\\.|[^\]\\\r\n])*\])+/[a-z]*')
+JS_TEMPLATE = re.compile(r'(?:\\[\s\S]|\$(?!\{)|[^$\\`])*(?:`|\$\{)')
+
+
+def page_declarations(text):
+    """Yield offsets of top-level let, const and class declarations, without a JS dependency."""
+    stack = []
+    pos, previous, end = 0, '', 0
+    while pos < len(text):
+        m = JS_TOKEN.match(text, pos)
+        pos = m.end()
+        if m.lastgroup == 'skip':
+            continue
+        token = m.group()
+        if token == '/' and previous in ('', '=', '(', '[', '{', ',', ':', ';', '!', '?', '=>', 'return', 'throw'):
+            regex = JS_REGEXP.match(text, m.start())
+            if regex:
+                pos, token = regex.end(), 'literal'
+        # Resume a template literal after its interpolation (including nested templates).
+        if token == '`' or (token == '}' and stack and stack[-1] == '$'):
+            if token == '}':
+                stack.pop()
+            part = JS_TEMPLATE.match(text, pos)
+            if not part:
+                return
+            pos, token = part.end(), 'literal'
+            if text[pos - 1] == '{':
+                stack.append('$')
+                token = '{'
+        elif token in ('(', '[', '{'):
+            stack.append(token)
+        elif token in (')', ']', '}') and stack:
+            stack.pop()
+        elif not stack and token in ('let', 'const', 'class'):
+            # Ignore class expressions, property names and uses of let as an identifier.
+            line_break = re.search(r'[\r\n\u2028\u2029]', text[end:m.start()])
+            if previous in ('', ';', '}') or (line_break and previous not in ('.', '=', '=>', ':', ',', '?')):
+                binding = JS_TOKEN.match(text, pos)
+                while binding and binding.lastgroup == 'skip':
+                    binding = JS_TOKEN.match(text, binding.end())
+                if binding and (re.match(r'[^\W\d]|\$', binding.group()) or
+                                (token != 'class' and binding.group() in ('{', '['))):
+                    yield m.start()
+        previous, end = token, pos
+
+
+def scan_text(text, page_script=False):
     hits = []
     for key, rx, cat, _, _ in COMPILED:
+        if key == PAGE_DECLARATION:
+            if page_script:
+                hits.extend((key, cat, pos) for pos in page_declarations(text))
+            continue
         if key == '<tag/> followed by HTML':
             found = list(self_closed_hits(text))
         elif key == ':visible / :hidden':
@@ -208,9 +267,9 @@ class Report:
         self.notes = []
         self.counts = collections.Counter()
 
-    def add(self, where, text, origin=None):
+    def add(self, where, text, origin=None, page_script=False):
         lines = None
-        for key, cat, pos in scan_text(text):
+        for key, cat, pos in scan_text(text, page_script):
             if lines is None:
                 lines = text.split('\n')
             n = text.count('\n', 0, pos)
@@ -353,7 +412,8 @@ def scan_repo(root, rep, core=False, include_origin0=False, all_columns=False):
                         for col in cols:
                             v = row.get(col)
                             if isinstance(v, str) and len(v) > 3:
-                                rep.add('%s · %s.%s · %s' % (rel, table, col, key), v, origin)
+                                rep.add('%s · %s.%s · %s' % (rel, table, col, key), v, origin,
+                                        page_script=table == 'pages' and col.lower() == 'script')
                 elif re.search(r'\$\(|jQuery\(', text):
                     rep.counts['SQL files with $('] += 1
                     rep.add(rel, text)
@@ -399,7 +459,8 @@ def scan_db(args, rep):
                 origin, k, v = line.split('|', 2)
                 text = base64.b64decode(v).decode('utf-16-le') if v else ''
                 rep.counts['rows of %s' % table] += 1
-                rep.add('%s.%s · %s' % (table, col, base64.b64decode(k).decode('utf-16-le')), text, int(origin))
+                rep.add('%s.%s · %s' % (table, col, base64.b64decode(k).decode('utf-16-le')), text, int(origin),
+                        page_script=table.lower() == 'pages' and col.lower() == 'script')
     # files registered by the project
     files = sqlcmd(args, "SELECT Path FROM Plugins WHERE OriginId <> 0 AND typeId = 0 UNION SELECT FilePath FROM Interfaces_Types_JS WHERE OriginId <> 0")
     for path in files:
