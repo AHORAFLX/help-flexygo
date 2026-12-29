@@ -1,5 +1,11 @@
 # Correo con Microsoft 365 (OAuth) <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>
 
+!!! info "Novedad en la versión 10.1"
+
+    Puedes limitar el envío a un único buzón. Además, los administradores reciben avisos si el secreto de la aplicación está a punto de caducar o si Microsoft lo rechaza.
+
+    ![Novedad en la versión 10.1](../../docs_assets/images/Microsoft365Mail/microsoft365-mail.png)
+
 El **correo del sistema** es el que envía la propia aplicación: recuperar la contraseña, los avisos a los administradores, la cola de correo y las plantillas que no usan la cuenta de un usuario. Se configura una sola vez, en la sección `MailSettings` del `appsettings` del Backend.
 
 Hasta la 10.0 solo admitía un servidor SMTP con usuario y contraseña. Desde la 10.1 admite también **OAuth**, de momento **solo con Microsoft**: registras una aplicación en Microsoft Entra y Flexygo envía desde un único buzón de Microsoft 365 a través de **Microsoft Graph**. Si no lo activas, el correo sigue saliendo por SMTP como antes.

@@ -1,5 +1,13 @@
 # Flexygo MFA
 
+!!! info "Novedad en la versión 10.1"
+
+    Desde el menú del perfil, puedes activar **Autenticación de dos factores** con una app de autenticación o un gestor de contraseñas que genere códigos. Escanea el código QR o introduce la clave manualmente y, después, escribe el código de seis cifras. Guarda los diez códigos de recuperación en un lugar seguro: cada uno sirve una sola vez para acceder sin el teléfono.
+
+    También se aplica a los usuarios de dominio, al inicio de sesión único y a la conexión de asistentes de IA. Los administradores pueden restablecer la configuración de un usuario desde su ficha.
+
+    ![Novedad en la versión 10.1](../../docs_assets/images/MFA/two-factor-app.png)
+
 Implementación del sistema de **Autenticación Multifactor (MFA)**.
 
 ¿Qué es MFA y por qué es importante? MFA añade una capa adicional de seguridad al requerir que los usuarios verifiquen su identidad utilizando dos o más métodos antes de acceder a sus cuentas. Esto reduce significativamente el riesgo de accesos no autorizados, protegiendo tus datos y la integridad de tu información.

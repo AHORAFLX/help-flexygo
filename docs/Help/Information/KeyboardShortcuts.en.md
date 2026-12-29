@@ -1,5 +1,13 @@
 # Keyboard shortcuts <span class="fh-version-tag" title="Available since version 10">10.0+</span>
 
+!!! info "New in version 10.1"
+
+    In the 2026 skin, press Ctrl+K to open your favorite pages and the pages you visited recently. They appear in the search as soon as it opens; use the arrow keys and Enter to choose one, or select a page’s star to save it to your favorites. Press ? or **Shortcuts** to see the keyboard shortcuts. The ? shortcut is ignored while you are typing or using modifiers such as AltGr.
+
+    In the 2026 skin, press / to search the visible list, even when a dialog or side panel is open. These changes do not affect the 2022 skin.
+
+    ![New in version 10.1](../../docs_assets/images/KeyboardShortcuts/search-shortcuts.png)
+
 Flexygo has keyboard shortcuts for what you do often: searching, moving between pages, working with lists and forms and, in develop mode, setting up what is in front of you.
 
 Press ++"?"++ on any screen to see the list of shortcuts. The list only shows the ones that exist in the application, and the development ones only appear in develop mode.
