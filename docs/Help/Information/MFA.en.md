@@ -1,5 +1,13 @@
 # Flexygo MFA
 
+!!! info "New in version 10.1"
+
+    From the profile menu, you can turn on **Two-factor authentication** with an authenticator app or a password manager that generates codes. Scan the QR code or enter the key manually, then type the six-digit code. Keep the ten recovery codes in a safe place: each can be used once to sign in without the phone.
+
+    It also applies to domain users, single sign-on and AI assistant connections. Administrators can reset a user's settings from their record.
+
+    ![New in version 10.1](../../docs_assets/images/MFA/two-factor-app.png)
+
 Implementation of **Multi-Factor Authentication (MFA)** system.
 
 What is MFA and why is it important? MFA adds an additional layer of security by requiring users to verify their identity using two or more different methods before accessing their accounts. This measure significantly reduces the risk of unauthorized access, thus protecting your data and the integrity of your information.

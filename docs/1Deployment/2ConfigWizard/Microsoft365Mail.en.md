@@ -1,5 +1,11 @@
 # OAuth with Microsoft for system mail <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>
 
+!!! info "New in version 10.1"
+
+    You can restrict sending to a single mailbox. Administrators are also notified when the application secret is about to expire or when Microsoft rejects it.
+
+    ![New in version 10.1](../../docs_assets/images/Microsoft365Mail/microsoft365-mail.png)
+
 **System mail** is the mail the application itself sends: password recovery, administrator notices, the mail queue and the templates that do not use a user's account. You set it up once, in the `MailSettings` section of the Backend `appsettings`.
 
 Up to 10.0 it only supported an SMTP server with a user and password. From 10.1 it also supports **OAuth**, for now **only with Microsoft**: you register an application in Microsoft Entra and Flexygo sends from a single Microsoft 365 mailbox through **Microsoft Graph**. If you do not turn it on, mail keeps going out through SMTP as before.

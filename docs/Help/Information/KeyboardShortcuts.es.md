@@ -1,5 +1,13 @@
 # Atajos de teclado <span class="fh-version-tag" title="Disponible desde la versión 10">10.0+</span>
 
+!!! info "Novedad en la versión 10.1"
+
+    En la skin 2026, pulsa Ctrl+K para abrir tus páginas favoritas y las que has visitado hace poco. Al abrirse, la búsqueda ya las muestra; puedes elegir una con las flechas y Enter, o marcar una página con la estrella para guardarla en favoritos. Pulsa ? o **Shortcuts** para consultar los atajos de teclado. El atajo ? se ignora mientras escribes texto o usas modificadores como AltGr.
+
+    En la skin 2026, pulsa / para buscar en la lista visible, incluso si hay un diálogo o un panel lateral abierto. Estos cambios no afectan a la skin 2022.
+
+    ![Novedad en la versión 10.1](../../docs_assets/images/KeyboardShortcuts/search-shortcuts.png)
+
 Flexygo tiene atajos de teclado para lo que se hace a menudo: buscar, moverse entre páginas, trabajar con listas y formularios y, en modo desarrollo, configurar lo que tienes delante.
 
 Pulsa ++"?"++ en cualquier pantalla para ver la lista de atajos. La lista solo enseña los que existen en la aplicación, y los de desarrollo solo salen en modo desarrollo.
