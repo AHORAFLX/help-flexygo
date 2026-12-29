@@ -22,6 +22,19 @@ Separarlas permite, por ejemplo, dejar el frontend en un servidor accesible desd
 
 Antes de instalar, revisa los [requisitos del sistema](SystemRequirements.md).
 
+## Frontend y backend en servidores distintos: qué rutas tienen que coincidir { #rutas-dos-servidores }
+
+| Qué | ¿Igual en los dos? |
+|---|---|
+| Las carpetas de **DocumentPath**, **ImagePath** y **MailPath**, si tienen valor | **Sí.** El backend da la ruta completa y el frontend la usa tal cual en su servidor. Lo más sencillo es una carpeta de red, `\\servidor\recurso\MiProyecto`, con permiso para las cuentas de los dos |
+| Esos tres parámetros vacíos | No hay nada que igualar: los ficheros se guardan en el servidor del frontend |
+| La carpeta de instalación | **No.** Cada servidor puede tener la suya |
+| `FrontendEndpoint` y `BackendEndpoint` | **No.** Cada uno lleva la dirección del otro: ver [los pasos](2ConfigWizard/EncryptedSettings.md#pasos-backend-y-frontend) |
+
+Si antes tenías las dos partes en el mismo servidor, quita la copia antigua de la que te has llevado. Si se queda en la misma ruta que en el servidor nuevo, el asistente de actualización comprueba esa copia en lugar de la buena.
+
+Cómo sacar los documentos a una carpeta común: [Sacar los documentos y las imágenes de la carpeta custom](3Updater/DocumentsOutsideCustom.md). Qué necesita cada servidor antes de actualizar: [Dos servidores](3Updater/Net10Runtime.md#dos-servidores).
+
 ## Actualizar
 
 Flexygo se actualiza desde la propia aplicación con el asistente de versiones, que comprueba los requisitos antes de empezar y puede deshacer una actualización. Ver [Actualizador de Flexygo](3Updater/UpdateFlow.md). Para pasar de la 10.0 a la 10.1, instala antes .NET 10 en los servidores: ver [Instalar .NET 10 antes de actualizar a la 10.1](3Updater/Net10Runtime.md).

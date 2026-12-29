@@ -14,6 +14,7 @@ Before you begin, make sure your environment has:
 - **Administrator permissions** on the machine
 - **Reverse proxy**, if there is one in front of IIS: it must let **WebSockets** through and must not be case-sensitive on the path ([see below](#websocket))
 - **IIS**: it must allow the application the `modules` and `handlers` sections, and WebDAV must not keep the PUT and DELETE requests ([how to set it up](IisWebDav.md))
+- **Crystal Reports**, only if your application uses Crystal reports: the [SAP Crystal Reports runtime 13.0.22, 64-bit](https://docs.flexygo.com/Setup/CRRuntime_64bit_13_0_22.msi), on the backend server. Without it those reports are not generated; HTML and DevExpress reports do not need it
 
 ---
 

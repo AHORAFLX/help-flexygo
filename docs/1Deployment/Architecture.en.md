@@ -22,6 +22,19 @@ Keeping them apart lets you, for example, place the frontend on a server reachab
 
 Before installing, check the [system requirements](SystemRequirements.md).
 
+## Frontend and backend on different servers: which paths must match { #two-servers-paths }
+
+| What | Same on both? |
+|---|---|
+| The **DocumentPath**, **ImagePath** and **MailPath** folders, if they have a value | **Yes.** The backend gives the full path and the frontend uses it as it is on its own server. A network folder, `\\server\share\MyProject`, is the simplest way, with permission for the accounts of both |
+| Those three parameters empty | Nothing to match: the files are stored on the frontend server |
+| The installation folder | **No.** Each server can have its own |
+| `FrontendEndpoint` and `BackendEndpoint` | **No.** Each one holds the address of the other: see [the steps](2ConfigWizard/EncryptedSettings.md#backend-and-frontend-steps) |
+
+If you used to have both parts on the same server, remove the old copy of the one you moved. If it stays in the same path it has on the new server, the update wizard checks that copy instead of the real one.
+
+How to move the documents to a shared folder: [Move documents and images out of the custom folder](3Updater/DocumentsOutsideCustom.md). What each server needs before updating: [Two servers](3Updater/Net10Runtime.md#two-servers).
+
 ## Updating
 
 Flexygo is updated from the application itself with the version wizard, which checks the requirements before it starts and can undo an update. See [Flexygo Updater](3Updater/UpdateFlow.md). To go from 10.0 to 10.1, install .NET 10 on the servers first: see [Install .NET 10 before updating to 10.1](3Updater/Net10Runtime.md).

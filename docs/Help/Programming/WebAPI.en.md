@@ -109,6 +109,8 @@ Content-Type: application/json
 
 When creating a record through the WebAPI, omit a property to use its default. This also applies to properties without a corresponding table column. Invalid defaults are skipped. An explicit `null` keeps the value empty. When updating, omitted properties do not receive defaults.
 
+Send only properties the role can write: with a hidden or read-only one, the call answers `403` and saves nothing. See [how to fix it](WebAPISecurity.md#fields-not-allowed).
+
 For example, if `Priority` defaults to `Normal`, sending `{"Title":"Demo"}` on creation lets the default apply. Sending `{"Title":"Demo","Priority":null}` leaves `Priority` empty if the property allows it.
 
 Empty view parameters reach SQL as `NULL`, including numbers and dates. If a value has the wrong type, check the type identified in the message. Counts respect subqueries, the view’s own ordering and module filters. See [Security and call logs](WebAPISecurity.md#origins-101).

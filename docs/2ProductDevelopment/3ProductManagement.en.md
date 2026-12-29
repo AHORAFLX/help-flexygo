@@ -57,6 +57,9 @@ flexygo-product update -s "PATH_TO_YOUR_SOLUTION" [-v VERSION] [-n NAMESPACE]
 - ```-v```: Version to update to (**optional**; if not specified, it updates to the latest available)
 - ```-n```: Namespace of the product whose NuGets to update, e.g. ```Flexygo``` or ```flxSAT``` (**optional**; see [Non-Flexygo products](#non-flexygo-products))
 
+!!! warning "Does your product come from 1.2 or earlier?"
+    Before moving to 1.3 or any later version, follow the [guide to migrate to 1.3](4Migration131.md). It comes with a script that changes the project structure; if you skip it, the product does not compile after updating. If you already did it at the time, you do not have to repeat it.
+
 !!! warning "Moving to 10.1 needs the .NET 10 SDK"
     Install it on the machine where you run `update` and on the build server. If a `global.json` in the solution folder, or in one above it, pins version 9, `update` fails: see [how to tell and how to change it](../1Deployment/3Updater/Net10Runtime.md#sdk-10).
 
@@ -79,6 +82,29 @@ This automatically does the following:
 
 If your solution has addons, ```update``` also updates the ```{Product}.Library``` package consumed by each addon's ```Processes```, and if the addon's ```.nuspec``` declares that dependency, it syncs its pinned version.
 
+#### When it ends: what you have to check { #update-result }
+
+When it ends, the tool shows a summary. Read **Check before publishing**: these are the [notices](../1Deployment/3Updater/VersionManagement.md#inherited-notices) from Flexygo and from every product yours is built on, with the link to their guide. You may have to adapt your code.
+
+<figure markdown="span">
+  ![Summary of flexygo-product update with three Flexygo notices and their guides](../docs_assets/images/CoreProductDevelopment/update-notices-es.png)
+  <figcaption>Notices at the end, with the tool in Spanish. The picture is from a preview of 10.1.</figcaption>
+</figure>
+
+- **The text of the notices is not translated**: it is shown as each product's publisher wrote it.
+- **Did you close the window?** Run the same command again: it shows the notices since the version of your last commit.
+- **If it says they could not be checked**, your machine could not reach the package source. Check the connection and run the command again, or see [what to check for your version](../1Deployment/3Updater/VersionManagement.md#no-notices).
+- **If there is no summary**, your tool is an old one. Update it with `dotnet tool update --global Flexygo.Tools.Product`.
+
+#### Going back to the previous version { #go-back }
+
+The tool **does not go down to an earlier version**: if you ask for one earlier than yours, it stops and changes nothing, because the database does not go back. Get ready **before** updating:
+
+1. **Commit** all your work.
+2. **Back up** the databases.
+
+To go back, restore both: the commit from before the update and the database backup.
+
 #### Non-Flexygo products
 
 By default the tool **detects the product's namespace on its own**, by reading the ```PackageReference``` of your solution's ```*.Frontend.csproj``` files. You only need ```-n``` if detection fails because it finds none or finds several different ones. To see the officially supported namespaces:
@@ -89,23 +115,25 @@ flexygo-product products
 
 ### Tell the people who use your product { #dep-notice }
 
-When your product moves to a Flexygo version that **removes something or needs code to be adapted**, the people who use it have to know before they update. **Flexygo's notice is not inherited**: the updater only reads the release notes of the package being updated, which is your product's. If your notes do not say it, nobody sees it.
+When a version of your product **removes something or needs code to be adapted**, the people who use it have to know before they update.
 
-!!! warning "When your product moves to 10.1, tell them about jQuery 3"
-    Anyone with their own JavaScript or templates on top of your product must [adapt them to jQuery 3](../1Deployment/3Updater/JQuery3.md). The updater does not check it. You do not need to mention .NET 10: if the server does not have it, the updater stops and says so.
+**Notices are inherited**: whoever updates your product sees yours, those of every product it is built on, and Flexygo's. You do not have to repeat Flexygo's, such as .NET 10 or jQuery 3. **Tell them about yours**, because only you can.
+
+!!! note "Write it in the language of the people who will read it"
+    The text is not translated: it is shown just as you publish it.
 
 There are two ways, depending on how you publish your product:
 
-- **If your notes are generated from the commits**, change the version in a commit that starts with `DEP:`. The subject says what the people who use it have to do, and the body has the link to the guide:
+- **If your notes are generated from the commits**, make the change in a commit that starts with `DEP:`. The subject says what the people who use it have to do, and the body has the link to your guide:
 
     ```
-    DEP: Custom JavaScript must be adapted to jQuery 3 before updating
+    DEP: Move your visit reports to the new panel before updating
 
-    - The product moves to Flexygo 10.1, which serves jQuery 3 instead of jQuery 2.2.4
-    - Guide: https://ayuda.ahora.es/flexygo/10.x/1Deployment/3Updater/JQuery3/
+    - The old visit report is removed in this version
+    - Guide: https://example.com/visit-report
     ```
 
-    Do not write just "Update Flexygo to 10.1": that would be the notice, and it does not say what to do.
+    Do not write just "The visit report is removed": that would be the notice, and it does not say what to do.
 
 - **If you write the notes by hand**, add a `Deprecated:` block to `<releaseNotes>` in the `.nuspec` files of the Frontend and the Backend. A blank line separates it from the rest, with one point per line:
 
@@ -115,7 +143,7 @@ There are two ways, depending on how you publish your product:
     - Your new feature
 
     Deprecated:
-    - Adapt your own JavaScript to jQuery 3 before updating. Guide: https://ayuda.ahora.es/flexygo/10.x/1Deployment/3Updater/JQuery3/
+    - Move your visit reports to the new panel before updating. Guide: https://example.com/visit-report
     </releaseNotes>
     ```
 

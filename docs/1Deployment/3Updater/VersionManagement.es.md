@@ -38,11 +38,14 @@ Cada versión es una tarjeta, con una etiqueta que dice en qué estado está y l
 | **Actual** | La versión instalada, la que está funcionando. | **Tests** (las pruebas de diagnóstico de la instalación) y, si la última actualización dejó diferencias de configuración, **Conflictos** |
 | **Descarga** | Una versión que tuviste instalada y que se guarda para poder volver a ella. | **Cambiar** y **Eliminar** |
 
-El botón **Actualizar** de arriba vuelve a preguntar al repositorio de paquetes si hay versiones nuevas. Si un botón está desactivado, al pasar el ratón por encima dice por qué; por ejemplo, mientras hay una operación en curso o una actualización programada.
+El botón **Actualizar** de arriba vuelve a preguntar al repositorio de paquetes si hay versiones nuevas. Si solo te ofrece versiones beta, mira el ajuste [AutoUpdateBeta](#ajustes). Si un botón está desactivado, al pasar el ratón por encima dice por qué; por ejemplo, mientras hay una operación en curso o una actualización programada.
 
 ---
 
 ## 2. Actualizar a una versión nueva
+
+!!! warning "La 1.0, la 1.1 y la 1.2 no se pueden actualizar desde aquí"
+    Al pulsar **Actualizar** sale **Unknown Error** o **Update failed**, y la aplicación se queda como estaba. Se pasa a la versión actual [reinstalando sobre tu base de datos](UpgradeNotes.md#reinstalar-1x).
 
 1. En la versión **Nueva**, pulsa **Actualizar**. Si se avisa de [funciones retiradas](#elementos-retirados), revísalas antes de seguir.
 2. El asistente comprueba primero que el actualizador está al día, que se cumplen los [prerrequisitos](#prerrequisitos) y que no hay **ficheros bloqueados**. Si algo falla, lo dice y no sigue; si los requisitos solo dan **avisos**, puedes **Continuar**. Si uno de ellos es el de la **carpeta custom**, ver [Sacar los documentos y las imágenes de la carpeta custom](DocumentsOutsideCustom.md).
@@ -66,13 +69,39 @@ El botón **Actualizar** de arriba vuelve a preguntar al repositorio de paquetes
   <figcaption>El cambio a la versión nueva y el resultado</figcaption>
 </figure>
 
-Una actualización tarda unos minutos: en nuestras pruebas, cerca de nueve. Mientras dura:
+Una actualización tarda unos minutos: en nuestras pruebas, entre cuatro y nueve. En un servidor lento o muy cargado puede pasar de quince. Mientras dura:
 
 - La aplicación está en **modo mantenimiento**: tú puedes seguir dentro y los demás usuarios ven la página de mantenimiento.
 - Las tarjetas se quedan tapadas con el aviso **Actualización a … en curso**, y no se puede hacer otra operación hasta que termine. Otro administrador que abra la ventana ve quién la lanzó y puede seguirla con **Ver**, pero no tomar decisiones por ti.
 - Si algo falla, el actualizador deja la instalación como estaba y el resultado dice en qué paso falló, con sus detalles técnicos.
 
 La versión de la que venías se queda como **Descarga**, por si quieres volver a ella.
+
+### Qué esperas son normales { #esperas }
+
+| Qué ves | Qué hacer |
+|---|---|
+| Un paso lleva varios minutos sin cambiar | Es normal, sobre todo con la base de datos. Activa **Mostrar log**: si no avisa de que se ha perdido la señal, está trabajando. Espera |
+| El frontend ha terminado y el backend no, o al revés | Espera. Cada lado va a su ritmo y uno puede tardar diez minutos más que el otro, sobre todo con dos servidores |
+| Se ha recargado la página o has perdido la ventana | Vuelve a **Gestión de versiones**. La actualización sigue en el servidor y puedes seguirla desde ahí |
+| La web no abre, o da un error **503**, justo después de **Cambiando de versión** | La aplicación está arrancando. Espera un par de minutos y recarga con **F5** |
+
+**Preocúpate si el log dice «Sin señal del updater» y no se quita.** Significa que el actualizador ha dejado de contestar. Si no vuelve en diez minutos, Flexygo da la actualización por fallida. Hasta entonces, no reinicies el servidor ni el IIS: cortarías el trabajo a medias.
+
+Si sale **La actualización ha fallado**, debajo dice qué versión sigue funcionando. Abre **Detalles técnicos**, corrige la causa y pulsa **Reintentar**.
+
+### La web no responde después de actualizar { #no-responde }
+
+Si a los cinco minutos sigue sin abrir, incluso con **F5**, mira qué error da:
+
+| Qué sale | Qué hacer |
+|---|---|
+| **500.31** | Falta .NET 10 en ese servidor. [Instálalo](Net10Runtime.md) y reinicia IIS |
+| **500.30** | La aplicación falla al arrancar. El motivo está en el **Visor de eventos**, en **Registros de Windows → Aplicación** |
+| **503** que no se va | En IIS, abre **Grupos de aplicaciones** y comprueba que están iniciados los de la versión nueva: llevan su número en el nombre. Si se vuelven a parar, mira el motivo en el Visor de eventos |
+| La aplicación abre, pero sin datos | El frontend no llega al backend. [Comprueba la conexión](../../4Troubleshooting/1Deployment.md#el-frontend-no-conecta-con-el-backend) |
+
+Si el frontend y el backend están en dos servidores, míralo en los dos. Cuando vuelva a abrir, el [historial de operaciones](#historial) dice cómo terminó la actualización. Si la versión nueva no te funciona bien, puedes [volver a la anterior](#3-volver-a-una-version-anterior).
 
 ### Resolver los prerrequisitos <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span> { #prerrequisitos }
 
@@ -98,15 +127,15 @@ Con un resultado **Bloquea**, corrige la causa y pulsa **Reintentar**. Si solo q
 
 Los **ficheros bloqueados** se comprueban después. Despliega el proceso o la sesión que mantiene abierto el fichero y comprueba su ruta antes de liberarlo. Cada proceso tiene su propio comando. Vuelve a comprobar los bloqueos cuando el fichero quede libre.
 
-### Funciones retiradas: dónde se avisa { #elementos-retirados }
+### Avisos y funciones retiradas: dónde se ven { #elementos-retirados }
 
-Algunas versiones retiran funciones. Flexygo lo dice **antes de actualizar**, para que compruebes que tu aplicación no las usa. Dónde lo ves depende de la versión que tienes **instalada**: en la 10.0, como un aviso en los requisitos; desde la 10.1, en una ventana que hay que confirmar.
+Algunas versiones retiran funciones o piden preparar algo. Flexygo lo dice **antes de actualizar**, para que compruebes si te afecta. Dónde lo ves depende de la versión que tienes **instalada**: en la 10.0, como avisos en los requisitos; desde la 10.1, en una ventana que hay que confirmar. Si tienes una **1.3 o una 1.4**, mira [Si vienes de una versión anterior](UpgradeNotes.md#version-anterior).
 
 === "Estás en la 10.0"
 
     Lo tienes en dos sitios:
 
-    **1. Al pulsar Actualizar, en los requisitos.** El actualizador muestra el aviso **Funcionalidades eliminadas**, igual en las pestañas **Frontend** y **Backend**. Viene plegado: **ábrelo para leer la lista**. No bloquea; cuando la hayas revisado, pulsa **Continuar**.
+    **1. Al pulsar Actualizar, en los requisitos.** Sale un aviso por producto, con sus dos versiones: por ejemplo, **Avisos de Flexygo (10.0.0.78 → 10.1.0.1)**. Es igual en las pestañas **Frontend** y **Backend**. Léelo entero, abre la guía de cada punto y, cuando lo hayas revisado, pulsa **Continuar**. No bloquea.
 
     **2. En las notas de versión, antes de empezar.** En **Gestión de versiones**, baja a **Notas de versión** y abre **Retirado**.
 
@@ -116,7 +145,7 @@ Algunas versiones retiran funciones. Flexygo lo dice **antes de actualizar**, pa
     </figure>
 
     !!! note "Si no viste ningún aviso"
-        Como no bloquea y viene plegado, es fácil pasarlo por alto. Tampoco sale si el actualizador no pudo leer las notas de versión, por ejemplo sin conexión con el repositorio de paquetes. Después de actualizar, la lista sigue en **Notas de versión**, en **Retirado**.
+        Como no bloquea, es fácil pasarlo por alto. Después de actualizar, la lista sigue en **Notas de versión**, en **Retirado**. Si el actualizador dijo que no los había podido consultar, mira [qué hacer](#sin-avisos).
 
 === "Estás en la 10.1 o más"
 
@@ -134,9 +163,40 @@ Algunas versiones retiran funciones. Flexygo lo dice **antes de actualizar**, pa
 
     - En la lista de versiones, una versión **Nueva** que retira algo lleva la etiqueta **N retirados** (o **1 retirado**).
     - Si no se retira nada, no sale nada.
+    - La ventana enseña los avisos de tu producto. Los de los productos en los que se basa salen después, en los requisitos.
     - Si sale **No se han podido comprobar los elementos retirados: las notas de versión no están disponibles**, puedes seguir.
 
-La lista sale de los puntos «Deprecated:» de las notas de cada versión que hay entre la tuya y la elegida, y aparece en español. **La de la 10.1** tiene dos: [.NET 10 en los servidores](Net10Runtime.md) y [jQuery 3](JQuery3.md) (la 2.2.4 se retira en la 10.2). Si actualizas un producto, salen los de las notas de ese producto: [cómo avisar desde el tuyo](../../2ProductDevelopment/3ProductManagement.md#avisar-dep).
+Los avisos salen de los puntos «Deprecated:» de las notas de cada versión que hay entre la tuya y la elegida. **Los de la 10.1** son tres: [.NET 10 en los servidores](Net10Runtime.md), [jQuery 3](JQuery3.md) (la 2.2.4 se retira en la 10.2) y [SQL Server 2017 o posterior](../SystemRequirements.md) para la base de datos de configuración.
+
+#### Los avisos se heredan { #avisos-heredados }
+
+Un producto puede estar hecho sobre otro, y ese sobre Flexygo. Al actualizar salen los avisos de **todos**: los de tu producto, los de cada producto en el que se basa y los de Flexygo.
+
+<figure markdown="span">
+  ![Requisitos con un aviso de AcmeCRM y otro de Flexygo, cada uno con sus versiones](../../docs_assets/images/VersionManagement/inherited-notices.png)
+  <figcaption>AcmeCRM, un producto de ejemplo hecho sobre Flexygo: salen sus avisos y los de Flexygo</figcaption>
+</figure>
+
+- **Ninguno nuevo** quiere decir que ese producto no avisa de nada entre tus dos versiones.
+- **El texto de cada aviso no se traduce**: sale como lo escribió quien publica el producto. Los de Flexygo están en español, aunque uses la aplicación en inglés.
+
+Si desarrollas un producto, los mismos avisos salen al terminar [`flexygo-product update`](../../2ProductDevelopment/3ProductManagement.md#resultado-update) y en [VS Code](../../2ProductDevelopment/5IDEExtensions.md). Para avisar de lo tuyo, mira [cómo avisar a quien usa tu producto](../../2ProductDevelopment/3ProductManagement.md#avisar-dep).
+
+#### Si el actualizador no puede enseñarte los avisos { #sin-avisos }
+
+Si sale **No se han podido consultar los avisos de…** o **puede faltar alguno**, el servidor no ha llegado al sitio donde se publican los paquetes. Puedes continuar, pero estarías actualizando sin haberlos leído.
+
+1. **Comprueba la conexión.** El servidor del backend tiene que llegar a `https://nuget.ahorabh.com`. Ábrelo en un navegador **desde ese servidor**. Si no responde, pide a quien administra la red que lo permita. Si el frontend está en otro servidor, haz lo mismo allí: cada uno descarga sus paquetes.
+2. **Si el producto no es de AHORA**, comprueba también la dirección y las credenciales en los [ajustes](#ajustes) `AutoUpdateURL`, `AutoUpdateNugetUser` y `AutoUpdateNugetPassword`. Si sigue igual, pregunta a quien lo publica.
+3. **Cancela y vuelve a pulsar Actualizar.** Los avisos ya deberían salir.
+
+Si no puedes arreglar la conexión ahora, revisa esto antes de pasar a la 10.1:
+
+| Versión de Flexygo que tienes | Qué mirar antes |
+|---|---|
+| Todas | El [Hosting Bundle de .NET 10](Net10Runtime.md) en cada servidor. Si tienes JavaScript o plantillas propias, [jQuery 3](JQuery3.md) |
+| Anterior a la 10.0.0.32, también las 1.x | Además, que la base de datos de configuración esté en SQL Server 2017 o posterior ([requisitos](../SystemRequirements.md)) |
+| Cualquiera anterior a la 10.0 | Además, el resto de [Qué tener en cuenta al actualizar](UpgradeNotes.md) |
 
 ---
 
@@ -151,6 +211,15 @@ En una versión **Descarga**, **Cambiar** vuelve a ella. Es mucho más rápido q
 
 !!! warning "La configuración vuelve a como estaba"
     Al actualizar, Flexygo guarda la base de datos de configuración tal y como estaba antes. Al volver con **Cambiar** se usa esa copia, así que los cambios de configuración que hiciste después de actualizar no se conservan.
+
+!!! note "Al volver de la 10.1 a la 10.0, recarga tus pestañas"
+    Los usuarios ven la página de mantenimiento y vuelven solos cuando termina el cambio. Las pestañas del administrador que lo ha lanzado pueden quedarse con el aviso de conexión perdida: recárgalas con **F5**. Si a alguien se le queda la pantalla antigua, usa [Refrescar pantallas](#refrescar-pantallas) con **Todos los usuarios**. Avisa a los usuarios antes de cambiar de versión, para que guarden lo que tengan a medias.
+
+!!! warning "Si usáis la app móvil, después de volver a la 10.0"
+    - **La app se queda en «Please wait...» al sincronizar.** Pasa al volver a una versión con Flexygo anterior a la 10.0.0.71. Reinicia el backend (recicla su grupo de aplicaciones en IIS) y sincroniza otra vez. Lo enviado no se duplica.
+    - **La app no envía y muestra un aviso rojo sin texto.** Le pasa a quien inició sesión en la app con la 10.1. En su perfil, que use **Cambiar de cuenta**, **Añadir una cuenta** y entre con el **mismo usuario**: conserva lo que tenía sin enviar. Con **Desconectar** lo perdería.
+
+Esto vale para una aplicación instalada. En la solución de un producto que desarrollas no se puede bajar de versión: mira [cómo volver atrás](../../2ProductDevelopment/3ProductManagement.md#volver-atras).
 
 ---
 
@@ -251,7 +320,7 @@ Una banda recuerda en **Gestión de versiones** que está programado o activado.
 
 Las actualizaciones y los cambios de versión ponen la aplicación en mantenimiento por su cuenta mientras duran; ese mantenimiento no se puede desactivar a mano y se quita solo al terminar. Si además habías cerrado tú la aplicación desde aquí, tu cierre es aparte: cuando acabe la actualización, pulsa **Desactivar**.
 
-### 7.2 Refrescar pantallas
+### 7.2 Refrescar pantallas { #refrescar-pantallas }
 
 Obliga a las sesiones conectadas a **recargar su pantalla**, por ejemplo después de cambiar algo de la configuración que deben ver ya. Eliges **Todos los usuarios** o **Usuarios específicos**, buscándolos entre los conectados, y **Refrescar**. Pide confirmación, porque quien tenga cambios sin guardar puede perderlos.
 
@@ -279,13 +348,15 @@ Abre la lista de ajustes del actualizador, que se cambian como cualquier otro aj
 | Ajuste | Para qué sirve |
 |---|---|
 | **AutoUpdateEnable** | Activa la búsqueda de versiones nuevas. |
-| **AutoUpdateBeta** | Permite actualizar a versiones beta. |
+| **AutoUpdateBeta** | Encendido, **solo** ofrece versiones beta. Apagado, solo las estables. |
 | **AutoUpdateCheckInterval** | Cada cuántos segundos se buscan versiones nuevas. |
 | **AutoUpdateURL**, **AutoUpdateNugetUser** y **AutoUpdateNugetPassword** | El repositorio de paquetes del que se descargan las versiones y sus credenciales. |
 | **AutoUpdatePackageNamespace** | El nombre base de los paquetes: `Flexygo`, o el de tu producto si publica los suyos. |
 | **OverrideUpdateVersion** | Fija la versión que se ofrece, en lugar de la última publicada. |
 | **UpdaterPrerelease** | Hace que el propio actualizador se descargue también en versión beta. |
 | **UpdaterLogTableRowLimit** | A partir de cuántas filas una tabla de log de la base de datos de configuración da un aviso en los requisitos de la actualización, porque reconstruir una tabla muy grande puede agotar el tiempo de espera. `0` quita la comprobación. |
+
+**Si solo ves versiones beta**, apaga **AutoUpdateBeta** y pulsa **Actualizar** arriba, en la ventana: saldrá la última estable. En la 10.0, la beta que ya había encontrado puede seguir en la lista; no la instales.
 
 **MaintenanceMode** guarda el estado del modo mantenimiento: no lo cambies a mano, usa el panel de la sección 7.1.
 

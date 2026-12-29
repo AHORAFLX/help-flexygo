@@ -32,7 +32,7 @@ El core ya está adaptado. Esta página es para el **código de un proyecto o pr
 4. **Corregir lo que avise** y repetir, hasta que no haya errores ni avisos `JQMIGRATE` que vengan del código del proyecto. Entonces, actualizar producción.
 5. Solo si algo se rompe en producción y no da tiempo a corregirlo: activar el ajuste **`jQueryLegacy`** (apartado 5) como **interruptor de emergencia**. Es inseguro y desaparece en la 10.2.
 
-Si lo que mantienes es un **producto que usan otros**, avísales también en sus notas de versión: [cómo hacerlo](../../2ProductDevelopment/3ProductManagement.md#avisar-dep).
+Si mantienes un **producto que usan otros**, este aviso les llega solo al actualizar. En tus notas de versión avisa de lo que cambie en tu propio código: [cómo hacerlo](../../2ProductDevelopment/3ProductManagement.md#avisar-dep).
 
 Lo que más se va a ver, con mucha diferencia, es **`<etiqueta/>` seguida de más HTML** (2.1). Lo demás es poco y está en la tabla.
 

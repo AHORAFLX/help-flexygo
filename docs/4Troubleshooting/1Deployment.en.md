@@ -104,6 +104,14 @@ If the Frontend or Backend fails to start under an IIS site that uses ASP.NET im
 
 Check projects created from older templates too. The [updater preserves the existing file](../1Deployment/3Updater/UpdateFlow.md#what-happens-to-webconfig-in-iis).
 
+### After copying the application to another server, it returns error 500.30
+
+**Symptom:** the application worked on its server and, copied to another one, IIS returns **HTTP Error 500.30** (*ASP.NET Core app failed to start*).
+
+**Cause:** the passwords and keys in `appsettings.json` are encrypted and can only be read on the server where they were encrypted. The Event Viewer confirms it, under **Windows Logs → Application**, with the text *Some values of the configuration cannot be decrypted on this machine*. If the text is different, so is the cause.
+
+**Solution:** follow the [steps for the Backend and the Frontend](../1Deployment/2ConfigWizard/EncryptedSettings.md#backend-and-frontend-steps).
+
 ### After updating, the application answers error 500.31 <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>
 
 **Symptom:** after updating to 10.1 or later, IIS answers with **HTTP Error 500.31** (*Failed to load ASP.NET Core runtime*).
@@ -111,6 +119,36 @@ Check projects created from older templates too. The [updater preserves the exis
 **Cause:** from 10.1 on, Flexygo runs on .NET 10 and the server does not have the **.NET 10 Hosting Bundle**. The version wizard checks it before updating, but it cannot see it if the update was done some other way or if it was uninstalled afterwards.
 
 **Solution:** install the .NET 10 Hosting Bundle and restart IIS. See [Install .NET 10 before updating to 10.1](../1Deployment/3Updater/Net10Runtime.md).
+
+### The site does not open after updating
+
+**Symptom:** the update has ended, or was about to, and the application does not open or returns a **503** error.
+
+**Cause:** after switching versions, the application takes a little while to start.
+
+**Solution:** wait a couple of minutes and reload with **F5**. If it is still the same after five minutes, see [what to do for each error](../1Deployment/3Updater/VersionManagement.md#not-responding).
+
+### Version Management only offers beta versions
+
+**Symptom:** a stable version is published, but the list only shows a beta.
+
+**Cause:** the **AutoUpdateBeta** setting is on. With it, Flexygo only looks for beta versions.
+
+**Solution:** in **Version Management → More actions → Settings**, turn off **AutoUpdateBeta** and look for versions again. See [the updater settings](../1Deployment/3Updater/VersionManagement.md#settings).
+
+### Updating a 1.4 application stays on "Update in progress"
+
+**Symptom:** the window stays on the same step and does not move, with no error.
+
+**Solution:** reload the page and start the update again. If it happens again, check that the server has the .NET 10 Hosting Bundle. See [the steps](../1Deployment/3Updater/UpgradeNotes.md#update-in-progress).
+
+### The updater cannot check the notices
+
+**Symptom:** the prerequisites show **The notices from… could not be checked**.
+
+**Cause:** the server cannot reach the place where the packages are published.
+
+**Solution:** check the connection and, if you cannot fix it now, read the notices yourself before going on. See [what to check for your version](../1Deployment/3Updater/VersionManagement.md#no-notices).
 
 ### Infinite redirect loop behind a reverse proxy
 

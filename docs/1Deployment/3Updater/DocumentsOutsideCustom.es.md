@@ -143,7 +143,7 @@ Solo la personalización de la aplicación: logotipos, avatares, imágenes de la
 
 Cuando el Frontend está en otro servidor y **DocumentPath** o **ImagePath** tienen valor, el Backend le pide que guarde cada fichero con la ruta ya resuelta, y en la base de datos queda la **ruta física completa** en lugar de `~`. Esos ficheros se leen bien, pero no siguen un cambio posterior de **DocumentPath** o **ImagePath**. Por eso:
 
-- La carpeta tiene que existir **con la misma ruta** para los dos servidores. Lo más sencillo es una carpeta de red (`\\servidor\recurso\MiProyecto`).
+- La carpeta tiene que existir **con la misma ruta** para los dos servidores. Lo más sencillo es una carpeta de red (`\\servidor\recurso\MiProyecto`). Ver [qué más tiene que coincidir](../Architecture.md#rutas-dos-servidores).
 - Si las consultas del paso 1 encuentran rutas completas que apuntan a `wwwroot\custom`, esos registros no se mueven solos: hay que copiar sus ficheros y cambiar su ruta en `Documents_Versions` (`FilePath` y `DownloadLink`) y `Objects_Images` (`Path`), con copia de seguridad de la base de datos antes.
 
 ## Volver atrás

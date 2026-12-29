@@ -145,13 +145,30 @@ La llave de Windows está protegida con la máquina: copiar el fichero `config.k
 
 Lo mismo vale para llevar una `conf` cifrada a un equipo de desarrollo: allí la aplicación la descifra al arrancar, y para eso necesita la llave.
 
-Si no se hace ninguna de las dos, la aplicación **no arranca** y dice qué valores no puede leer y cómo salir:
+Si no se hace ninguna de las dos, la aplicación **no arranca**. En IIS, el navegador solo muestra **HTTP Error 500.30 - ASP.NET Core app failed to start**. El motivo está en el **Visor de eventos** de ese servidor, en **Registros de Windows → Aplicación**: qué valores no puede leer y cómo salir.
 
 ```text
 Some values of the configuration cannot be decrypted on this machine:
   appsettings.json, ConnectionStrings:ConfConnectionString: it was encrypted with another key than the one in C:\ProgramData\Flexygo\keys\config.key (DPAPI, this machine)
 Either import the key they were encrypted with ("Flexygo.Backend.exe config import-key <file>", after "Flexygo.Backend.exe config export-key <file>" on the old server), or write those values again in plain text: they are encrypted again on the next start.
 ```
+
+### Pasos en IIS: primero el Backend, después el Frontend { #pasos-backend-y-frontend }
+
+**Backend.** Su `appsettings.json` lleva las conexiones a las bases de datos, así que hay que conservarlo:
+
+1. Elige uno de los dos caminos de arriba. Si el servidor nuevo ya tiene aplicaciones Flexygo, sigue [el apartado siguiente](#llevar-una-aplicacion-a-un-servidor-que-ya-tiene-otras).
+2. Copia la carpeta del Backend con su `conf`.
+3. En `conf\appsettings.json`, pon en `FrontendEndpoint` la dirección nueva del Frontend y comprueba que el servidor nuevo llega a las bases de datos.
+4. Arranca el Backend.
+
+**Frontend.** No necesita la llave ni el fichero antiguo, porque recibe sus claves del Backend:
+
+1. Copia la carpeta del Frontend, pero con el `conf\appsettings.json` que trae el paquete, sin claves.
+2. Escribe en él `BackendEndpoint`, con la dirección del Backend terminada en `/api/backend/`, y los demás ajustes que hubieras cambiado.
+3. Arranca el Frontend y abre la web: con la primera página pide las claves al Backend y las guarda cifradas.
+
+El Backend solo entrega las claves si la petición llega desde el servidor de `FrontendEndpoint`. Si solo mueves el Frontend, cambia igualmente esa dirección en el Backend y reinícialo. Si hay un proxy o una red que cambia la dirección de origen, puede no reconocerlo. La web avisa entonces de que el Frontend no comparte las claves del Backend: lleva el `appsettings.json` del Frontend por uno de los dos caminos de arriba.
 
 ### Llevar una aplicación a un servidor que ya tiene otras
 

@@ -145,13 +145,30 @@ The Windows key is protected with the machine: copying the `config.key` file to 
 
 The same goes for taking an encrypted `conf` to a development machine: there the application decrypts it on start, and it needs the key to do so.
 
-If neither is done, the application **does not start** and says which values it cannot read and the ways out:
+If neither is done, the application **does not start**. In IIS, the browser only shows **HTTP Error 500.30 - ASP.NET Core app failed to start**. The reason is in that server's **Event Viewer**, under **Windows Logs → Application**: which values it cannot read and the ways out.
 
 ```text
 Some values of the configuration cannot be decrypted on this machine:
   appsettings.json, ConnectionStrings:ConfConnectionString: it was encrypted with another key than the one in C:\ProgramData\Flexygo\keys\config.key (DPAPI, this machine)
 Either import the key they were encrypted with ("Flexygo.Backend.exe config import-key <file>", after "Flexygo.Backend.exe config export-key <file>" on the old server), or write those values again in plain text: they are encrypted again on the next start.
 ```
+
+### Steps in IIS: first the Backend, then the Frontend { #backend-and-frontend-steps }
+
+**Backend.** Its `appsettings.json` holds the database connections, so it has to be kept:
+
+1. Choose one of the two ways above. If the new server already runs Flexygo applications, follow [the next section](#moving-one-application-to-a-server-that-already-runs-others).
+2. Copy the Backend folder with its `conf`.
+3. In `conf\appsettings.json`, set `FrontendEndpoint` to the new address of the Frontend, and check that the new server can reach the databases.
+4. Start the Backend.
+
+**Frontend.** It needs neither the key nor the old file, because it gets its keys from the Backend:
+
+1. Copy the Frontend folder, but with the `conf\appsettings.json` that comes in the package, without keys.
+2. Write `BackendEndpoint` in it, with the Backend address ending in `/api/backend/`, and any other setting you had changed.
+3. Start the Frontend and open the website: with the first page it asks the Backend for the keys and stores them encrypted.
+
+The Backend only hands over the keys if the request comes from the server in `FrontendEndpoint`. If you only move the Frontend, change that address in the Backend all the same and restart it. If a proxy or the network changes the source address, it may not recognise it. The website then says that the Frontend does not share the Backend's keys: take the Frontend's `appsettings.json` by one of the two ways above.
 
 ### Moving one application to a server that already runs others
 

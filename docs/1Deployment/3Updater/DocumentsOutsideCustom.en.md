@@ -143,7 +143,7 @@ Only the application's customization: logos, avatars, interface images, your own
 
 When the Frontend is on another server and **DocumentPath** or **ImagePath** have a value, the Backend asks it to save each file with the path already resolved, and the database keeps the **full physical path** instead of `~`. Those files are read fine, but they do not follow a later change of **DocumentPath** or **ImagePath**. That is why:
 
-- The folder must exist **with the same path** for both servers. A network folder (`\\server\share\MyProject`) is the simplest way.
+- The folder must exist **with the same path** for both servers. A network folder (`\\server\share\MyProject`) is the simplest way. See [what else must match](../Architecture.md#two-servers-paths).
 - If the queries in step 1 find full paths pointing into `wwwroot\custom`, those records do not move on their own: copy their files and change their path in `Documents_Versions` (`FilePath` and `DownloadLink`) and `Objects_Images` (`Path`), with a database backup first.
 
 ## Going back

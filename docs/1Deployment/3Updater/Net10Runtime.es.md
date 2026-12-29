@@ -85,6 +85,18 @@ El actualizador no instala .NET por su cuenta: instalarlo reinicia IIS y afecta 
 !!! warning "No desinstales .NET 9 todavía"
     La versión actual lo necesita hasta que actualices, y volver desde el asistente a una versión 10.0 también. Cuando la aplicación esté en la 10.1 y ya no vayas a volver atrás, puedes quitarlo si ninguna otra aplicación del servidor lo usa.
 
+## Si el frontend y el backend están en dos servidores { #dos-servidores }
+
+Cada servidor necesita lo suyo. Prepara **los dos** antes de actualizar:
+
+- **El Hosting Bundle de .NET 10**, instalado en cada uno con los pasos de arriba.
+- **Espacio libre en el disco de la aplicación**: el doble de lo que ocupa la parte que está en ese servidor.
+- **Espacio libre en `C:`**, aunque la aplicación esté en otro disco: los paquetes se descargan en `C:\ProgramData\Flexygo`. El asistente no comprueba ese espacio si la aplicación está en otro disco.
+
+En los requisitos, la pestaña **Frontend** habla de un servidor y la pestaña **Backend** del otro: mira las dos.
+
+Durante la actualización, un servidor puede terminar diez minutos antes que el otro: [es normal](VersionManagement.md#esperas). Mira también [qué rutas tienen que coincidir](../Architecture.md#rutas-dos-servidores).
+
 ## Servicio independiente (Kestrel)
 
 Instala el **ASP.NET Core Runtime 10.0** (en Windows sirve también el Hosting Bundle) y reinicia el servicio de cada aplicación. En Linux, instala el paquete `aspnetcore-runtime-10.0` de tu distribución: ver [Instalar .NET en Linux](https://learn.microsoft.com/dotnet/core/install/linux). Ver también [Despliegue con Kestrel](../5Kestrel/index.md).

@@ -32,7 +32,7 @@ The core is already adapted. This page is for **the code of a project or product
 4. **Fix what it reports** and repeat until there are no errors and no `JQMIGRATE` warnings coming from the project's code. Then update production.
 5. Only if something breaks in production and there is no time to fix it: turn on the **`jQueryLegacy`** setting (section 5) as an **emergency switch**. It is insecure and it disappears in 10.2.
 
-If you maintain a **product that others use**, tell them in its release notes too: [how to do it](../../2ProductDevelopment/3ProductManagement.md#dep-notice).
+If you maintain a **product that others use**, this notice reaches them on its own when they update. Use your release notes to tell them what changes in your own code: [how to do it](../../2ProductDevelopment/3ProductManagement.md#dep-notice).
 
 By far the most frequent case is **`<tag/>` followed by more HTML** (2.1). The rest is rare and is in the table.
 

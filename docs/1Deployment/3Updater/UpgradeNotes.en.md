@@ -5,7 +5,7 @@ Version 10 brings many new features that change nothing of what you already had:
 It is ordered by who notices it. If you only have a minute, start with the checklist.
 
 !!! info "Going from 10.0 to 10.1?"
-    Before updating you only have to prepare **two things**: [.NET 10](Net10Runtime.md) on the servers and [your code for jQuery 3](JQuery3.md), if you have code of your own. The rest of this page is for those coming from a version earlier than 10.0 and for less common cases.
+    Start with [what to check in your product when moving to 10.1](../../MoreInformation/2Versions/Version10_1.md#what-to-check-in-your-product-when-moving-to-101): it gathers what to prepare before updating, with its guides. The rest of this page is for those coming from a version earlier than 10.0 and for less common cases.
 
 ## Checklist
 
@@ -13,16 +13,105 @@ It is ordered by who notices it. If you only have a minute, start with the check
 |---|---|---|
 | ☐ | [SQL Server 2017 or later](#3-configuration-and-deployment) | the SQL server is older than SQL Server 2017 |
 | ☐ | [Prerequisites, permissions and database checks](VersionManagement.md#prerequisites) | the wizard shows errors or warnings |
-| ☐ | [Removed features](VersionManagement.md#removed-items) | you are about to update now or schedule an update |
+| ☐ | [Notices and removed features](VersionManagement.md#removed-items) | you are about to update now or schedule an update |
+| ☐ | [Moving to the current version by reinstalling](#reinstall-1x) | your application is on 1.0, 1.1 or 1.2 |
+| ☐ | [How the notices look on 1.3 or 1.4](#earlier-version) | your application is on 1.3 or 1.4 |
 | ☐ | [.NET 10 on the servers](Net10Runtime.md) | you are updating to 10.1 or later |
 | ☐ | [`<i/>` tags and your own jQuery code](JQuery3.md) | you are updating to 10.1 or later and your product has its own JavaScript, templates or HTML |
 | ☐ | [Process calls through the WebAPI](#1-integrations-through-the-webapi) | you have integrations that run processes with `/webapi/exec` |
 | ☐ | [Columns an integration reads](#only-the-defined-properties-are-served) | an integration reads columns that are not properties of the object |
+| ☐ | [Hidden or read-only fields an integration writes](../../Help/Programming/WebAPISecurity.md#fields-not-allowed) | you are updating to 10.1 or later and an integration creates or changes records |
 | ☐ | [Reverse proxy and IP lockout](#ip-lockout-after-failed-token-attempts) | the application is behind a proxy or a load balancer |
 | ☐ | [Your own administration pages](#node-security-and-page-security) | you created pages that only an administrator should see |
 | ☐ | [Your own style sheets, interface and logo](#4-moving-a-profile-from-flexy2022-to-skin2026) | you are going to move users from flexy2022 to skin2026 |
 | ☐ | [Your own code on calendars, forms or icons](#5-for-product-developers) | your product has custom JavaScript or CSS |
 | ☐ | [Embedded processes with C# 14](#5-for-product-developers) | you update to 10.1 or later and you have embedded C# processes |
+
+---
+
+## Coming from an earlier version { #earlier-version }
+
+What happens when you click **Update** depends on the version you have installed:
+
+| Installed version | What happens when updating | What to do |
+|---|---|---|
+| **1.0** | A window titled **Unknown Error** is shown, with no text inside | It cannot be updated from this screen: [reinstall over your database](#reinstall-1x) |
+| **1.1 and 1.2** | **Update failed** is shown, with `install.map.json not found` in the details. **Retry** gives the same error | It cannot be updated from this screen: [reinstall over your database](#reinstall-1x) |
+| **1.3 and 1.4** | The wizard stops **once**, with the [notices](VersionManagement.md#removed-items) in red and the title **Some checks have failed** | **It is not an error**: read them and click **Retry** to go on |
+
+<figure markdown="span">
+  ![Flexygo notices in red on a 1.4 application, with the text "Read them and click Retry to go on. It is not an error"](../../docs_assets/images/VersionManagement/notices-1x-retry.png)
+  <figcaption>A 1.4 application. The notices ask you to read them and click <b>Retry</b>. The picture is from a preview of 10.1.</figcaption>
+</figure>
+
+On 1.3 and 1.4, the notices are not repeated after clicking **Retry**. If something is still in red, that does have to be solved. If you leave and come back more than an hour later, the notices are shown again.
+
+### A 1.4 application stays on "Update in progress" { #update-in-progress }
+
+Sometimes the window stays on the same step and does not move, without saying anything:
+
+1. If a few minutes go by with no change, **reload the page** and go back to **Version Management**.
+2. If your version is still 1.4, start the update again.
+3. If it happens again, check that the server has the [.NET 10 Hosting Bundle](Net10Runtime.md).
+
+If a step turns **red**, click it: the reason is there. **Cancel** takes you back to the version list, and the application stays on the version it had.
+
+### If the update of a 1.3 application fails { #fallo-1-3 }
+
+The application goes back by itself to the version it had, but the 1.3 screen does not always explain it well:
+
+| What you see | What to do |
+|---|---|
+| The tab stays **blank** | **Reload the page**, sign in and go back to **Version Management** |
+| A red message that disappears after a few seconds | It says the reason; for example, a folder that another program had open. Close it and start the update again |
+| **Object reference not set to an instance of an object** while checking the requirements | Click **Retry** |
+
+### Moving from 1.0, 1.1 or 1.2 to the current version { #reinstall-1x }
+
+The updater of these versions looks for a file that the current packages no longer carry. That is why it fails before it starts: your application does not change and still opens as before. Trying again does not help.
+
+<figure markdown="span">
+  ![The "Update failed" window on a 1.2 application, with "install.map.json not found at expected path" in the details and the Cancel and Retry buttons](../../docs_assets/images/VersionManagement/update-failed-1x.png)
+  <figcaption>A 1.2 application. Click <b>Cancel</b> to go back to the version list.</figcaption>
+</figure>
+
+To move to the current version, install it **in a new folder** with the installer and give it your database. The configuration wizard looks at its version and, if it is an earlier one, offers to update it.
+
+!!! danger "Do not uninstall the old application from the installer"
+    **Uninstall** [deletes the configuration database](../1Installer/Uninstall.md#confirmation) of that application. It is the same one the new application is going to use, so both would be left without it, even if you do it once you have finished.
+
+!!! warning "Rehearse it with a copy first"
+    Go through all the steps once with the databases restored **under another name**, and check your application there. Then repeat it with the real ones.
+
+#### Before you start
+
+- **If the product is yours**, you first need a version built with Flexygo 10: the installer installs the packages you publish. Start by [updating your product](../../2ProductDevelopment/3ProductManagement.md); moving on from 1.2 has its own [migration guide](../../2ProductDevelopment/4Migration131.md).
+- **Check the server**: [SQL Server 2017 or later](../SystemRequirements.md) and the .NET Hosting Bundle the new version needs.
+- **Read the rest of this page** and [the security changes](SecurityChanges.md). The installer does not show the notices the updater shows.
+
+#### Step by step
+
+1. **Tell the users and stop the old application** in IIS: its site, or the application pools of the Frontend and the Backend. Do not start it again on the updated database.
+2. **Take the backups**, and check that they can be restored:
+    - the configuration database;
+    - **every** data database of the product: the wizard may update them directly, without backing them up first;
+    - the whole Frontend and Backend folders, with their `conf` folder.
+3. **Install the new version.** In the installer, choose your product and go to [Deployment](../1Installer/Deployment.md). Enter a **new physical directory** and a site or virtual directory the old application does not use. When it finishes, click **Open application**.
+4. **Give it your configuration database.** In [step 2 of the wizard](../2ConfigWizard/Configuration.md#2-configuration-database), type the server and the name of the database the old application used and click **Check**. It has to say **An update is available**. Click **Update and use**.
+    - If it says **It will be created**, the server or the name are not yours: correct them and do not go on until it finds the database.
+    - If the update fails, click **View details**: the reason is there.
+5. **Give it the data databases**, [one by one](../2ConfigWizard/Configuration.md#4-data-databases), also with their usual names. Finish with mail.
+6. **Copy what is yours** from the old folders to the new ones. None of this is in the database:
+    - the `custom` folder of the Frontend (inside `wwwroot`) and the one of the Backend;
+    - your own files outside `custom`, such as documents or images;
+    - the changes you made to `web.config`;
+    - your own values in `conf`. Type them into the new files, without replacing those files with the old ones.
+7. **Restart the application and sign in** with your usual user. Go through the [checklist](#checklist), your screens and your data.
+8. **Switch the address** when everything is right: move the site or the name that users and integrations use to the new application. Then correct `FrontendEndpoint` in the Backend's `conf` and `BackendEndpoint` in the Frontend's, if their address has changed ([what each one is](../2ConfigWizard/AppSettingsReference.md)).
+
+**If something goes wrong**, stop the new application, restore the backups of **all** the databases and start the old one.
+
+**To retire the old one**, remove its site and its application pools in IIS Manager and keep its folders until you no longer need them. From then on, the application is updated from [Version management](VersionManagement.md).
 
 ---
 
@@ -62,6 +151,7 @@ If an integration reads a column that is not a property, define it as a property
 - **Validated filters.** A `filter` with comments (`--`), `;` or unclosed brackets or quotes answers `400`. A role's collection filter always applies to the rows; if it cannot be applied, the request fails instead of being served unfiltered.
 - **Dates.** Inserts and edits through the WebAPI read and write the date as it is stored in the database, with no time-zone conversion. `GET /webapi/context` gives the server's time zone (`serverTimeZone`, `serverUtcOffset`). Check the clients that compensated for the time zone.
 - ***OnChange* processes.** On an insert through the WebAPI, a property's change process runs even if the property has no dependents.
+- **Hidden or read-only fields.** <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> An insert or an edit that writes a field the role cannot see or change answers `403` and saves nothing. [How it looks and how to fix it](../../Help/Programming/WebAPISecurity.md#fields-not-allowed).
 - **Licence.** The WebAPI's data operations require a valid licence.
 
 ---
@@ -113,6 +203,19 @@ The **general** rules are new: they are set per process (by role, user or facult
 
 Check that the email account is configured if you want to receive the alarms.
 
+### The configuration is not changed with SQL <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> { #configuration-by-sql }
+
+**Do not change the configuration by writing directly to its database.** Pages, modules, processes, objects and settings are changed from the Flexygo screens.
+
+From 10.1 on, Flexygo keeps that configuration in the server's memory to answer faster. A change made with SQL, by hand or from a process of your own, stays in the database but **is not seen in the application**, not even when the page is reloaded with F5.
+
+If somebody has done it anyway, an administrator has to reload the server's cache:
+
+- **Skin 2026:** **Quick access** → **Reload cache**.
+- **Flexy 2022:** tools menu → **Reload Cache**.
+
+Check whether your product has processes or jobs that write to the configuration tables.
+
 ---
 
 ## 4. Moving a profile from flexy2022 to skin2026
@@ -142,17 +245,26 @@ Some pieces were fixed in both skins and now bring out of the box what you may a
 
 ## 5. For product developers
 
-- **Tell the people who use your product** <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>: Flexygo's notices are not inherited. If your product moves to 10.1, its notes have to say that custom code must be adapted to jQuery 3. [How to do it](../../2ProductDevelopment/3ProductManagement.md#dep-notice).
+- **Tell the people who use your product** <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>: Flexygo's notices reach them on their own, so you do not have to repeat them. Use your notes to tell them what changes or is removed in **your** product. [How to do it](../../2ProductDevelopment/3ProductManagement.md#dep-notice).
 - **Calendars**: they move to FullCalendar 6. What changes and how to migrate your own code, with examples, in [Calendars with FullCalendar 6](../../Help/Modules/SchedulerCalendarV10.md#0-when-updating-a-product).
 - **Charts:** the ECharts module is the recommended one from now on. Move your charts to it following [Charts with ECharts](../../Help/Modules/ECharts.md#0-when-updating-a-product); the old module may be withdrawn in a future version.
 - **C# 14 in processes and views** <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>: embedded processes (C# code saved in the configuration) are compiled with C# 14; before, with C# 10. Views recompiled at run time also use C# 14; before, C# 12. What already compiled still compiles, with one exception: in C# 14, `field` inside a property's `get` or `set` is that property's backing field. If your process reads a member of its own called `field` there, it no longer compiles and the error (CS9258) says to write `this.field` or `@field`. Change it that way and save the process again.
-- **GIPE workflows removed** <span class="fh-version-tag" title="Available since version 10.1">10.1+</span>: the engine no longer worked in version 10. The update removes its screens, its tables and the data they held.
 
 | What | Before | Now | What to do |
 |---|---|---|---|
 | Forms (only your own code that touches their grid) | gridstack 0.2.5 (`data-gs-*`, `$(…).gridstack()`) | gridstack 12 (`gs-x`, `gs-y`, `gs-w`, `gs-h`, `GridStack.init`). Configured forms adapt on their own; below 768 px they go to one column | If your code touches the form's grid, look for `data-gs-`, `.gridstack(` and `gridstack-flexygo` |
 | Font Awesome | 4.5 | 7 with v4 compatibility: `fa fa-*` still works | Check the CSS that adjusts icon widths (they now have a fixed width) |
 | `flexygo.debug` | Reached everyone | Designers only | Check that it exists before using it: `if (flexygo.debug && flexygo.debug.isDevelopMode())` |
+
+### Libraries no longer included <span class="fh-version-tag" title="Available since version 10.1">10.1+</span> { #removed-libraries }
+
+If your code uses any of these libraries, include it in your product, in a version with no known vulnerabilities:
+
+| Where | No longer included | What to do |
+|---|---|---|
+| Browser | SheetJS (`XLSX`), pdfmake, jsPDF-AutoTable, lodash, mxGraph and Swagger UI | Add the library to your product and register it in **Plugins** |
+| Browser | pdf.js is only loaded when signing a PDF | If you use it on another screen, add your own copy and register it in **Plugins** |
+| .NET packages | `Ardalis.ApiEndpoints`, `Abp.Web.Common`, `System.ServiceModel.Duplex`, `System.ServiceModel.Federation`, `System.ServiceModel.NetTcp` and `System.ServiceModel.Security` | Add the reference to the project that uses it |
 
 ---
 

@@ -5,7 +5,7 @@
 - **Tabla `Settings`** (en la BD de configuración) con:
     - `AutoUpdateURL` — URL del feed NuGet (ej.: https://nuget.ahorabh.com/v3/index.json).
     - `AutoUpdatePackageNamespace` — Namespace del producto que identifica todos los nugets. (ej.: de `CRMCORE.Conf.Database` sería **CRMCORE**).
-    - `AutoUpdateBeta` — 0/1 para permitir versiones prerelease.
+    - `AutoUpdateBeta` — `true` o `false`. Con `true` **solo** se ofrecen versiones beta; para la última estable, `false`.
 - **Tabla `DbConnectionStrings`** (en la BD de configuración) con:
     - `ConnStringId` (ej.: `ConfConnectionString` / `DataConnectionString`)
     - `PackageDbName` **sin** el prefijo `ProductName` **ni** el sufijo `Database`, solo la parte intermedia (ej.: `Conf`) el resto se concatena con el setting `AutoUpdatePackageNamespace` y .Database.
@@ -161,7 +161,7 @@ En Docker, la página de versiones **explica cómo actualizar con las imágenes*
 ### Settings
 - `AutoUpdateURL` válido y accesible desde los contenedores
 - `AutoUpdateNugetUser` / `AutoUpdateNugetPassword` definidos si el feed requiere credenciales
-- `AutoUpdateBeta` según necesites prerelease
+- `AutoUpdateBeta` en `false` para las versiones estables, o en `true` si quieres las beta
 
 #### FLEXYGO_PACKAGES_ROOT
 - Existe y es **escribible** en el contenedor backend  

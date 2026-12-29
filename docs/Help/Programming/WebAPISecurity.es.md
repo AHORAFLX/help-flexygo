@@ -47,7 +47,7 @@ El token se pide con `POST /token` (`grant_type=password`, `username`, `password
 En **Seguridad → WebAPI**, revisa los orígenes permitidos. Separa las entradas con comas o punto y coma. Puedes indicar direcciones IP, subdominios con comodín y orígenes de la aplicación sin conexión. Comprueba los avisos al guardar. La comparación ignora las mayúsculas y la barra final. La presencia de la cabecera `Origin` por sí sola no concede acceso.
 
 - Si una llamada devuelve **400**, comprueba los parámetros y el objeto del proceso. Usa el objeto para el que está definido y omítelo si el proceso no tiene objeto. La identidad del llamante procede del servidor.
-- Ante un **403**, comprueba el rol y el origen indicado en la respuesta. Los filtros de visibilidad se aplican incluso al abrir por clave. Al guardar se comprueban también los permisos de edición y el acceso a la empresa o sede. Los procesos .NET conservan su propia comprobación.
+- Ante un **403**, comprueba el rol y el origen indicado en la respuesta. Los filtros de visibilidad se aplican incluso al abrir por clave. Al guardar se comprueban también los permisos de edición.
 - El registro guarda el estado real de la respuesta, incluido **500** en los errores no controlados. Una petición rechazada antes de entrar en la API no genera una entrada. Las llamadas correctas no guardan el cuerpo enviado y se ocultan los datos sensibles en los errores.
 
 Consulta la documentación interactiva en **Scalar**. La antigua ruta de Swagger UI ya no está disponible.
@@ -91,10 +91,11 @@ La tabla completa:
 | **401** | Token que falta, caducado o inválido. | — |
 | **403** | El rol no puede ver la lista del objeto. | `Unauthorized collection {Colección} for role {Rol}` |
 | **403** | El rol no puede ver ese registro (permiso de objeto o filtro de fila). | `Unauthorized object {Objeto} for role {Rol}` |
+| **403** | El alta o la edición escribe un campo que el rol no puede ver o cambiar ([detalle](#campos-no-permitidos)). <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span> | `Unauthorized properties of {Objeto} for role {Rol}: {Propiedad} (hidden), {Propiedad} (read-only)` |
 | **403** | El rol no puede ejecutar el proceso sobre ese objeto. | `Unauthorized process {Proceso} on {Objeto} for role {Rol}` |
 | **400** | Proceso definido sobre un objeto, pedido sin el objeto. | `Process {Proceso} is defined on {Objeto}: send the object and the record (id or filter) to run it on` |
-| **400** | Proceso pedido sobre un objeto en el que no está definido. <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span> | `Process {Proceso} is not defined on {Objeto}: run it on {Objetos}` |
-| **400** | Proceso que no está definido sobre ningún objeto, pedido con un objeto. <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span> | `Process {Proceso} is not defined on any object: run it without one` |
+| **400** | Proceso pedido sobre un objeto en el que no está definido. <span class="fh-version-tag" title="Disponible desde la versión 10.0.0.40">10.0.0.40+</span> | `Process {Proceso} is not defined on {Objeto}: run it on {Objetos}` |
+| **400** | Proceso que no está definido sobre ningún objeto, pedido con un objeto. <span class="fh-version-tag" title="Disponible desde la versión 10.0.0.40">10.0.0.40+</span> | `Process {Proceso} is not defined on any object: run it without one` |
 | **400** | Proceso de colección sin `filter`: correría sobre **todos** los registros. | `Please send filter to select the {Objeto} records to run {Proceso} on` |
 | **404** | El registro del proceso no existe (o el filtro de fila del rol lo oculta). | `{Objeto} record not found: {where}` |
 | **409** | El registro existe, pero su estado no permite el proceso (*EnabledValues*, *DisabledValues*, *SQLEnabled*). | `Process {Proceso} is not available for this {Objeto} record ({where}): its state does not allow it` |
@@ -105,16 +106,46 @@ La tabla completa:
 !!! info "Leer un registro que no existe"
     `GET /webapi/object/{Objeto}/{id}` con un id que no existe responde **200 con la ficha vacía** (los campos sin valor), como hasta ahora. El 404 es de la ejecución de procesos.
 
+### Campos que el rol no puede escribir <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span> { #campos-no-permitidos }
+
+Al crear o modificar un registro, la API aplica los mismos [permisos de propiedades](../Administration/RolesAndPermissions/3Rules.md#propiedades-campos-que-no-se-ven-o-no-se-tocan) que la ficha: **Visible** y **Editable**. Si la llamada trae un campo que el rol no puede escribir, responde **403** y **no guarda nada**, tampoco los demás campos.
+
+**Por qué.** En la 10.0 la llamada respondía `200` y dejaba esos campos fuera sin decirlo: la integración creía haber guardado un dato que no estaba. Ahora lo sabe, y los permisos valen igual en la pantalla y en la API.
+
+**Cómo se ve.** El mensaje nombra **todos** los campos que sobran y el motivo de cada uno: `Unauthorized properties of Pedido for role users: Descuento (read-only), Margen (hidden)`. La llamada y la respuesta enteras:
+
+```http
+PUT /webapi/object/Pedido/1024
+{"Notas":"Entregar por la tarde","Descuento":15,"Margen":0.3}
+
+HTTP/1.1 403 Forbidden
+{"Content":{"Title":"Internal server error","Message":"Unauthorized properties of Pedido for role users: Descuento (read-only), Margen (hidden)","StackTrace":"","InnerMessage":null,"Msgtype":1},"Type":"Ajax"}
+```
+
+| El campo, para el rol | Qué pasa si lo mandas |
+|---|---|
+| Oculto, `(hidden)` | 403 siempre, sea cual sea el valor |
+| De solo lectura, `(read-only)`, al modificar | 403 si el valor es distinto del guardado. Con el mismo valor, la llamada sigue adelante |
+| De solo lectura, `(read-only)`, al crear | 403 si lleva valor. Vacío, la llamada sigue adelante |
+
+**Cómo se corrige:**
+
+1. **Manda solo lo que quieres cambiar.** Quita de la llamada los campos que nombra el mensaje y repítela entera: la anterior no guardó nada.
+2. **Si la integración tiene que escribir ese campo**, da permiso a su rol: en la [seguridad](../Administration/RolesAndPermissions/3Rules.md#propiedades-campos-que-no-se-ven-o-no-se-tocan), familia **Propiedades**, marca **Visible** y **Editable**. Si otras personas comparten ese rol, crea uno para la integración.
+3. **Prueba con el usuario de la integración.** Un administrador no tiene estos límites, así que con él no verás el error.
+
+Las claves del registro no cuentan: se pueden mandar siempre. Una propiedad con **WebApiHidden** es otra cosa: está oculta para todos los que llaman y, si la mandas, se ignora sin dar error.
+
 ---
 
 ## 3. Procesos: siempre a través de su objeto
 
-Dos reglas que cierran caminos por los que antes se podía actuar sobre un registro sin pasar por su seguridad:
+Reglas para ejecutar procesos:
 
 - **Un proceso definido sobre un objeto solo se ejecuta a través de ese objeto**: `POST /webapi/exec/{Proceso}/{Objeto}/{id}` o, para la colección, `POST /webapi/exec/{Proceso}/{Colección}?filter=…`. Sin objeto, 400. Un proceso que no está ligado a ningún objeto sigue corriendo como siempre, sin objeto.
-- **Solo sobre los objetos en los que está definido** <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>. Pedido sobre otro objeto, o un proceso sin objeto pedido con uno, responde 400 y dice cómo llamarlo. Siguen haciendo falta las dos seguridades: la del proceso y la del proceso sobre ese objeto.
+- **Solo sobre los objetos en los que está definido** <span class="fh-version-tag" title="Disponible desde la versión 10.0.0.40">10.0.0.40+</span>. Pedido sobre otro objeto, o un proceso sin objeto pedido con uno, responde 400 y dice cómo llamarlo. Siguen haciendo falta las dos seguridades: la del proceso y la del proceso sobre ese objeto.
 - **Un parámetro que es un campo del registro no se puede pisar desde el cuerpo.** Si el valor por defecto de un parámetro es exactamente `{{Campo}}` y ese campo es del objeto, se toma del registro de la ruta y lo que llegue en el cuerpo se ignora. Así, la comprobación de estado y el proceso miran **el mismo** registro. Los demás parámetros (`{{currentDate}}`, los que el usuario rellena…) se siguen mandando.
-- **La identidad de quien llama la pone el servidor** <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span>. Un parámetro cuyo valor por defecto es, entero, una variable de identidad (`{{currentUserId}}`, `{{currentRoleId}}`…) toma siempre el valor del servidor, aunque la llamada mande otro. En las pantallas pasa lo mismo con los parámetros **ocultos o bloqueados**; uno visible y editable (un «asignar a» que propone el usuario actual) conserva lo que se elija.
+- **La identidad de quien llama la pone el servidor** <span class="fh-version-tag" title="Disponible desde la versión 10.0.0.40">10.0.0.40+</span>. Un parámetro cuyo valor por defecto es, entero, una variable de identidad (`{{currentUserId}}`, `{{currentRoleId}}`…) toma siempre el valor del servidor, aunque la llamada mande otro. En las pantallas pasa lo mismo con los parámetros **ocultos o bloqueados**; uno visible y editable (un «asignar a» que propone el usuario actual) conserva lo que se elija.
 
 ---
 
@@ -185,5 +216,6 @@ La dirección que se comprueba y que queda en el log es **la del cliente**, no l
 | Proceso de colección sin `filter` → corría sobre todos | `400` | Manda siempre el `filter`. |
 | Proceso de objeto sin objeto → corría | `400` | Usa la ruta con objeto y registro. |
 | Parámetro `{{Campo}}` mandado en el cuerpo → se usaba | Se ignora | Elige el registro por la ruta. |
+| Campo oculto o de solo lectura para el rol en un alta o una edición → `200` y se ignoraba <span class="fh-version-tag" title="Disponible desde la versión 10.1">10.1+</span> | `403` y no se guarda nada | Manda solo los campos que cambias, o da permiso al rol ([ver 2](#campos-no-permitidos)). |
 | Se servían todas las columnas de la tabla | Solo las propiedades definidas y las claves (`WebAPI_OnlyDefinedProperties`) | Define como propiedad lo que lea la integración (ver 1). |
 | Intentos fallidos de token sin límite | 50 en 60 s bloquean la dirección en toda la aplicación | Revisa las credenciales de las integraciones y el proxy (ver 5). |
