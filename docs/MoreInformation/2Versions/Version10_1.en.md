@@ -35,7 +35,7 @@ For whoever administers the server. **These are not steps to do beforehand**: if
 
 ### Flexygo on .NET 10
 
-Flexygo moves to .NET 10 and updates server and browser components to reduce known vulnerabilities.
+Flexygo moves to .NET 10 and updates server and browser components to reduce known vulnerabilities. Before upgrading, install the .NET 10 Hosting Bundle on the server; if you build products with Flexygo, update them too using `flexygo-product update`.
 
 ![Flexygo on .NET 10](../../docs_assets/images/Versions/Version10_1/net10-security.png)
 
@@ -85,46 +85,79 @@ Schedule, change or cancel updates to run in the background at a time you choose
 
 ### Installation and deployment
 
-- **Installation advisor:** compares the configuration with the resource calculator and adjusts its recommendations to the available space. [More information](../../1Deployment/1Installer/PrepareEnvironment.md)
+- **Installation advisor:** checks SQL Server compatibility and adjusts resource recommendations to the available capacity. [More information](../../1Deployment/1Installer/PrepareEnvironment.md)
 - **Resource calculator:** recommends the servers needed for the application's intended workload.
+- **Docker deployment:** updates follow the wizard, show a summary and let administrators review pending custom differences. [More information](../../1Deployment/4Docker/index.md)
 - **Project export:** choose whether to include a connection's data model and check which .NET SDK will be used. [More information](../../2ProductDevelopment/8ExportProject/2Reference.md)
 - **Availability check:** the `/health` endpoint lets you check the application and its databases.
 
 ### Updates
 
 - **Pre-update checks:** review database issues, required permissions and features that will be removed before updating. [More information](../../1Deployment/3Updater/UpgradeNotes.md)
-- **Updater:** updates itself and completes preparation steps that exceed the usual timeout. [More information](../../1Deployment/3Updater/UpdateFlow.md)
-- **Docker:** the update follows the wizard's steps, finishes with a summary and lets administrators review pending custom differences. [More information](../../1Deployment/3Updater/DockerUpdate.md)
+- **Updater:** can update itself and complete preparation steps that exceed the usual timeout. [More information](../../1Deployment/3Updater/UpdateFlow.md)
+- **Docker:** updates follow the wizard's flow and finish with a summary of the result. [More information](../../1Deployment/3Updater/DockerUpdate.md)
 - **Overnight preparation:** a task prepares the next version in the background and records the result. [More information](../../1Deployment/3Updater/VersionManagement.md)
 
-### Performance and development
+### Configuration and performance
 
-- **Faster loading:** pages, modules, processes, API calls and lists reuse settings to open sooner.
+- **Application settings:** administrators can view and change them from the application settings screen. [More information](../../Help/Administration/AppSettings.md)
+- **Page values:** menus, lists and other configured data can be filled with the page's values and formats.
+- **Control panel:** filter items by source, and objects and collections by project. [More information](../../Help/Administration/ControlPanel.md)
 - **Development settings:** changes take effect on the next request without reloading the cache.
-- **Page design:** place modules using the right mouse button and change their layout from a clearer toolbar. [More information](../../Help/Modules/ModuleManagement.md)
+- **Faster loading:** pages, modules, processes, API calls and lists reuse settings to open sooner.
+
+### Development and customisation
+
+- **Object filters:** create and configure them in the object wizard with their properties and buttons. [More information](../../Help/Modules/ObjectFilters.md)
+- **Object wizard:** select the schema when creating a table in a new database.
+- **Page design:** place modules using the right mouse button or by dragging them, and change their layout from a clearer toolbar. [More information](../../Help/Modules/ModuleManagement.md)
 - **Menus in skin 2026:** manage nodes with the right mouse button and access their editing and configuration options. [More information](../../Help/Administration/Skin2026.md)
-- **Collections:** configure their settings from the object workbench.
 - **Development code:** integrated processes and views recompiled at runtime can use C# 14.
+- **Collections:** configure their settings from the object workbench.
 
-### Interface and integrations
+### Interface and navigation
 
+- **Skin 2026 shortcuts:** navigate, work with records and access design options using the keyboard. [More information](../../Help/Administration/Skin2026.md)
+- **Administration search:** skin 2026 adds a search box to Users, Roles, Faculties and Profiles. [More information](../../Help/Administration/Skin2026.md)
 - **Skin 2026 navigation:** better preserves your context when refreshing or returning to a page. [More information](../../Help/Administration/Skin2026.md)
 - **List search:** distinguishes between filtering the current page and searching all results.
+- **HTTPS proxy:** page refresh is available again after restarting the application. [More information](../../1Deployment/6ReverseProxy/index.md)
+- **Dark mode:** the image cropper and skeleton views in skin 2026 adapt to this mode. [More information](../../Help/Administration/Skin2026.md)
+
+### Security and access
+
+- **SMS verification:** users can receive and request new codes during sign-in.
+- **Protected content:** forms, templates and editing fields prevent their content from running code. [More information](../../MoreInformation/4Security/SecureDevelopmentGuide.md)
+- **Role restrictions:** editing rules also apply to saved values, and visibility filters apply when reading records. [More information](../../Help/Administration/RolesAndPermissions/1Overview.md)
+- **PDF signing:** document signing is protected against a security vulnerability.
+- **WebAPI token:** you can request it using an email address as well as a username. [More information](../../Help/Programming/WebAPI.md)
+
+### Integrations and artificial intelligence
+
+- **MCP:** totals, counts and sums respect each user's permissions, and you can also follow long-running processes. [More information](../../Help/Administration/RolesAndPermissions/4WebAPIMCP.md)
+- **AI assistants:** query data views with parameters and validate values against the expected type. [More information](../../Help/AIAssistants/2Reference.md)
+- **Screens with MCP:** connected assistants can work with Flexygo screens when you approve. [More information](../../Help/AIAssistants/2Reference.md)
+- **Webhooks:** return process results and preserve signed requests. [More information](../../Help/Programming/ApprovalsAndWebhooks.md)
+- **Brevo:** add or remove contacts from a list using only their email address. [More information](../../Help/Connectors/SendinBlue.md)
+
+### Applications and data
+
+- **Offline sync:** downloads documents and images, respects categories and filters, and reflects deletions made on the device. [More information](../../Help/OfflineApp/ReturnDataProcess.md)
+- **Data sync:** preserves fields that were not received from an offline application. [More information](../../Help/OfflineApp/ReturnDataProcess.md)
 - **Maps:** choose Google, open maps or automatic selection without depending on a Google key. [More information](../../Help/Modules/Maps.md)
-- **Processes with MCP:** assistants can follow long-running processes until they finish. [More information](../../Help/Administration/RolesAndPermissions/4WebAPIMCP.md)
+- **Kanban boards:** show “No results” if the board record does not exist instead of remaining stuck loading. [More information](../../Help/Modules/Kanban.md)
 
 ## Fixes
 
 ??? note "See the fixes in this version"
 
-    - **Updater:** the update waits for both the web and the server side to finish, and the versions page only offers versions above the installed one. [More information](../../1Deployment/3Updater/UpdateFlow.md)
-    - **Installation:** resuming an installation keeps its progress and tells which databases are missing. The object wizard lets you choose the schema in a new database. [More information](../../1Deployment/2ConfigWizard/Configuration.md)
-    - **Configuration:** saving a setting no longer hangs when the cache is disabled, and the settings screen no longer shows the database connections. The control panel filters correctly by source and by project. [More information](../../Help/Administration/AppSettings.md)
-    - **Sign-in:** LDAP sign-in checks the password against the directory again, and locked accounts stay locked when the user is saved. [More information](../../Help/Information/Security.md)
-    - **Lists, views and forms:** every user sees the validation messages, views accept empty parameters and count records correctly, and a kanban with no board shows “No results”. [More information](../../Help/Modules/Kanban.md)
-    - **Reports and processes:** Crystal Reports work with Windows authentication, and a process no longer says it succeeded when it could not use a value it received.
-    - **Scheduled jobs and calendars:** jobs stop properly when the application restarts in IIS, and calendars work out dates correctly.
-    - **Interface:** new records show their title, the badge counts every notice and the search box of Users, Roles, Faculties and Profiles works. The image cropper and skeletons follow dark mode. [More information](../../Help/Administration/Skin2026.md)
-    - **Offline applications:** syncing keeps the fields the application did not receive. [More information](../../Help/OfflineApp/ReturnDataProcess.md)
-    - **Integrations:** external connections work with current MySQL versions. In SendinBlue (now Brevo) you can add or remove contacts from a list using only their email address. [More information](../../Help/Connectors/SendinBlue.md)
-    - **Security:** role permissions when reading and saving records, the allowed origins of the WebAPI, the content of forms and templates and PDF signing are strengthened. [More information](../../1Deployment/3Updater/SecurityChanges.md)
+    - **Updater:** updates wait for both web and server work to finish, offer later versions and no longer get stuck on unsupported compressed backups. [More information](../../1Deployment/3Updater/UpdateFlow.md)
+    - **Configuration and databases:** saving, telemetry and status checks work again; recovery, database checks and connections are also corrected. [More information](../../Help/Administration/AppSettings.md)
+    - **Installation and deployment:** installation progress is preserved when resuming, and startup in IIS, Docker updates and deployment to existing databases are corrected. [More information](../../1Deployment/1Installer/Introduction.md)
+    - **Forms, filters and views:** validation, searches with special characters, empty parameters, resizable fields, and filtered and sorted lists work again. [More information](../../Help/Modules/ObjectFilters.md)
+    - **Development:** scripts, projects from the 10.1 template, widget saving and page management on SQL Server 2017 and 2019 are corrected. [More information](../../2ProductDevelopment/2Template.md)
+    - **Reports and processes:** related reports use the correct record and filters; Windows authentication and several process parameters are also corrected. [More information](../../Help/Programming/Events.md)
+    - **Sign-in and offline applications:** Microsoft and LDAP sign-in, and the handling of credential and connection errors, are corrected. [More information](../../Help/OfflineApp/AccessandDescription.md)
+    - **Integrations and AI:** permissions, filters and processes in WebAPI and MCP, MySQL connections and AI assistant queries are corrected. [More information](../../Help/Administration/RolesAndPermissions/4WebAPIMCP.md)
+    - **Interface and lists:** page and list loading, record titles, notifications, dropdown searches and module display are corrected. [More information](../../Help/Administration/Skin2026.md)
+    - **Security:** vulnerabilities, Swagger and WebAPI access, connection protection and origin restrictions are corrected; locked accounts still cannot sign in. [More information](../../Help/Programming/WebAPISecurity.md)
