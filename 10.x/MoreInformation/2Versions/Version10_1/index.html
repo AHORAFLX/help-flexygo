@@ -7188,18 +7188,54 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#rendimiento-y-desarrollo" class="md-nav__link">
+  <a href="#configuracion-y-rendimiento" class="md-nav__link">
     <span class="md-ellipsis">
-      Rendimiento y desarrollo
+      Configuración y rendimiento
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#interfaz-e-integraciones" class="md-nav__link">
+  <a href="#desarrollo-y-personalizacion" class="md-nav__link">
     <span class="md-ellipsis">
-      Interfaz e integraciones
+      Desarrollo y personalización
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interfaz-y-navegacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Interfaz y navegación
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#seguridad-y-acceso" class="md-nav__link">
+    <span class="md-ellipsis">
+      Seguridad y acceso
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#integraciones-e-inteligencia-artificial" class="md-nav__link">
+    <span class="md-ellipsis">
+      Integraciones e inteligencia artificial
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aplicaciones-y-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Aplicaciones y datos
     </span>
   </a>
   
@@ -10427,7 +10463,7 @@
 </div>
 <h2 id="lo-mas-destacado">Lo más destacado<a class="headerlink" href="#lo-mas-destacado" title="Permanent link">¶</a></h2>
 <h3 id="flexygo-sobre-net-10">Flexygo sobre .NET 10<a class="headerlink" href="#flexygo-sobre-net-10" title="Permanent link">¶</a></h3>
-<p>Flexygo pasa a .NET 10 y actualiza componentes del servidor y del navegador para reducir vulnerabilidades conocidas.</p>
+<p>Flexygo pasa a .NET 10 y actualiza componentes del servidor y del navegador para reducir vulnerabilidades conocidas. Antes de actualizar, instala en el servidor el Hosting Bundle de .NET 10; si desarrollas productos con Flexygo, actualízalos también con <code>flexygo-product update</code>.</p>
 <p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../docs_assets/images/Versions/Version10_1/net10-security.png" data-desc-position="bottom"><img alt="Flexygo sobre .NET 10" src="../../../docs_assets/images/Versions/Version10_1/net10-security.png"></a></p>
 <p><a href="../../../1Deployment/3Updater/Net10Runtime/">Más información: requisitos de .NET</a></p>
 <h3 id="salud-y-recursos">Salud y recursos<a class="headerlink" href="#salud-y-recursos" title="Permanent link">¶</a></h3>
@@ -10453,49 +10489,82 @@
 <h2 id="otras-novedades">Otras novedades<a class="headerlink" href="#otras-novedades" title="Permanent link">¶</a></h2>
 <h3 id="instalacion-y-despliegue">Instalación y despliegue<a class="headerlink" href="#instalacion-y-despliegue" title="Permanent link">¶</a></h3>
 <ul>
-<li><strong>Asesor de instalación:</strong> compara la configuración con la calculadora de recursos y adapta las recomendaciones al espacio disponible. <a href="../../../1Deployment/1Installer/PrepareEnvironment/">Más información</a></li>
+<li><strong>Asesor de instalación:</strong> comprueba la compatibilidad con SQL Server y adapta las recomendaciones de recursos al espacio disponible. <a href="../../../1Deployment/1Installer/PrepareEnvironment/">Más información</a></li>
 <li><strong>Calculadora de recursos:</strong> recomienda los servidores necesarios según el uso previsto de la aplicación.</li>
+<li><strong>Despliegue Docker:</strong> la actualización sigue los pasos del asistente, muestra un resumen y permite revisar diferencias personalizadas pendientes. <a href="../../../1Deployment/4Docker/">Más información</a></li>
 <li><strong>Exportación de proyectos:</strong> elige si incluir el modelo de datos de una conexión y consulta qué SDK de .NET se usará. <a href="../../../2ProductDevelopment/8ExportProject/2Reference/">Más información</a></li>
 <li><strong>Comprobación de disponibilidad:</strong> el endpoint <code>/health</code> permite comprobar la aplicación y sus bases de datos.</li>
 </ul>
 <h3 id="actualizaciones">Actualizaciones<a class="headerlink" href="#actualizaciones" title="Permanent link">¶</a></h3>
 <ul>
 <li><strong>Revisión previa:</strong> consulta problemas de base de datos, permisos necesarios y funcionalidades que se retirarán antes de actualizar. <a href="../../../1Deployment/3Updater/UpgradeNotes/">Más información</a></li>
-<li><strong>Actualizador:</strong> se actualiza a sí mismo y completa preparaciones que superen el tiempo de espera habitual. <a href="../../../1Deployment/3Updater/UpdateFlow/">Más información</a></li>
-<li><strong>Docker:</strong> la actualización sigue los pasos del asistente, termina con un resumen y permite revisar las diferencias personalizadas pendientes. <a href="../../../1Deployment/3Updater/DockerUpdate/">Más información</a></li>
+<li><strong>Actualizador:</strong> puede actualizarse a sí mismo y completar preparaciones que superen el tiempo de espera habitual. <a href="../../../1Deployment/3Updater/UpdateFlow/">Más información</a></li>
+<li><strong>Docker:</strong> las actualizaciones siguen el flujo del asistente y terminan con un resumen del resultado. <a href="../../../1Deployment/3Updater/DockerUpdate/">Más información</a></li>
 <li><strong>Preparación nocturna:</strong> una tarea prepara en segundo plano la siguiente versión y registra el resultado. <a href="../../../1Deployment/3Updater/VersionManagement/">Más información</a></li>
 </ul>
-<h3 id="rendimiento-y-desarrollo">Rendimiento y desarrollo<a class="headerlink" href="#rendimiento-y-desarrollo" title="Permanent link">¶</a></h3>
+<h3 id="configuracion-y-rendimiento">Configuración y rendimiento<a class="headerlink" href="#configuracion-y-rendimiento" title="Permanent link">¶</a></h3>
 <ul>
-<li><strong>Carga más ágil:</strong> páginas, módulos, procesos, llamadas a la API y listas reutilizan ajustes para abrirse antes.</li>
+<li><strong>Ajustes de la aplicación:</strong> los administradores pueden consultarlos y modificarlos desde su pantalla de configuración. <a href="../../../Help/Administration/AppSettings/">Más información</a></li>
+<li><strong>Valores de página:</strong> los menús, las listas y otros datos configurados pueden completarse con los valores y formatos de la página.</li>
+<li><strong>Panel de control:</strong> filtra elementos por origen, y objetos y colecciones por proyecto. <a href="../../../Help/Administration/ControlPanel/">Más información</a></li>
 <li><strong>Configuración en desarrollo:</strong> los cambios se aplican en la siguiente solicitud sin recargar la caché.</li>
-<li><strong>Diseño de páginas:</strong> coloca módulos con el botón derecho y cambia su distribución desde una barra más clara. <a href="../../../Help/Modules/ModuleManagement/">Más información</a></li>
-<li><strong>Menús en la skin 2026:</strong> gestiona los nodos con el botón derecho y accede a sus opciones de edición y configuración. <a href="../../../Help/Administration/Skin2026/">Más información</a></li>
-<li><strong>Colecciones:</strong> configura sus ajustes desde el banco de trabajo del objeto.</li>
-<li><strong>Código de desarrollo:</strong> los procesos integrados y las vistas recompiladas en tiempo de ejecución pueden usar C# 14.</li>
+<li><strong>Carga más ágil:</strong> páginas, módulos, procesos, llamadas a la API y listas reutilizan ajustes para abrirse antes.</li>
 </ul>
-<h3 id="interfaz-e-integraciones">Interfaz e integraciones<a class="headerlink" href="#interfaz-e-integraciones" title="Permanent link">¶</a></h3>
+<h3 id="desarrollo-y-personalizacion">Desarrollo y personalización<a class="headerlink" href="#desarrollo-y-personalizacion" title="Permanent link">¶</a></h3>
 <ul>
+<li><strong>Filtros de objetos:</strong> créalos y configúralos desde el asistente de objetos con sus propiedades y botones. <a href="../../../Help/Modules/ObjectFilters/">Más información</a></li>
+<li><strong>Asistente de objetos:</strong> selecciona el esquema al crear una tabla en una base de datos nueva.</li>
+<li><strong>Diseño de páginas:</strong> coloca módulos con el botón derecho o arrastrándolos, y cambia su distribución desde una barra más clara. <a href="../../../Help/Modules/ModuleManagement/">Más información</a></li>
+<li><strong>Menús en la skin 2026:</strong> gestiona los nodos con el botón derecho y accede a sus opciones de edición y configuración. <a href="../../../Help/Administration/Skin2026/">Más información</a></li>
+<li><strong>Código de desarrollo:</strong> los procesos integrados y las vistas recompiladas en tiempo de ejecución pueden usar C# 14.</li>
+<li><strong>Colecciones:</strong> configura sus ajustes desde el banco de trabajo del objeto.</li>
+</ul>
+<h3 id="interfaz-y-navegacion">Interfaz y navegación<a class="headerlink" href="#interfaz-y-navegacion" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Atajos de la skin 2026:</strong> navega, trabaja con registros y accede a opciones de diseño mediante el teclado. <a href="../../../Help/Administration/Skin2026/">Más información</a></li>
+<li><strong>Búsqueda de administración:</strong> la skin 2026 incorpora un cuadro de búsqueda en Usuarios, Roles, Facultades y Perfiles. <a href="../../../Help/Administration/Skin2026/">Más información</a></li>
 <li><strong>Navegación de la skin 2026:</strong> conserva mejor el contexto al actualizar o volver a una página. <a href="../../../Help/Administration/Skin2026/">Más información</a></li>
 <li><strong>Búsqueda en listas:</strong> distingue entre filtrar la página actual y buscar en todos los resultados.</li>
+<li><strong>Proxy HTTPS:</strong> vuelve a estar disponible la recarga de páginas tras reiniciar la aplicación. <a href="../../../1Deployment/6ReverseProxy/">Más información</a></li>
+<li><strong>Modo oscuro:</strong> el recortador de imágenes y las vistas de esqueletos de la skin 2026 se adaptan a este modo. <a href="../../../Help/Administration/Skin2026/">Más información</a></li>
+</ul>
+<h3 id="seguridad-y-acceso">Seguridad y acceso<a class="headerlink" href="#seguridad-y-acceso" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Verificación por SMS:</strong> los usuarios pueden recibir y volver a solicitar códigos durante el inicio de sesión.</li>
+<li><strong>Contenido protegido:</strong> los formularios, las plantillas y los campos de edición impiden que su contenido ejecute código. <a href="../../4Security/SecureDevelopmentGuide/">Más información</a></li>
+<li><strong>Restricciones por rol:</strong> las reglas de edición también se aplican a los valores guardados, y los filtros de visibilidad al leer registros. <a href="../../../Help/Administration/RolesAndPermissions/1Overview/">Más información</a></li>
+<li><strong>Firma de PDF:</strong> la firma de documentos queda protegida frente a una vulnerabilidad de seguridad.</li>
+<li><strong>Token de WebAPI:</strong> puedes solicitarlo con el correo electrónico, además del nombre de usuario. <a href="../../../Help/Programming/WebAPI/">Más información</a></li>
+</ul>
+<h3 id="integraciones-e-inteligencia-artificial">Integraciones e inteligencia artificial<a class="headerlink" href="#integraciones-e-inteligencia-artificial" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>MCP:</strong> los totales, recuentos y sumas respetan los permisos de cada usuario; también puedes seguir procesos largos. <a href="../../../Help/Administration/RolesAndPermissions/4WebAPIMCP/">Más información</a></li>
+<li><strong>Asistentes de IA:</strong> consultan vistas de datos con parámetros y validan los valores según el tipo esperado. <a href="../../../Help/AIAssistants/2Reference/">Más información</a></li>
+<li><strong>Pantallas con MCP:</strong> los asistentes conectados pueden trabajar con las pantallas de Flexygo si das tu aprobación. <a href="../../../Help/AIAssistants/2Reference/">Más información</a></li>
+<li><strong>Webhooks:</strong> devuelven el resultado de los procesos y conservan las solicitudes firmadas. <a href="../../../Help/Programming/ApprovalsAndWebhooks/">Más información</a></li>
+<li><strong>Brevo:</strong> añade contactos a una lista o elimínalos indicando solo su correo electrónico. <a href="../../../Help/Connectors/SendinBlue/">Más información</a></li>
+</ul>
+<h3 id="aplicaciones-y-datos">Aplicaciones y datos<a class="headerlink" href="#aplicaciones-y-datos" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Sincronización sin conexión:</strong> descarga documentos e imágenes, respeta categorías y filtros, y refleja las eliminaciones hechas en el dispositivo. <a href="../../../Help/OfflineApp/ReturnDataProcess/">Más información</a></li>
+<li><strong>Sincronización de datos:</strong> conserva los campos que no se han recibido desde una aplicación sin conexión. <a href="../../../Help/OfflineApp/ReturnDataProcess/">Más información</a></li>
 <li><strong>Mapas:</strong> elige Google, mapas abiertos o selección automática, sin depender de una clave de Google. <a href="../../../Help/Modules/Maps/">Más información</a></li>
-<li><strong>Procesos con MCP:</strong> los asistentes pueden seguir los procesos largos hasta que terminan. <a href="../../../Help/Administration/RolesAndPermissions/4WebAPIMCP/">Más información</a></li>
+<li><strong>Paneles kanban:</strong> muestran «Sin resultados» si no existe el registro del tablero, en lugar de quedarse cargando. <a href="../../../Help/Modules/Kanban/">Más información</a></li>
 </ul>
 <h2 id="correcciones">Correcciones<a class="headerlink" href="#correcciones" title="Permanent link">¶</a></h2>
 <details class="note">
 <summary>Ver las correcciones de esta versión</summary>
 <ul>
-<li><strong>Actualizador:</strong> la actualización espera a que terminen la parte web y la del servidor, y la página de versiones solo ofrece versiones posteriores a la instalada. <a href="../../../1Deployment/3Updater/UpdateFlow/">Más información</a></li>
-<li><strong>Instalación:</strong> al reanudar una instalación se conserva el progreso y se indica qué bases de datos faltan. El asistente de objetos permite elegir el esquema en una base de datos nueva. <a href="../../../1Deployment/2ConfigWizard/Configuration/">Más información</a></li>
-<li><strong>Configuración:</strong> guardar un ajuste ya no se queda esperando con la caché desactivada, y la pantalla de ajustes ya no muestra las conexiones a bases de datos. El panel de control filtra bien por origen y por proyecto. <a href="../../../Help/Administration/AppSettings/">Más información</a></li>
-<li><strong>Inicio de sesión:</strong> el acceso con LDAP vuelve a comprobar la contraseña en el directorio, y las cuentas bloqueadas siguen bloqueadas al guardar el usuario. <a href="../../../Help/Information/Security/">Más información</a></li>
-<li><strong>Listas, vistas y formularios:</strong> todos los usuarios ven los mensajes de validación, las vistas admiten parámetros vacíos y cuentan bien los registros, y un kanban sin tablero muestra «Sin resultados». <a href="../../../Help/Modules/Kanban/">Más información</a></li>
-<li><strong>Informes y procesos:</strong> los informes de Crystal Reports funcionan con autenticación de Windows, y un proceso ya no aparece como completado si no ha podido usar un valor recibido.</li>
-<li><strong>Tareas programadas y agendas:</strong> las tareas se detienen bien al reiniciar la aplicación en IIS, y las agendas calculan bien las fechas.</li>
-<li><strong>Interfaz:</strong> los registros nuevos muestran su título, el distintivo cuenta todos los avisos y funciona el cuadro de búsqueda de Usuarios, Roles, Facultades y Perfiles. El recortador de imágenes y los esqueletos siguen el modo oscuro. <a href="../../../Help/Administration/Skin2026/">Más información</a></li>
-<li><strong>Aplicaciones sin conexión:</strong> al sincronizar se conservan los campos que la aplicación no ha recibido. <a href="../../../Help/OfflineApp/ReturnDataProcess/">Más información</a></li>
-<li><strong>Integraciones:</strong> las conexiones externas funcionan con las versiones actuales de MySQL. En SendinBlue (hoy Brevo) puedes añadir o quitar contactos de una lista indicando solo su correo. <a href="../../../Help/Connectors/SendinBlue/">Más información</a></li>
-<li><strong>Seguridad:</strong> se refuerzan los permisos por rol al leer y guardar registros, los orígenes permitidos de la WebAPI, el contenido de formularios y plantillas y la firma de PDF. <a href="../../../1Deployment/3Updater/SecurityChanges/">Más información</a></li>
+<li><strong>Actualizador:</strong> las actualizaciones esperan a que terminen las partes web y del servidor, ofrecen versiones posteriores y ya no se bloquean por copias comprimidas no admitidas. <a href="../../../1Deployment/3Updater/UpdateFlow/">Más información</a></li>
+<li><strong>Configuración y bases de datos:</strong> vuelven a funcionar el guardado, la telemetría y la lectura del estado; se corrigen también la recuperación, las comprobaciones y las conexiones. <a href="../../../Help/Administration/AppSettings/">Más información</a></li>
+<li><strong>Instalación y despliegue:</strong> se recupera el progreso al reanudar instalaciones y se corrigen el inicio en IIS, las actualizaciones Docker y el despliegue sobre bases de datos existentes. <a href="../../../1Deployment/1Installer/Introduction/">Más información</a></li>
+<li><strong>Formularios, filtros y vistas:</strong> vuelven a funcionar validaciones, búsquedas con caracteres especiales, parámetros vacíos, campos redimensionables y listas con filtros y ordenación. <a href="../../../Help/Modules/ObjectFilters/">Más información</a></li>
+<li><strong>Desarrollo:</strong> se corrigen scripts, proyectos de la plantilla 10.1, guardado de widgets y administración de páginas en SQL Server 2017 y 2019. <a href="../../../2ProductDevelopment/2Template/">Más información</a></li>
+<li><strong>Informes y procesos:</strong> los informes relacionados usan el registro y los filtros correctos; se corrigen también la autenticación de Windows y varios parámetros de procesos. <a href="../../../Help/Programming/Events/">Más información</a></li>
+<li><strong>Inicio de sesión y aplicaciones sin conexión:</strong> se corrigen el acceso con Microsoft, LDAP y la gestión de errores de credenciales y conexión. <a href="../../../Help/OfflineApp/AccessandDescription/">Más información</a></li>
+<li><strong>Integraciones e IA:</strong> se corrigen permisos, filtros y procesos en WebAPI y MCP, las conexiones a MySQL y las consultas de asistentes de IA. <a href="../../../Help/Administration/RolesAndPermissions/4WebAPIMCP/">Más información</a></li>
+<li><strong>Interfaz y listas:</strong> se corrigen la carga de páginas y listas, los títulos de registros, los avisos, las búsquedas en desplegables y la presentación de módulos. <a href="../../../Help/Administration/Skin2026/">Más información</a></li>
+<li><strong>Seguridad:</strong> se corrigen vulnerabilidades, accesos a Swagger y WebAPI, protección de conexiones y restricciones de origen; las cuentas bloqueadas siguen sin poder conectarse. <a href="../../../Help/Programming/WebAPISecurity/">Más información</a></li>
 </ul>
 </details>
 
@@ -10650,18 +10719,54 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#rendimiento-y-desarrollo" class="md-nav__link">
+  <a href="#configuracion-y-rendimiento" class="md-nav__link">
     <span class="md-ellipsis">
-      Rendimiento y desarrollo
+      Configuración y rendimiento
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#interfaz-e-integraciones" class="md-nav__link">
+  <a href="#desarrollo-y-personalizacion" class="md-nav__link">
     <span class="md-ellipsis">
-      Interfaz e integraciones
+      Desarrollo y personalización
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interfaz-y-navegacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Interfaz y navegación
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#seguridad-y-acceso" class="md-nav__link">
+    <span class="md-ellipsis">
+      Seguridad y acceso
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#integraciones-e-inteligencia-artificial" class="md-nav__link">
+    <span class="md-ellipsis">
+      Integraciones e inteligencia artificial
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aplicaciones-y-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Aplicaciones y datos
     </span>
   </a>
   
